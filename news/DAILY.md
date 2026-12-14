@@ -28,4 +28,4 @@ Rules for every post
 
 LinkedIn library tab
 - The nav in news/index.html ends with `<a href="linkedin/">LinkedIn library</a>`. Keep it when you edit the board each morning, and keep it in archived copies (point it to `../../linkedin/` there).
-- news/linkedin/ is the sales LinkedIn library: news/linkedin/index.html with one image per post in news/linkedin/img/<post id>.jpg. Its content comes from the Sussle/bayuti-linkedin-library repo; refresh it from there when posts are added or approved.
+- news/linkedin/ is the sales LinkedIn library: news/linkedin/index.html with one image per post in news/linkedin/img/<post id>.jpg. Its content comes from the Sussle/bayuti-linkedin-library repo; refresh it from there when posts are added or approved, with `python3 news/linkedin/tools/build_library.py <data.json>` (data.json = the JSON in <script id="data"> of that repo's board/index.html). It renders images only for new posts.
