@@ -1119,11 +1119,11 @@ const DEFS = [
 /* ---------------- PAGES: each choice asked in turn ---------------- */
 {id:'pg-lp', k:'page', t:'Story landing page', s:'crowdtolive.bayuti.com/',
  d:{'What it is':'"You\'ve already bought a house. It just isn\'t yours." Eight chapters; the city picker rewrites the headline, rent, ten year totals and the time to build a home deposit.',
-    'On the page':['Live counter: rent paid in {city} since you opened the page','The rent trap and the six gaps in the system','The third way: own 10%, 50%, 100%','Your co owners are people, not a bank','Bayuti Quick Score, six questions, no credit check','Readiness Kit, 12 tick boxes','The catch, in full','48 FAQs across 9 tabs'],
+    'On the page':['Live counter: rent paid in {city} since you opened the page','The rent trap and the six gaps in the system','The third way: own 10%, 50%, 100%','Your co owners are people, not a bank','Bayuti Score, six questions, no credit check','Readiness Kit, 12 tick boxes','The catch, in full','48 FAQs across 9 tabs'],
     'Fires':'page_viewed, quick_score_started, quick_score_completed, readiness_kit_requested, property_submitted, faq_viewed, call_us_clicked, call_booked, web_push_opt_in',
     'Compliance':'No investment content or risk banner. Footer entity line. Home buyer disclosures to confirm with SJ.'},
  c:[U('lp-q1')]},
-Q('Did they complete the Quick Score?', Y('quick_score_completed', [U('a-qs')]), N('Didn\'t finish or didn\'t start', [U('lp-q2')]), {'Goal of the page':'The Quick Score is the main goal. The other choices are asked in order of value.'}, 'lp-q1'),
+Q('Did they complete the Bayuti Score?', Y('quick_score_completed', [U('a-qs')]), N('Didn\'t finish or didn\'t start', [U('lp-q2')]), {'Goal of the page':'The Bayuti Score is the main goal. The other choices are asked in order of value.'}, 'lp-q1'),
 Q('Did they ask for the Readiness Kit?', Y('readiness_kit_requested', [U('a-kit')]), N('', [U('lp-q3')]), null, 'lp-q2'),
 Q('Did they submit a home?', Y('property_submitted', [U('a-home')]), N('', [U('lp-q4')]), null, 'lp-q3'),
 Q('Did they tap Call us or book a call?', Y('call_us_clicked or call_booked', [U('a-chat')]), N('', [U('lp-q4b')]), null, 'lp-q4'),
@@ -1132,19 +1132,19 @@ Q('Did they start the score at least?', Y('quick_score_started, not finished', [
 
 {id:'pg-guides', k:'page', t:'3 GEO guides', s:'Shariah buying · no mortgage · financing',
  d:{'Pages':['/crowdtolive/shariah-home-buying-guide','/crowdtolive/buy-a-home-without-a-mortgage','/crowdtolive/home-financing-explained'],
-    'Job':'Answer the question in two sentences, then a table, then FAQs. Every guide ends with the Quick Score.','Fires':'page_viewed, quick_score_cta_clicked'},
- c:[Q('Did they complete the Quick Score?', Y('quick_score_completed', [U('a-qs')]), N('', [Q('Did they click through to the story page?', Y('Story page', [U('pg-lp')]), N('Left without an email', [U('a-leave')]))]))]},
+    'Job':'Answer the question in two sentences, then a table, then FAQs. Every guide ends with the Bayuti Score.','Fires':'page_viewed, quick_score_cta_clicked'},
+ c:[Q('Did they complete the Bayuti Score?', Y('quick_score_completed', [U('a-qs')]), N('', [Q('Did they click through to the story page?', Y('Story page', [U('pg-lp')]), N('Left without an email', [U('a-leave')]))]))]},
 {id:'pg-city', k:'page', t:'11 city pages', s:'/crowdtolive/{city}',
  d:{'Areas':'Birmingham, Manchester, Bradford, Leicester, Tower Hamlets, Newham, Luton, Nottingham, Blackburn, Liverpool, Coventry',
     'On each':'Ten years of rent vs a typical first home, 10% home deposit, renter share, time to build a home deposit, 4 FAQs','Fires':'page_viewed with city'},
- c:[Q('Did they complete the Quick Score?', Y('quick_score_completed', [U('a-qs')]), N('', [Q('Did they submit a home?', Y('property_submitted', [U('a-home')]), N('Left without an email', [U('a-leave')]))]))]},
+ c:[Q('Did they complete the Bayuti Score?', Y('quick_score_completed', [U('a-qs')]), N('', [Q('Did they submit a home?', Y('property_submitted', [U('a-home')]), N('Left without an email', [U('a-leave')]))]))]},
 {id:'pg-web', k:'page', t:'Webinar landing page', s:'Your Guide to Homebuying',
  d:{'Offer':'Live homebuying session; attendees get the first edition of "Bayuti: Your Guide to Homebuying" and priority with the sales team',
     'Form':'First name, email, mobile (for the 1 hour SMS), city, home deposit band, one question for the live Q&A','Fires':'webinar_registered with session_date, city, home_deposit_band, source'},
  c:[Q('Did they register?', Y('webinar_registered', [U('a-webreg')]), N('Left without registering', [U('a-leave')]))]},
 
 /* ---------------- PAGE ACTIONS ---------------- */
-{id:'a-qs', k:'action', t:'Took the Quick Score', s:'quick_score_completed',
+{id:'a-qs', k:'action', t:'Took the Bayuti Score', s:'quick_score_completed',
  d:{'Properties':'score, band, city, home_deposit, income, monthly_debts, work_type, credit, timing, source, utm','Customer.io':'Identify by email; set lifecycle_stage = hb_lead; set home_deposit_band (under £10,000 or £10,000 and over)','Then':'Flow 1 starts with the score version of Day 0'},
  c:[U('f1')]},
 {id:'a-kit', k:'action', t:'Asked for the Readiness Kit', s:'readiness_kit_requested',
@@ -1176,7 +1176,7 @@ Q('Did they start the score at least?', Y('quick_score_started, not finished', [
  ]},
 {id:'f1d0', k:'msg', t:'Here is what your home deposit could do', s:'Day 0 · Email + Push',
  d:{'When':'Within 5 minutes of the trigger','Subject':'Here is what your home deposit could do','Preview':'Your first look at buying a home with CrowdtoLive® by Bayuti, without a mortgage.',
-    'What it says':'Their Quick Score band and number, the homes it could open in {city}, the one lever that moves it most',
+    'What it says':'Their Bayuti Score band and number, the homes it could open in {city}, the one lever that moves it most',
     'Kit version':'Subject "Your Readiness Kit is here", PDF attached, the 12 items with their ticks carried over',
     'Push':'Your score is in. See what moves it.','CTA':'See your full breakdown','Goal':'breakdown_viewed'},
  c:[Q('Did they open the breakdown?', Y('breakdown_viewed · +2 points', [U('f1d1')]), N('Not opened in 48 hours', [U('f1d0r')]))]},
@@ -1316,7 +1316,7 @@ Q('Did they pass affordability and checks?', Y('Checks passed: survey, legal and
 {id:'f4', k:'flow', t:'Flow 4 · Retargeting', s:'Ads only, for 30 days',
  d:{'Enters on':'page_viewed with no email within 1 hour','Leaves when':'Email captured (any trigger), or 30 days','Frequency':'At most 3 ads a day per person, across Meta and TikTok','Goal':'Email capture'},
  c:[
-  {k:'ad', t:'Story page visitors', s:'Ten years of rent in {city} + Quick Score', d:{'Window':'1 to 30 days','Creative':'City rent total, "Get your Quick Score in 60 seconds"'}, c:[U('f4q')]},
+  {k:'ad', t:'Story page visitors', s:'Ten years of rent in {city} + Bayuti Score', d:{'Window':'1 to 30 days','Creative':'City rent total, "Get your Bayuti Score in 60 seconds"'}, c:[U('f4q')]},
   {k:'ad', t:'Guide readers', s:'V1, the 90 second explainer', d:{'Window':'1 to 30 days','Creative':'V1 cut to 30 and 15 seconds'}, c:[U('f4q')]},
   {k:'ad', t:'Score started, not finished', s:'Finish your score in 30 seconds', d:{'Window':'1 to 7 days','Creative':'Their city, "You\'re 30 seconds from your number"'}, c:[U('f4q')]},
   {k:'ad', t:'Webinar page, not registered', s:'The next live date', d:{'Window':'Until the session','Creative':'Date, what you get, the guide cover'},
@@ -1450,17 +1450,17 @@ DEFS.push(
 {id:'pg-home', k:'page', t:'bayuti.com homepage', s:'The main website',
  d:{'Job':'Route people fast: buy a home, or grow your money. The home buying side carries no investment content.',
     'Fires':'page_viewed, cookie_consent, intent_selected, web_push_prompt_shown',
-    'Note':'Investor pages are out of this map; home buying pages link to the story page, FAQs, Readiness Kit, Finder and Quick Score'},
+    'Note':'Investor pages are out of this map; home buying pages link to the story page, FAQs, Readiness Kit, Finder and Bayuti Score'},
  c:[Q('Did they accept cookies?', Y('Full tracking: GA4, Meta, TikTok, Customer.io anonymous id', [U('home-q1')]),
      N('Essential only: no pixels and no retargeting; only forms they submit are tracked', [U('home-q1')]), {'Why it matters':'Without consent there is no Flow 4. Getting the email on this visit matters more.'})]},
 Q('Did they pick "Buy a home"?', Y('intent = home_buyer', [U('home-hb')]),
   N('', [Q('Did they pick "Grow my money"?', Y('intent = investor', [{k:'exit', t:'Investor journey', s:'Separate investor funnel, not in this map'}]),
      N('Didn\'t choose', [Q('Did they visit any home buying page?', Y('Tagged home buyer from the pages they viewed', [U('home-hb')]), N('', [U('exit-intent')]))]))]), null, 'home-q1'),
 {id:'home-hb', k:'page', t:'bayuti.com home buying section', s:'Menu: how it works, FAQs, Kit, Finder, Score',
- d:{'Menu':['How it works (the story page)','FAQs','Readiness Kit','Finder','Quick Score','About, Shariah and regulation','Talk to us'],
+ d:{'Menu':['How it works (the story page)','FAQs','Readiness Kit','Finder','Bayuti Score','About, Shariah and regulation','Talk to us'],
     'Fires':'page_viewed with section; nav_clicked with item'},
  c:[U('hb-q1')]},
-Q('Did they take the Quick Score?', Y('quick_score_completed', [U('a-qs')]), N('', [U('hb-q2')]), {'Order':'Choices asked in order of value; each No checks the next one'}, 'hb-q1'),
+Q('Did they take the Bayuti Score?', Y('quick_score_completed', [U('a-qs')]), N('', [U('hb-q2')]), {'Order':'Choices asked in order of value; each No checks the next one'}, 'hb-q1'),
 Q('Did they open the Readiness Kit?', Y('', [U('pg-kit')]), N('', [U('hb-q3')]), null, 'hb-q2'),
 Q('Did they open Finder?', Y('finder_opened', [U('pg-finder')]), N('', [U('hb-q4')]), null, 'hb-q3'),
 Q('Did they open the FAQs?', Y('', [U('pg-faq')]), N('', [U('hb-q5')]), null, 'hb-q4'),
@@ -1470,7 +1470,7 @@ Q('Did they tap Call us?', Y('call_us_clicked', [U('a-chat')]), N('About to leav
 
 {id:'pg-trust', k:'page', t:'About, Shariah and regulation', s:'bayuti.com/about',
  d:{'On the page':'Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the FCA (FRN 822039); Islamic Finance Advisory certificate 2578875-01; 77 Marsh Wall; live Trustpilot widget','Fires':'trust_page_viewed (+3 points)'},
- c:[Q('Did they go on to the Quick Score?', Y('quick_score_completed', [U('a-qs')]), N('', [U('exit-intent')]))]},
+ c:[Q('Did they go on to the Bayuti Score?', Y('quick_score_completed', [U('a-qs')]), N('', [U('exit-intent')]))]},
 
 {id:'exit-intent', k:'page', t:'Exit intent offer', s:'Once per visit · the Readiness Kit by email',
  d:{'Desktop':'Mouse leaves towards the tab bar','Mobile':'Fast scroll up or back button, after 20 seconds on the page','Offer':'"Before you go: the 12 things you need to buy a home. Free, by email."','Rules':'Once per visit, never on the first 10 seconds, never over a form someone is filling in','Fires':'exit_offer_shown, exit_offer_accepted'},
@@ -1487,15 +1487,15 @@ Q('Did they tap Call us?', Y('call_us_clicked', [U('a-chat')]), N('About to leav
 /* ---------- FAQ page ---------- */
 {id:'pg-faq', k:'page', t:'FAQ page', s:'bayuti.com/faqs · 9 tabs · search',
  d:{'What it is':'The master FAQ: every home buying question in 9 tabs, with search. The same answers feed the app\'s Help and Support.',
-    'Each answer':'Two sentence answer, then detail, then one CTA (Quick Score, Kit or Finder), then "Was this helpful?"',
+    'Each answer':'Two sentence answer, then detail, then one CTA (Bayuti Score, Kit or Finder), then "Was this helpful?"',
     'Fires':'faq_viewed (category, question), faq_searched (query), faq_no_result, faq_helpful (yes or no)',
     'Structured data':'FAQPage markup on every answer, for Google and AI answers'},
  c:[Q('Did they find their answer?',
-    Y('faq_helpful = yes', [Q('Did they click the CTA under the answer?', Y('Quick Score, Kit or Finder', [U('faq-cta')]),
+    Y('faq_helpful = yes', [Q('Did they click the CTA under the answer?', Y('Bayuti Score, Kit or Finder', [U('faq-cta')]),
        N('', [Q('Do we know who they are?', Y('Known contact: +3 points; topic stored as faq_topic', [U('faq-known')]), N('Anonymous', [U('exit-intent')]))]))]),
     N('faq_no_result or helpful = no', [Q('Did they use "Ask us"?', Y('Question goes to the home buying team, who reply by email or call; asked 3 times = a new FAQ', [U('a-chat')]),
        N('Gap logged weekly for the content and GEO team', [U('exit-intent')]))]))]},
-Q('Which CTA did they click?', Y('Quick Score', [U('a-qs')]), N('Kit or Finder', [U('pg-kit'), U('pg-finder')]), null, 'faq-cta'),
+Q('Which CTA did they click?', Y('Bayuti Score', [U('a-qs')]), N('Kit or Finder', [U('pg-kit'), U('pg-finder')]), null, 'faq-cta'),
 Q('Was the topic halal, cost or risk?', Y('Their next Flow 1 email swaps in the matching answer: V3 for halal, the Day 5 city costs for cost, "The catch" for risk'), N('Flow 1 carries on as planned'), null, 'faq-known'),
 
 /* ---------- Readiness Kit ---------- */
@@ -1523,8 +1523,8 @@ Q('Have they ticked anything in the last 7 days?', Y('Progress push every 3 days
 {id:'f11', k:'flow', t:'Flow 11 · Finder', s:'Browse, shortlist, alerts, submit',
  d:{'Enters on':'finder_opened','Leaves when':'property_submitted','Goal':'A home submitted to the team','Note':'Shortlist and alert emails count towards the 1 email a day cap; Flow 3 overrides everything'},
  c:[Q('Did they search with a budget?', Y('finder_search', [Q('Are there homes within their budget?', Y('', [U('fi-view')]),
-      N('No matches', [{k:'info', t:'On screen: nothing in budget yet', s:'Widen the area, or check what lifts your budget', d:{'Shows':'Nearest areas with matches, and a link to the Quick Score'}},
-        Q('Did they take the Quick Score to check their budget?', Y('quick_score_completed', [U('a-qs')]),
+      N('No matches', [{k:'info', t:'On screen: nothing in budget yet', s:'Widen the area, or check what lifts your budget', d:{'Shows':'Nearest areas with matches, and a link to the Bayuti Score'}},
+        Q('Did they take the Bayuti Score to check their budget?', Y('quick_score_completed', [U('a-qs')]),
           N('', [Q('Did they set an alert for that area?', Y('search_alert_set: email needed', [U('fi-alert')]), N('', [U('exit-intent')]))]))]))]),
     N('Just browsing', [U('fi-view')]))]},
 Q('Did they view the same home 2 or more times?', Y('High intent: +10 points; next day push "Still thinking about [street]?"', [U('fi-short')]), N('', [U('fi-short')]), null, 'fi-view'),
@@ -1558,7 +1558,7 @@ Q('Did they shortlist a home?',
   Q('Did their email bounce?', Y('Ask for a new email by SMS or web push if we have one; otherwise suppress'), N('Carry on')),
   Q('Did they give a mobile number?', Y('SMS for webinar and call reminders only, always with STOP'), N('Email and web push only')),
   Q('Is their city one we cover?', Y('City version of every message'), N('City waitlist: "We\'re not in [town] yet." Told first when we launch; national content meanwhile')),
-  Q('Are they buying with someone else?', Y('Joint buyer: invite the partner to the Quick Score; both linked in HubSpot; one score per household'), N('Single buyer')),
+  Q('Are they buying with someone else?', Y('Joint buyer: invite the partner to the Bayuti Score; both linked in HubSpot; one score per household'), N('Single buyer')),
   Q('Did they come back to the site while in a flow?', Y('Known visitor: page views add points; a Finder or costs visit sends the next relevant message early'), N('Flow runs on schedule')),
   Q('Did they make a complaint?', Y('All marketing paused; handled under the complaints process; no review asks for 12 months'), N('Carry on')),
   Q('Have they shown signs of vulnerability?', Y('Consumer Duty: flagged in HubSpot; human contact only; automated push off; slower pace'), N('Carry on')),
@@ -1612,7 +1612,7 @@ NCHI('n-g0', [
 
 /* ---------------- GOAL 1 ---------------- */
 {id:'g1', k:'goal', t:'Goal 1 · Known lead', s:'We have their email',
- d:{'Reached when':'lead_created: from the Quick Score, Readiness Kit, Finder shortlist, webinar sign up or the exit offer','HubSpot':'Contact created or merged, lifecycle hb_lead, highest_goal = 1',
+ d:{'Reached when':'lead_created: from the Bayuti Score, Readiness Kit, Finder shortlist, webinar sign up or the exit offer','HubSpot':'Contact created or merged, lifecycle hb_lead, highest_goal = 1',
     'Then':'Flow 1 starts, plus their city flow and situation flow','Next goal':'Goal 2: engaged (40 points)'},
  c:[{k:'group', t:'Ways to Goal 1', s:'Each starts a version of Flow 1', c:['a-qs','a-kit','fi-short','a-webreg','a-chat','exit-intent'].map(U)},
     U('g1-tag'),
@@ -1772,7 +1772,7 @@ NCHI('n-g9', [
   {k:'info', t:'WhatsApp opt in', s:'Optional channel for call reminders and documents', d:{'Rule':'Opt in only; same caps as SMS'}},
   {k:'info', t:'Goal skippers', s:'Highest goal wins', d:{'Example':'A call booked from an ad skips Goals 1 to 3; the score is done on the call'}},
   {k:'info', t:'One person, many devices', s:'Identity stitching', d:{'How':'Email click identifies the browser; Customer.io merges anonymous history so the city and pages viewed carry over'}},
-  {k:'info', t:'Offline events', s:'Community events and stands', d:{'How':'City QR to the Quick Score with utm_source = event; staff tablet sign up starts Goal 1 the same day'}},
+  {k:'info', t:'Offline events', s:'Community events and stands', d:{'How':'City QR to the Bayuti Score with utm_source = event; staff tablet sign up starts Goal 1 the same day'}},
   {k:'info', t:'Win back', s:'Closed lost contacts at 180 days', d:{'Rule':'One email only, then monthly digest if they click'}},
   {k:'info', t:'Sales SLA alerts', s:'Missed tasks escalate', c:[U('sys')]},
   {k:'info', t:'Holdouts and testing', s:'10% holdout on Flows 1 and 6', d:{'Why':'So we can show what the flows add, not just what they touch'}}
@@ -1809,7 +1809,7 @@ CITIES.forEach(([slug, name, price, rent, renters, tier, angle]) => {
     {k:'msg', t:'Day 5: what a home in ' + name + ' really costs', s:'Email + Push', d:{'Example':'Price ' + gbp(price) + ', home deposit ' + gbp(dep) + ', starting share and monthly rent [figures to confirm with sales]','Push':name + ': ten years of rent vs a home'}},
     Q('Does their home deposit reach ' + gbp(dep) + '?', Y('Ready range for ' + name, [U('sit-ready')]), N('Building a home deposit', [U('sit-build')])),
     Q('Are there homes in Finder within their budget in ' + name + '?', Y('Weekly ' + name + ' homes digest', [U('fi-alert')]), N('Homes waitlist: told when one lands; nearby areas shown', [U('pg-finder')])),
-    Q(tier===1 ? 'Is there a ' + name + ' event this month?' : 'Is there an online session this month?', Y(tier===1 ? 'Local event invite: in person Q&A, QR to the Quick Score' : 'Webinar invite with ' + name + ' numbers', [U('f2')]), N('Monthly ' + name + ' digest: rent, prices, new homes')),
+    Q(tier===1 ? 'Is there a ' + name + ' event this month?' : 'Is there an online session this month?', Y(tier===1 ? 'Local event invite: in person Q&A, QR to the Bayuti Score' : 'Webinar invite with ' + name + ' numbers', [U('f2')]), N('Monthly ' + name + ' digest: rent, prices, new homes')),
     {k:'msg', t:'Monthly ' + name + ' digest', s:'Email + Push · for quiet leads', d:{'What it says':'This month\'s rent and price figures, new homes, next event','Push':'This month in ' + name}}
    ]});
 });
@@ -1821,7 +1821,7 @@ DEFS.push({id:'city-other', k:'flow', t:'Everywhere else', s:'Not a CrowdtoLive�
 const SIT = (id, t, s, d, c) => ({id, k:'flow', t, s, d, c});
 DEFS.push(
 {id:'sits', k:'group', t:'Situation flows', s:'12 situations; content swaps by situation',
- d:{'How we know':'Quick Score answers (home deposit, work type, credit, timing), plus one click "What best describes you?" in Day 1 and on the score page','More than one':'Priority order: turned down, buying together, self employed, credit, then the rest','Rule':'The situation changes the words, examples, video and sales script; the goal ladder stays the same'},
+ d:{'How we know':'Bayuti Score answers (home deposit, work type, credit, timing), plus one click "What best describes you?" in Day 1 and on the score page','More than one':'Priority order: turned down, buying together, self employed, credit, then the rest','Rule':'The situation changes the words, examples, video and sales script; the goal ladder stays the same'},
  c:['sit-rent','sit-refused','sit-faith','sit-self','sit-joint','sit-build','sit-ready','sit-credit','sit-family','sit-parents','sit-newuk','sit-investor'].map(U)},
 SIT('sit-rent','Renting, wants to stop paying rent','The default story',
  {'Swaps':'Ten years of rent hero, the rent trap chapter, V2','Sales script':'What you pay now vs what you\'d own'},
@@ -1873,8 +1873,8 @@ const TRIGGERS = [
  ['situation_selected','"What best describes you?" answer','Website, email','situation','Situation flow',''],
  ['web_push_opt_in','Browser notifications allowed','Website','city','Web push only flow',''],
  ['exit_offer_shown / accepted','Leaving the page','Website','page','Kit by email; Goal 1 if accepted',''],
- ['quick_score_started','First answer in the Quick Score','Website','city','Score abandon nudge after 30 minutes',''],
- ['quick_score_completed','Quick Score submitted','Website','score, band, home_deposit, income, debts, work_type, credit, timing','Goal 1; Flow 1 score version',''],
+ ['quick_score_started','First answer in the Bayuti Score','Website','city','Score abandon nudge after 30 minutes',''],
+ ['quick_score_completed','Bayuti Score submitted','Website','score, band, home_deposit, income, debts, work_type, credit, timing','Goal 1; Flow 1 score version',''],
  ['readiness_kit_requested','Kit asked for by email','Website','items_ticked','Goal 1; Flow 1 kit version; Flow 12',''],
  ['kit_item_ticked','A Kit box ticked','Website, account','item, total','Flow 12 progress','2'],
  ['kit_complete','All 12 ticked','Website, account','','Score push; Flow 12 ends',''],
@@ -1946,7 +1946,7 @@ const NUDGES = [
  ['Goal 0','Left, anonymous','Day 1, 4, 9','Rent, halal, webinar pushes','Web push','Stops after 3'],
  ['Goal 0','Left, anonymous','Day 3, 7, 14, 21','V1, trust, webinar, buyer story','Ads','Parked at Day 30'],
  ['Goal 0','Returns','Next visit','"Welcome back. Your {city} numbers are still here."','On page','Exit offer again'],
- ['Goal 1','Quick Score started, not finished','30 minutes','Finish your score in 30 seconds','Web push or ad','Retargeting'],
+ ['Goal 1','Bayuti Score started, not finished','30 minutes','Finish your score in 30 seconds','Web push or ad','Retargeting'],
  ['Goal 1','Day 0 not opened','48 hours','Resend: "Your number is waiting"','Email','Day 3'],
  ['Goal 1','No opens at all','Day 5','Email off; push and SMS on','Push, SMS','Day 14 Flow 6'],
  ['Goal 1','No city given','Day 0 and Day 5','"Where do you want to live?"','Email','National version'],
@@ -1995,7 +1995,7 @@ DEFS.push(
 
 /* --- on screen, the moment it happens --- */
 {id:'fh-rescue', k:'page', t:'On screen: rescue panel', s:'Shows instantly on zero results in Finder',
- d:{'Headline':'Nothing here yet. Try one of these.','One tap fixes':['Widen the map by 5 miles ({{count}} homes)','Nearby areas where your budget goes further','Add flats or 2 beds','Check what lifts your budget (Quick Score)','Tell me when one lands (alert)'],
+ d:{'Headline':'Nothing here yet. Try one of these.','One tap fixes':['Widen the map by 5 miles ({{count}} homes)','Nearby areas where your budget goes further','Add flats or 2 beds','Check what lifts your budget (Bayuti Score)','Tell me when one lands (alert)'],
     'Fires':'finder_no_results, rescue_fix_used (fix)'},
  c:[Q('Did they use a one tap fix?',
     Y('rescue_fix_used', [Q('Did the fix show homes in budget?', Y('Back into Finder with results', [U('fi-view')]), N('Next fix offered; second miss starts the tips series', [U('fh-tips')]))]),
@@ -2188,7 +2188,7 @@ const HB = {
  entry:'Any home buyer touch: ads, Google, AI answers, bayuti.com, referrals, events, retargeting',
  exit:'call_completed, unsubscribe, or 21 days with no action (to Flow 6, re-engagement)', horizon:'21 days',
  rules:['No investment content anywhere in this flow. Nearly ready people cross to the Investor flow, where the risk banner starts.','One email a day at most; every email has one push; SMS only for calls and webinars.','Quiet hours 21:00 to 08:00 UK.','10% holdout gets no Flow 1 emails, so we can prove what the flow adds.'],
- funnel:[['Landing page visitors',1000,''],['Start the Quick Score',250,'25% of visitors'],['Finish it and give an email (lead)',150,'60% of starters'],['Reach 40 engagement points',52,'35% of leads'],['Complete the full Bayuti Score',30,'20% of leads'],['Ready or Nearly ready',18,'60% of scores'],['Book a call',9,'50%'],['Complete the call',7,'75% show rate']],
+ funnel:[['Landing page visitors',1000,''],['Start the Bayuti Score',250,'25% of visitors'],['Finish it and give an email (lead)',150,'60% of starters'],['Reach 40 engagement points',52,'35% of leads'],['Complete the full Bayuti Score',30,'20% of leads'],['Ready or Nearly ready',18,'60% of scores'],['Book a call',9,'50%'],['Complete the call',7,'75% show rate']],
  funnelNote:'Starting numbers for the first 30 days, then replaced by our own. Cost per completed call at these rates: about £230 if a lead costs £11.',
  sections:{
  way:[
@@ -2197,13 +2197,13 @@ const HB = {
     budget:'Test: £30 a day per city for 14 days, then move money to the two best cities [to confirm]',
     exp:[['Click through rate',1.0,'%','All industry Meta traffic CTR is 1.71% (WordStream 2025). We are finance, cold, and asking for a big decision, so we start lower. Below 0.9% Meta makes impressions dearer, so that is our floor.'],
          ['Cost per click',0.90,'£','UK finance clicks run above the global average; £0.90 is a cautious start.',true],
-         ['Visitor to lead',8,'%','Cold traffic to a long story page. The Quick Score sits on screen one so we can do better; 8% is the floor.'],
+         ['Visitor to lead',8,'%','Cold traffic to a long story page. The Bayuti Score sits on screen one so we can do better; 8% is the floor.'],
          ['Cost per lead',11,'£','£0.90 ÷ 8%. Meta finance lead costs average about $39 across countries, but our lead is a free score, not a form for a call.',true]],
     track:['page_viewed with utm_source, utm_campaign, utm_content = ad id','Meta Pixel and TikTok Pixel through GTM, plus Customer.io JS on the page','Fofee (GTM), Omar (Customer.io JS)','Meta Events Manager shows PageView and Lead; Customer.io shows the person with first_utm_content'],
     fix:'Meta Pixel fires PageView only today. Add Lead on quick_score_completed.'}),
   B('HB-W2','page','Google: 3 guides and 11 city pages',{owner:'Omar', also:'Fofee (content), SJ', when:'Always on',
-    what:'Shariah home buying guide, Buy without a mortgage, Home financing explained, plus /crowdtolive/{city}. Each ends with the Quick Score.',
-    exp:[['Guide reader to Quick Score click',6,'%','Search readers are researching, not ready. 6% matches a good content to tool click.']],
+    what:'Shariah home buying guide, Buy without a mortgage, Home financing explained, plus /crowdtolive/{city}. Each ends with the Bayuti Score.',
+    exp:[['Guide reader to Bayuti Score click',6,'%','Search readers are researching, not ready. 6% matches a good content to tool click.']],
     track:['page_viewed, quick_score_cta_clicked','GTM to GA4 and Customer.io','Fofee','GA4 DebugView shows both events with page path']}),
   B('HB-W3','ad','AI answers, PR and LinkedIn',{owner:'Darcy', also:'Fofee', when:'Weekly',
     what:'12 post LinkedIn series, trade press pieces, Reddit answers. Every link carries a UTM so we can see which ones bring people.',
@@ -2214,10 +2214,10 @@ const HB = {
     exp:[['Homepage visitors who pick Buy a home',30,'%','Most homepage traffic is investors today; this is the share we expect as home buyer ads grow.']],
     track:['intent_selected (home_buyer or investor)','GTM to Customer.io','Omar','Customer.io person attribute intent set']}),
   B('HB-W5','page','Story landing page with city',{owner:'Omar', also:'Fofee (copy), SJ', when:'Core page',
-    what:'crowdtolive.bayuti.com/. Components: C2 city hero, C3 live rent counter, C4 Quick Score, C5 Readiness Kit form, C6 FAQs, C7 Trustpilot, C8 exit offer, C9 web push prompt, C10 help strip: FAQs, Find out more, Call us.',
-    exp:[['Visitors who start the Quick Score',25,'%','The score is above the fold and needs no email to start.'],['Bounce rate',55,'%','Story pages from social bounce a lot; under 55% means the hero works.',true]],
+    what:'crowdtolive.bayuti.com/. Components: C2 city hero, C3 live rent counter, C4 Bayuti Score, C5 Readiness Kit form, C6 FAQs, C7 Trustpilot, C8 exit offer, C9 web push prompt, C10 help strip: FAQs, Find out more, Call us.',
+    exp:[['Visitors who start the Bayuti Score',25,'%','The score is above the fold and needs no email to start.'],['Bounce rate',55,'%','Story pages from social bounce a lot; under 55% means the hero works.',true]],
     track:['page_viewed (city, utm), scroll_depth 25/50/75','GTM','Fofee','GA4 engagement report by city']}),
-  B('HB-W6','form','Quick Score (the lead moment)',{owner:'Omar', also:'Ridhima (event), Fofee', when:'On the story page, guides and city pages',
+  B('HB-W6','form','Bayuti Score (the lead moment)',{owner:'Omar', also:'Ridhima (event), Fofee', when:'On the story page, guides and city pages',
     what:'Six questions, no credit check: home deposit, income, monthly debts, work type, credit (self rated), when. Then city, first name, email, consent. Shows the score on screen and sends it by email.',
     exp:[['Starters who finish and give an email',60,'%','The score is shown only after the email, and people have already put in five answers.']],
     track:['quick_score_started, quick_score_completed with every answer','Page to Customer.io identify plus track; HubSpot form submit','Omar and Ridhima','Test person appears in Customer.io with all 12 attributes and in HubSpot within 15 minutes']}),
@@ -2233,11 +2233,11 @@ const HB = {
  data:[
   B('HB-D1','data','Who they are and what they agreed to',{owner:'Omar', also:'Ridhima (checks it), Fofee (HubSpot)',
     what:'email, first_name, mobile (optional), marketing_consent, sms_consent, web_push_opt_in.',
-    fields:[['email','email','id (Customer.io person id)','Quick Score form'],['first_name','firstname','first_name','Quick Score form'],['mobile','phone','phone','Webinar or call booking'],['marketing consent','hs_marketable_status + subscription','unsubscribed (false)','Form tick box'],['sms_consent','new: sms_consent','sms_consent','Form tick box'],['web push','not in HubSpot','web_push_opt_in','Browser']],
+    fields:[['email','email','id (Customer.io person id)','Bayuti Score form'],['first_name','firstname','first_name','Bayuti Score form'],['mobile','phone','phone','Webinar or call booking'],['marketing consent','hs_marketable_status + subscription','unsubscribed (false)','Form tick box'],['sms_consent','new: sms_consent','sms_consent','Form tick box'],['web push','not in HubSpot','web_push_opt_in','Browser']],
     track:['identify on form submit','Page to Customer.io; HubSpot form','Ridhima','Seed test shows consent fields filled in both tools']}),
-  B('HB-D2','data','The Quick Score answers (the simulation)',{owner:'Omar', also:'Ridhima (checks it), Fofee',
+  B('HB-D2','data','The Bayuti Score answers (the simulation)',{owner:'Omar', also:'Ridhima (checks it), Fofee',
     what:'Every answer goes into Customer.io as person attributes and on the quick_score_completed event, not only a segment. The emails use these numbers.',
-    fields:[['home deposit (£)','deposit_amount_ctl (number)','home_deposit','Quick Score'],['home deposit status','deposit_status (Deposit ready, Partial, No deposit yet) set by rule','home_deposit_status','Rule: 10% of city price'],['income band','new: income_band','income_band','Quick Score'],['monthly debts (£)','new: monthly_debts','monthly_debts','Quick Score'],['work type','new: work_type','work_type','Quick Score'],['credit (self rated)','new: credit_self_rated','credit_self_rated','Quick Score'],['when','when_are_you_planning_to_buy_your_home_','timing','Quick Score'],['city','which_city_are_you_planning_to_buy_a_property_in (dropdown)','city, city_slug','Quick Score or ?city='],['score and band','new: quick_score, quick_score_band','quick_score, quick_score_band','Calculated on the page']],
+    fields:[['home deposit (£)','deposit_amount_ctl (number)','home_deposit','Bayuti Score'],['home deposit status','deposit_status (Deposit ready, Partial, No deposit yet) set by rule','home_deposit_status','Rule: 10% of city price'],['income band','new: income_band','income_band','Bayuti Score'],['monthly debts (£)','new: monthly_debts','monthly_debts','Bayuti Score'],['work type','new: work_type','work_type','Bayuti Score'],['credit (self rated)','new: credit_self_rated','credit_self_rated','Bayuti Score'],['when','when_are_you_planning_to_buy_your_home_','timing','Bayuti Score'],['city','which_city_are_you_planning_to_buy_a_property_in (dropdown)','city, city_slug','Bayuti Score or ?city='],['score and band','new: quick_score, quick_score_band','quick_score, quick_score_band','Calculated on the page']],
     track:['quick_score_completed {all answers}','Page to Customer.io and HubSpot','Ridhima','All fields filled for 3 test people in 3 cities']}),
   B('HB-D3','data','Where they came from',{owner:'Omar', also:'Fofee (HubSpot dropdown)',
     what:'First and last touch, kept forever, so cost per lead and cost per call can be worked out per ad.',
@@ -2263,7 +2263,7 @@ const HB = {
     list:['Switch off every HubSpot workflow that sends a marketing email or adds people to a marketing list (keep the ones that only send webhooks or create sales tasks)','Stop all scheduled HubSpot marketing emails and newsletters','HubSpot forms: no follow up email on any form','Rebuild any HubSpot list used for sending as a Customer.io segment','Set contacts to non marketing in HubSpot once Customer.io is sending (fewer paid marketing contacts)','Note each switch off with its date in the comments']})
  ],
  emails:[
-  B('HB-E1','email','Day 0 · Your Quick Score is in',{owner:'Fofee', msg:'hb1', when:'Within 5 minutes of quick_score_completed',
+  B('HB-E1','email','Day 0 · Your Bayuti Score is in',{owner:'Fofee', msg:'hb1', when:'Within 5 minutes of quick_score_completed',
     exp:[['Open rate',45,'%','Triggered by their own request a few minutes ago. Welcome emails open 35.5% (Omnisend, Apple Privacy included) to 83.6% (GetResponse, inflated by Apple Privacy). Our campaign sends open at 20 to 23.5%, so 45% is a careful middle.'],['Click rate',12,'%','It carries the thing they asked for. Triggered emails click about 6 times campaign emails (4.7% vs 0.74%, Omnisend 2025); our campaigns click 0.9 to 1.5%.'],['Goal: breakdown_viewed',10,'%','Most clickers open the breakdown.']],
     track:['breakdown_viewed','Score page to Customer.io','Omar','Link has utm_content=HB-E1 and the event shows in the log']}),
   B('HB-E2','email','Day 1 · Plot twist: no mortgage',{owner:'Fofee', msg:'hb2', when:'Day 1, 10:00',
@@ -2362,7 +2362,7 @@ const HB = {
   B('HB-T3','training','Do and don\'t say',{owner:'SJ', what:'Home deposit not deposit; no savings words; CrowdtoLive® is not called FCA regulated; no investment content in home buyer messages.', exp:[['Team members trained',100,'%','']]}),
   B('HB-T4','training','How to use this board',{owner:'Fofee', what:'A 10 minute screen recording: find your name, tick your boxes, comment, read Expected vs Actual.', exp:[['Owners who have ticked at least once',100,'%','']]}),
   B('HB-T5','training','Making videos with Claude',{owner:'Darcy', also:'Fofee', what:'Claude writes the script, we record the screens and add screenshots, Darcy edits. One video a week until V1 to V4 and the city cuts are done.', exp:[['Videos done',4,'','V1 to V4']]}),
-  B('HB-T6','page','The customer library on the website',{owner:'Omar', also:'Darcy, Fofee', what:'Every video, guide, FAQ and webinar replay lives on bayuti.com/learn, not only in emails. Each item has the Quick Score under it.', exp:[['Library visitors who start the Quick Score',8,'%','Educated visitors convert better.']], track:['library_item_viewed','GTM','Omar','']})
+  B('HB-T6','page','The customer library on the website',{owner:'Omar', also:'Darcy, Fofee', what:'Every video, guide, FAQ and webinar replay lives on bayuti.com/learn, not only in emails. Each item has the Bayuti Score under it.', exp:[['Library visitors who start the Bayuti Score',8,'%','Educated visitors convert better.']], track:['library_item_viewed','GTM','Omar','']})
  ]}
 };
 
@@ -2464,8 +2464,8 @@ const INV = {
 /* Blocks: ['p',text] ['big',number,label] ['stats',[[n,l],...]] ['steps',[[t,x],...]] ['ticks',[...]] ['faq',[[q,a],...]] ['quote',text,who] ['video',title,len] ['chips',[...]] ['note',text] ['h',text] */
 const FN = '{{customer.first_name | default: "there"}}', CITY = '{{customer.city | default: "your city"}}';
 const EMAILS = {
- hb1:{from:'Bayuti Home Buying', subject:'Your Quick Score is in (no credit files were harmed)', preview:'Your number, what it opens up in '+CITY+', and the one thing that moves it most.',
-  kicker:'Quick Score', h:'Your number is in, '+FN+'.', sub:'And it comes with a plan, not a lecture.',
+ hb1:{from:'Bayuti Home Buying', subject:'Your Bayuti Score is in (no credit files were harmed)', preview:'Your number, what it opens up in '+CITY+', and the one thing that moves it most.',
+  kicker:'Bayuti Score', h:'Your number is in, '+FN+'.', sub:'And it comes with a plan, not a lecture.',
   blocks:[['big','{{customer.quick_score}}','out of 100 · '+'{{customer.quick_score_band}}'],
    ['p','Here\'s the short version: you could own a home in '+CITY+' without a mortgage. You buy a share with your home deposit, co own the rest, and pay rent only on the part you don\'t own yet. Then you buy more, bit by bit, until it\'s all yours.'],
    ['stats',[['{{city.ten_year_rent}}','ten years of rent in '+CITY],['{{city.ftb_price}}','a typical first home there'],['{{city.home_deposit_10}}','a 10% home deposit']]],
@@ -2479,9 +2479,9 @@ const EMAILS = {
    ['p','Same home, same keys, same front door. Just a different way to get there.']],
   cta:['Watch the 90 seconds','lp'], ps:'P.S. Your co owners are people, not a bank. More on that on Day 7.',
   push:['No mortgage. Really.','Watch how in 90 seconds']},
- hb3:{subject:'Your number is still waiting (it\'s very patient)', preview:'Your Quick Score and the homes it could open in '+CITY+'.',
-  kicker:'In case you missed it', h:'Still here. Still yours.', sub:'Your Quick Score didn\'t go anywhere. Neither did the plan.',
-  blocks:[['big','{{customer.quick_score}}','your Quick Score'],['p','Two minutes to see what it means in '+CITY+', and the one change that moves it most.']],
+ hb3:{subject:'Your number is still waiting (it\'s very patient)', preview:'Your Bayuti Score and the homes it could open in '+CITY+'.',
+  kicker:'In case you missed it', h:'Still here. Still yours.', sub:'Your Bayuti Score didn\'t go anywhere. Neither did the plan.',
+  blocks:[['big','{{customer.quick_score}}','your Bayuti Score'],['p','Two minutes to see what it means in '+CITY+', and the one change that moves it most.']],
   cta:['Open my breakdown','score'], push:['Your number is waiting','Tap to see what it opens up']},
  hb4:{subject:'The 5 questions everyone asks us (and the one they whisper)', preview:'Spoiler for the whisper: yes, there is a catch. Here it is in full.',
   kicker:'Straight answers', h:'Five questions. Zero waffle.', sub:'Plus the one people whisper: "what\'s the catch?"',
@@ -2506,7 +2506,7 @@ const EMAILS = {
    ['h','Live this month: Your Guide to Homebuying'],['p','45 minutes, your city\'s numbers, a live Bayuti Score walk through and your questions answered. Everyone who joins gets the first edition of our guide and priority with the sales team.']],
   cta:['Questions? Read the answers','faq'], cta2:['Grab a seat at the webinar','web'], push:['Live this month','Your Guide to Homebuying. Grab a seat.']},
  hb8:{subject:'How close are you, really? 2 minutes to find out.', preview:'Your Bayuti Score: real numbers, a clear answer, and a plan either way.',
-  kicker:'Bayuti Score', h:'Two minutes. One honest answer.', sub:'Your Quick Score was the trailer. This is the film.',
+  kicker:'Bayuti Score', h:'Two minutes. One honest answer.', sub:'Your Bayuti Score was the trailer. This is the film.',
   blocks:[['p','The Bayuti Score uses your real home deposit, your real income and real '+CITY+' prices to tell you where you stand: Ready, Nearly ready, or Not yet, with exactly what to change.'],
    ['ticks',['No credit check','Takes about 2 minutes','A plan whatever your result']],['note','The Bayuti Score is a readiness check, not a credit decision.']],
   cta:['Get my Bayuti Score','score'], push:['Get your Bayuti Score','2 minutes. No credit check.']},
@@ -2618,8 +2618,8 @@ HB.sections.people = HB.sections.people.filter(b=>b.id!=='HB-T5');
 HB.sections.video = [
  PLAYBOOK('HB'),
  V('HB-V1','V1 · How CrowdtoLive® works in 90 seconds',{length:'90 seconds', used:'HB-E2, story page, retargeting Day 3, library', formats:'16:9 and 9:16, plus 30 and 15 second cuts for ads',
-   script:[['0 to 3s','"You\'ve already bought a house. It just isn\'t yours."','Rent payments stacking up on screen'],['3 to 20s','"Every month your rent pays off someone else\'s home. There\'s another way."','Rent counter ticking'],['20 to 45s','"Use your home deposit to buy a share. You own part of your home from day one."','Animation: a home, a slice turns green'],['45 to 65s','"You pay rent only on the part you don\'t own. Buy more, and your rent drops."','Slices fill, rent number falls'],['65 to 80s','"No mortgage. No interest. Certified Shariah compliant."','Three ticks, certificate number'],['80 to 90s','"Find out how close you are. Quick Score, 60 seconds."','End card: Quick Score button']],
-   shots:['Story page hero on a phone','The Quick Score screen','Simple animation of a home filling up in green (template)'], exp:VEXP(50)}),
+   script:[['0 to 3s','"You\'ve already bought a house. It just isn\'t yours."','Rent payments stacking up on screen'],['3 to 20s','"Every month your rent pays off someone else\'s home. There\'s another way."','Rent counter ticking'],['20 to 45s','"Use your home deposit to buy a share. You own part of your home from day one."','Animation: a home, a slice turns green'],['45 to 65s','"You pay rent only on the part you don\'t own. Buy more, and your rent drops."','Slices fill, rent number falls'],['65 to 80s','"No mortgage. No interest. Certified Shariah compliant."','Three ticks, certificate number'],['80 to 90s','"Find out how close you are. Bayuti Score, 60 seconds."','End card: Bayuti Score button']],
+   shots:['Story page hero on a phone','The Bayuti Score screen','Simple animation of a home filling up in green (template)'], exp:VEXP(50)}),
  V('HB-V2','V2 · Ten years of rent in your city',{length:'60 seconds, one cut per city', used:'HB-E5, city ads, city pages', formats:'16:9 and 9:16; 11 city versions from one template',
    script:[['0 to 3s','"Ten years of rent in {city}: {ten year total}."','The number, huge'],['3 to 25s','"A typical first home here is {price}. A 10% home deposit is {home deposit}."','City skyline, two numbers'],['25 to 50s','"With CrowdtoLive® you buy a share and pay rent only on the rest."','Same animation as V1'],['50 to 60s','"See your own numbers."','End card: simulator']],
    shots:['City skyline stock clip (licensed)','The simulator with that city\'s numbers'], how:'Make one master edit, then swap the numbers and skyline for each city from the city numbers sheet (ONS, refreshed monthly).', exp:VEXP(45)}),
@@ -2663,7 +2663,7 @@ HB.goal = 'Keys collected. For people who aren\'t ready yet: a monthly amount se
 HB.exit = 'Keys collected (then Flow 7, buying more), or unsubscribe, or 21 days quiet at any step (Flow 6)';
 HB.horizon = 'About 4 months to keys; the grow lane runs until the target is reached';
 HB.rules = ['The home buying lane carries no investment content. The grow lane is regulated: the risk warning first, Anouar then SJ sign off.','Nobody enters the grow lane without choosing it (Nearly ready result, Not ready opt in, or owners buying more).','One email a day at most across every lane; every email has one push; SMS only for calls, KYC help and webinars.','Quiet hours 21:00 to 08:00 UK. 10% holdout on the nurture emails.','Direct Debit is never pre ticked. First time investors get the 24 hour cooling off [confirm with SJ].'];
-HB.funnel = [['Landing page visitors',1000,''],['Start the Quick Score',250,'25%'],['Give an email (lead)',150,'60%'],['Reach 40 points',52,'35% of leads'],['Full Bayuti Score',30,'20% of leads'],['Ready',12,'40% of scores'],['Call completed',7,'60% of Ready'],['Home approved',5,'70%'],['Keys collected',3,'60%']];
+HB.funnel = [['Landing page visitors',1000,''],['Start the Bayuti Score',250,'25%'],['Give an email (lead)',150,'60%'],['Reach 40 points',52,'35% of leads'],['Full Bayuti Score',30,'20% of leads'],['Ready',12,'40% of scores'],['Call completed',7,'60% of Ready'],['Home approved',5,'70%'],['Keys collected',3,'60%']];
 HB.funnelNote = 'Grow lane, per 100 Nearly ready people: 30 choose a plan, 20 get the app, 14 verify, 10 invest their first £50, 5 set a monthly amount, 4 switch on auto reinvest. Starting numbers, replaced by ours after 30 days.';
 
 const R2 = (id,t,o) => B(id,'email',t,Object.assign({owner:'Fofee'},o));
@@ -2831,10 +2831,10 @@ const TEAM = ['The Bayuti team','Own together. Owe no one.'];
 const RVO = () => ['compare','Renting',['Rent that never comes back','A landlord decides if you can paint','Moving when someone else says so','Nothing to show after ten years'],'Owning with CrowdtoLive®',['A share with your name on it from day one','Your walls, your colours, your rules','Rent only on the part you don\'t own yet','Buy more and watch your rent fall']];
 
 Object.assign(EMAILS, {
- hb1:{from:'Alex at Bayuti', subject:'You\'ve been paying for a home for years. Just not yours.', preview:'Your Quick Score is in, and it comes with a way out of renting.',
-  kicker:'Your Quick Score', art:'🔑', h:'You\'ve already paid for a house, '+FN+'. *It just isn\'t yours.*', sub:'Your Quick Score is in. Let\'s change who the house belongs to.',
+ hb1:{from:'Alex at Bayuti', subject:'You\'ve been paying for a home for years. Just not yours.', preview:'Your Bayuti Score is in, and it comes with a way out of renting.',
+  kicker:'Your Bayuti Score', art:'🔑', h:'You\'ve already paid for a house, '+FN+'. *It just isn\'t yours.*', sub:'Your Bayuti Score is in. Let\'s change who the house belongs to.',
   blocks:[['story','Every month, the rent leaves your account before you\'ve even had breakfast. It pays off somebody else\'s home. Year after year. And when you leave, you hand back the keys with nothing to show for it.'],
-   ['big','{{customer.quick_score}}','your Quick Score, out of 100 · {{customer.quick_score_band}}'],
+   ['big','{{customer.quick_score}}','your Bayuti Score, out of 100 · {{customer.quick_score_band}}'],
    ['p','Here\'s the thing nobody told you: you could own a home in '+CITY+' without a mortgage. You buy a share with your home deposit, co own the rest, and pay rent only on the part you don\'t own yet. Every share you add, your rent falls.'],
    RVO(),
    ['h','The one thing that moves your score most'],['p','{{customer.top_lever}}. Your full breakdown shows the other two, in plain English.']],
@@ -2848,9 +2848,9 @@ Object.assign(EMAILS, {
    ['moment','No loan. No interest. Certified Shariah compliant.','Own together. Owe no one.']],
   cta:['Watch the 90 seconds','lp'], sign:ALEX, ps:'P.S. Your co owners are people, not a bank. More on that on Day 7.',
   push:['No mortgage. Really. 🏡','90 seconds that could change where you live']},
- hb3:{from:'Alex at Bayuti', subject:'Your number is still here (it waited for you)', preview:'Your Quick Score and the homes it could open in '+CITY+'.',
-  kicker:'Still yours', art:'⏳', h:'Life got busy. *We get it.*', sub:'Your Quick Score waited. So did the plan.',
-  blocks:[['big','{{customer.quick_score}}','your Quick Score'],['p','Two minutes is all it takes to see what it means for a home in '+CITY+', and the one change that would move it most.']],
+ hb3:{from:'Alex at Bayuti', subject:'Your number is still here (it waited for you)', preview:'Your Bayuti Score and the homes it could open in '+CITY+'.',
+  kicker:'Still yours', art:'⏳', h:'Life got busy. *We get it.*', sub:'Your Bayuti Score waited. So did the plan.',
+  blocks:[['big','{{customer.quick_score}}','your Bayuti Score'],['p','Two minutes is all it takes to see what it means for a home in '+CITY+', and the one change that would move it most.']],
   cta:['Open my breakdown','score'], sign:ALEX, push:['Your number waited for you','Two minutes to see what it opens up']},
  hb4:{from:'Alex at Bayuti', subject:'The questions you ask at 2am (we answered them)', preview:'Including the one everyone whispers: what\'s the catch?',
   kicker:'Straight answers', art:'🌙', h:'The 2am questions. *Answered.*', sub:'Because buying a home shouldn\'t keep you up at night.',
@@ -2879,7 +2879,7 @@ Object.assign(EMAILS, {
    ['h','Live this month: Your Guide to Homebuying'],['p','45 minutes. Your city\'s numbers, a live Bayuti Score walk through, and your questions answered by the people who\'ll help you buy. Everyone who joins gets the first edition of our guide and priority with the sales team.']],
   cta:['Grab my seat','web'], cta2:['Or call us','call'], sign:ALEX, push:['"It was ours." 🗝️','A real story, and a seat at our live session']},
  hb8:{from:'Alex at Bayuti', subject:'You\'ve wondered for two weeks. Let\'s find out.', preview:'Your Bayuti Score: two minutes, real numbers, an honest answer.',
-  kicker:'Bayuti Score', art:'🎯', h:'Two minutes. *One honest answer.*', sub:'Your Quick Score was the trailer. This is the film.',
+  kicker:'Bayuti Score', art:'🎯', h:'Two minutes. *One honest answer.*', sub:'Your Bayuti Score was the trailer. This is the film.',
   blocks:[['story','Maybe you\'ve been checking listings at night. Maybe you\'ve done the maths on the back of a receipt. Either way, you deserve a real answer, not a maybe.'],
    ['p','The Bayuti Score uses your real home deposit, your real income and real '+CITY+' prices to tell you where you stand: Ready, Nearly ready, or Not yet, with exactly what to change.'],
    ['ticks',['No credit check','About 2 minutes','A plan whatever your result']],['note','The Bayuti Score is a readiness check, not a credit decision.']],
@@ -2924,7 +2924,7 @@ Object.assign(EMAILS, {
   cta:['See my progress','app'], sign:ALEX, push:['Closer than yesterday 🚪','{{event.stage_title}}']},
  hb17:{from:'Alex at Bayuti', subject:'Welcome home, {{customer.first_name | default: "there"}}.', preview:'Put the kettle on. It\'s your kettle, in your kitchen, in your home.',
   kicker:'Keys', art:'🏠', h:'Welcome *home.*', sub:'Put the kettle on. It\'s your kettle, in your kitchen, in your home.',
-  blocks:[['story','Remember the night you first did the Quick Score? This is where it was heading. The keys in your hand are real. The door is yours. Nobody is coming to inspect it.'],
+  blocks:[['story','Remember the night you first did the Bayuti Score? This is where it was heading. The keys in your hand are real. The door is yours. Nobody is coming to inspect it.'],
    ['big','{{customer.share_owned_pct}}%','of your home is yours today, and it only goes up from here'],
    ['video','A welcome from the team','30 seconds'],['dark','Own together. Owe no one.','And today, you do.']],
   cta:['See how your share grows','app'], sign:ALEX, push:['Welcome home 🏠','Put the kettle on. It\'s yours.']},
@@ -3003,22 +3003,22 @@ HB.sections.mcr = [
  MB('MCR-META','ad','Meta ads · "The receipt"',{owner:'Fofee', also:'Darcy (design), SJ, Anouar', when:'Launch week, always on', budget:'£30 a day for 14 days (about £420), then move money to the winning variant [to confirm]',
   platform:'meta',
   ad:{page:'Bayuti', variants:[
-    {name:'A · The receipt', visual:'A long white till receipt on Bayuti navy. Lines: RENT, MANCHESTER · £1,380 × 120 MONTHS · TOTAL £165,600 · ITEMS OWNED: 0. A neon green stamp: "THERE\'S A THIRD WAY".', primary:'Manchester, here\'s your receipt. 🧾\n\n£165,600 over ten years of rent, and not one brick with your name on it.\n\nThere\'s a third way: buy a share of your home with your home deposit, pay rent only on the part you don\'t own, and buy more over time. No mortgage. No interest.\n\nFind out how close you are. 60 seconds, no credit check.', headline:'£165,600. Items owned: 0.', desc:'Quick Score in 60 seconds', cta:'Learn more', bigline:'£165,600', smallline:'ITEMS OWNED: 0'},
-    {name:'B · The thank you note', visual:'A handwritten thank you card on a doormat: "Thanks for paying off my mortgage. Love, your landlord x".', primary:'Your landlord says thanks, Manchester. 💌\n\nEvery month, £1,380 of your money makes someone else a homeowner. Generous of you.\n\nHow about owning a share of your own home instead? Rent only on the part you don\'t own. Certified Shariah compliant. No mortgage.', headline:'Make the next thank you note yours', desc:'60 second Quick Score', cta:'Learn more', bigline:'Thanks x', smallline:'love, your landlord'},
+    {name:'A · The receipt', visual:'A long white till receipt on Bayuti navy. Lines: RENT, MANCHESTER · £1,380 × 120 MONTHS · TOTAL £165,600 · ITEMS OWNED: 0. A neon green stamp: "THERE\'S A THIRD WAY".', primary:'Manchester, here\'s your receipt. 🧾\n\n£165,600 over ten years of rent, and not one brick with your name on it.\n\nThere\'s a third way: buy a share of your home with your home deposit, pay rent only on the part you don\'t own, and buy more over time. No mortgage. No interest.\n\nFind out how close you are. 60 seconds, no credit check.', headline:'£165,600. Items owned: 0.', desc:'Bayuti Score in 60 seconds', cta:'Learn more', bigline:'£165,600', smallline:'ITEMS OWNED: 0'},
+    {name:'B · The thank you note', visual:'A handwritten thank you card on a doormat: "Thanks for paying off my mortgage. Love, your landlord x".', primary:'Your landlord says thanks, Manchester. 💌\n\nEvery month, £1,380 of your money makes someone else a homeowner. Generous of you.\n\nHow about owning a share of your own home instead? Rent only on the part you don\'t own. Certified Shariah compliant. No mortgage.', headline:'Make the next thank you note yours', desc:'60 second Bayuti Score', cta:'Learn more', bigline:'Thanks x', smallline:'love, your landlord'},
     {name:'C · Postcode carousel', visual:'Four cards: Ancoats, Chorlton, Levenshulme, Rusholme. Each a red brick terrace with a green "yours?" sticker on the door.', primary:'Renting in Manchester? Pick your postcode. 🐝\n\nWith CrowdtoLive® you buy a share of your home with your home deposit and pay rent only on the rest. Buy more over time, and your rent falls.', headline:'Renting in Chorlton? Own a share instead.', desc:'Check how close you are', cta:'Learn more', bigline:'Yours?', smallline:'Ancoats · Chorlton · Levenshulme · Rusholme'}
   ], audience:'Manchester and surrounding area. Renters, people browsing property portals, people interested in first homes. Exclude existing Bayuti leads (Customer.io audience sync).', note:'Check in Ads Manager whether a special ad category (housing or financial products) applies in the UK. If it does, age and postcode targeting are limited and the radius is wider.'},
   link:U_('meta','paid_social','mcr_meta_a'),
   pixel:['CrowdtoLive® Meta Pixel (its own dataset, not Bayuti\'s): PageView and ViewContent {city: manchester}','Lead on quick_score_completed (with event_id, so the Conversions API can dedupe)','GTM fires both; Customer.io JS stores first_utm_* on identify'],
   segment:SEG('MCR · Meta','city_slug = manchester AND first_utm_source = meta'),
   campaign:'C1 Flow 1 Nurture (Manchester row from the cities collection)',
-  exp:[['Click through rate',1.0,'%','All industry Meta traffic CTR is 1.71%; finance and cold, so we start lower. Under 0.9% Meta charges more per view.'],['Cost per click',0.90,'£','UK finance clicks run above average.',true],['Visitor to lead',8,'%','The Quick Score sits above the fold on the Manchester page.'],['Cost per lead',11,'£','£0.90 ÷ 8%.',true],['Leads in 14 days',38,'','£420 ÷ £11.']],
+  exp:[['Click through rate',1.0,'%','All industry Meta traffic CTR is 1.71%; finance and cold, so we start lower. Under 0.9% Meta charges more per view.'],['Cost per click',0.90,'£','UK finance clicks run above average.',true],['Visitor to lead',8,'%','The Bayuti Score sits above the fold on the Manchester page.'],['Cost per lead',11,'£','£0.90 ÷ 8%.',true],['Leads in 14 days',38,'','£420 ÷ £11.']],
   track:['page_viewed, quick_score_completed','Meta Pixel and Customer.io JS through GTM','Fofee','Events Manager shows Lead with city = manchester']}),
  MB('MCR-TIK','ad','TikTok · "POV: you paid for the house"',{owner:'Darcy', also:'Fofee (script), SJ, Anouar', when:'Launch week, always on', budget:'£20 a day for 14 days (about £280) [to confirm]', platform:'tiktok',
   ad:{handle:'@bayuti', length:'20 seconds, 9:16, captions burned in', script:[
     ['0 to 2s','On screen: "POV: you\'ve paid for a house in Manchester"','Creator dangles a set of keys, then hands them to someone off screen'],
     ['2 to 8s','"Ten years of rent here is about £165,600. That\'s a house. Just not yours."','Big number drops in: £165,600'],
     ['8 to 15s','"The cheat code nobody tells you: buy a share of your home with your home deposit. Pay rent only on the bit you don\'t own. Buy more over time. No mortgage. No interest."','Three quick cuts: share, rent, keys'],
-    ['15 to 20s','"Find out how close you are in 60 seconds."','End card: Quick Score · No credit check · CrowdtoLive® by Bayuti']],
+    ['15 to 20s','"Find out how close you are in 60 seconds."','End card: Bayuti Score · No credit check · CrowdtoLive® by Bayuti']],
    caption:'Manchester renters, this one\'s for you 🏠 #Manchester #FirstTimeBuyer #RentTrap #NoMortgage', cta:'Learn more', bigline:'£165,600', smallline:'POV: you paid for the house'},
   link:U_('tiktok','paid_social','mcr_tiktok_pov'),
   pixel:['CrowdtoLive® TikTok Pixel: ViewContent on page load','SubmitForm on quick_score_completed','ttclid kept on the visit; Customer.io stores first_utm_source = tiktok'],
@@ -3027,7 +3027,7 @@ HB.sections.mcr = [
   track:['page_viewed, quick_score_completed','TikTok Pixel through GTM','Fofee','TikTok Events Manager shows SubmitForm']}),
  MB('MCR-GOO','ad','Google search · people already looking',{owner:'Fofee', also:'SJ, Anouar', when:'Always on', budget:'£25 a day [to confirm]', platform:'google',
   ad:{keywords:['buy a house without a mortgage manchester','first time buyer manchester','shariah compliant home finance manchester','halal home finance manchester','islamic home finance manchester','rent to own manchester'], negatives:['council','jobs','room to rent','student'],
-   headlines:['Buy in Manchester. No Mortgage','Own a Share From Day One','Pay Rent Only on the Rest','Quick Score in 60 Seconds','No Credit Check to Start','Certified Shariah Compliant','No Loan. No Interest.','Your Rent Could Be Your Home','£165,600 of Rent. Or a Home?','Manchester Homes, Your Share'],
+   headlines:['Buy in Manchester. No Mortgage','Own a Share From Day One','Pay Rent Only on the Rest','Bayuti Score in 60 Seconds','No Credit Check to Start','Certified Shariah Compliant','No Loan. No Interest.','Your Rent Could Be Your Home','£165,600 of Rent. Or a Home?','Manchester Homes, Your Share'],
    descriptions:['Ten years of Manchester rent is about £165,600. Put your home deposit to work on a home.','Buy a share with your home deposit, pay rent on the rest, buy more over time.','Find out how close you are in 60 seconds. No credit check. Shariah compliant.','Bayuti is a trading name of ECMS Ltd, regulated by the FCA (FRN 822039).'],
    sitelinks:['How it works','Manchester numbers','Your questions answered','Live webinar'], display:'crowdtolive.bayuti.com/manchester',
    note:'Google requires financial services verification for UK finance ads before they serve; start it now. Never use "mortgage" as a promise and never say "shared ownership" in the ad (that is a government scheme).'},
@@ -3047,7 +3047,7 @@ HB.sections.mcr = [
   what:'Pitch the Manchester rent story to local and property press, with a quote from Anouar and a link with UTMs for each outlet.',
   ad:{outlets:['Manchester Evening News, money and property desk','BBC Radio Manchester','I Love Manchester','Place North West','The Mill (Manchester newsletter)','Asian Image'],
    headline:'Manchester renters hand over £165,600 a decade, and own nothing at the end of it',
-   release:['Manchester renters pay an average of £1,380 a month, or about £165,600 over ten years, according to the latest ONS figures. Nearly a third of Manchester households (32.3%) rent privately.','A typical first home in the city costs around £241,000, meaning a 10% home deposit of £24,100 sits out of reach for many renters while rent keeps climbing.','CrowdtoLive® by Bayuti offers a third way: buyers use their home deposit to buy a share of a home, pay rent only on the share they don\'t own yet, and buy more over time. There is no mortgage and no interest, and the model is certified Shariah compliant by Islamic Finance Advisory.','Bayuti is now opening CrowdtoLive® in Manchester, with a free Quick Score and a live homebuying evening for local renters.'],
+   release:['Manchester renters pay an average of £1,380 a month, or about £165,600 over ten years, according to the latest ONS figures. Nearly a third of Manchester households (32.3%) rent privately.','A typical first home in the city costs around £241,000, meaning a 10% home deposit of £24,100 sits out of reach for many renters while rent keeps climbing.','CrowdtoLive® by Bayuti offers a third way: buyers use their home deposit to buy a share of a home, pay rent only on the share they don\'t own yet, and buy more over time. There is no mortgage and no interest, and the model is certified Shariah compliant by Islamic Finance Advisory.','Bayuti is now opening CrowdtoLive® in Manchester, with a free Bayuti Score and a live homebuying evening for local renters.'],
    quote:'"[Draft for Anouar to approve] Manchester renters are already paying for a home. They just don\'t get to keep it. We built CrowdtoLive® so that rent starts turning into ownership from the first day." Anouar Adham, CFA, CEO and Co-Founder, Bayuti',
    notes:'Notes to editors: Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the FCA (FRN 822039). Figures: ONS first time buyer average price (Aug 2026, provisional) and average private rent (Sep 2026). Case studies available on request [only with consent].'},
   link:'https://crowdtolive.bayuti.com/manchester?utm_source=pr&utm_medium=earned&utm_campaign=hb_mcr_launch&utm_content=men',
@@ -3061,32 +3061,32 @@ HB.sections.mcr = [
   exp:[['Impressions',8000,'','Founder posts travel further than company pages.'],['Link clicks',120,'','1.5% of impressions.'],['Leads',10,'','8% of clicks.']],
   track:['page_viewed with utm_source = linkedin','GA4 and Customer.io','Darcy','Link in the first comment carries the UTM']}),
  MB('MCR-EVT','doc','Community evening · "Bring your questions"',{owner:'Fofee', also:'Alex (hosts), SJ, Anouar', when:'Second week after launch, weekday 18:30 [venue to confirm]', platform:'event',
-  ad:{headline:'Renting in Manchester? Bring your questions. Leave with your number.', lines:['A relaxed evening on buying a home without a mortgage','Do your Quick Score with our team, on the spot','Hot drinks and halal snacks','Free · [date] · [venue]'], qr:'QR to crowdtolive.bayuti.com/manchester&utm_source=event&utm_medium=offline&utm_campaign=hb_mcr_launch&utm_content=evening_1', bigline:'Bring your questions', smallline:'Leave with your number'},
+  ad:{headline:'Renting in Manchester? Bring your questions. Leave with your number.', lines:['A relaxed evening on buying a home without a mortgage','Do your Bayuti Score with our team, on the spot','Hot drinks and halal snacks','Free · [date] · [venue]'], qr:'QR to crowdtolive.bayuti.com/manchester&utm_source=event&utm_medium=offline&utm_campaign=hb_mcr_launch&utm_content=evening_1', bigline:'Bring your questions', smallline:'Leave with your number'},
   link:'https://crowdtolive.bayuti.com/manchester?utm_source=event&utm_medium=offline&utm_campaign=hb_mcr_launch&utm_content=evening_1',
-  pixel:['QR carries the UTM','Staff tablet Quick Score with utm_source = event'], segment:SEG('MCR · Event','city_slug = manchester AND first_utm_source = event'), campaign:'C1 Flow 1, plus a sales call within 2 days',
-  exp:[['People who come',40,'','From the email invite, flyers and partners.'],['Quick Scores on the night',25,'','Most people do it with us.'],['Calls booked',8,'','Face to face trust converts.']],
+  pixel:['QR carries the UTM','Staff tablet Bayuti Score with utm_source = event'], segment:SEG('MCR · Event','city_slug = manchester AND first_utm_source = event'), campaign:'C1 Flow 1, plus a sales call within 2 days',
+  exp:[['People who come',40,'','From the email invite, flyers and partners.'],['Bayuti Scores on the night',25,'','Most people do it with us.'],['Calls booked',8,'','Face to face trust converts.']],
   track:['quick_score_completed with utm_source = event','Tablet and QR','Fofee','Test the QR on 3 phones']}),
  MB('MCR-WEB','webinar','Webinar · Manchester edition',{owner:'Fofee', also:'Anouar (hosts), Alex (sales follow up), SJ', when:'Wednesday 9 December 2026, 18:00 to 18:45', platform:'webinar', msg:'mcr2',
-  what:'"Manchester: Your Guide to Homebuying, live." Manchester numbers, a live Quick Score, and questions. Invited from the email, LinkedIn and retargeting.',
+  what:'"Manchester: Your Guide to Homebuying, live." Manchester numbers, a live Bayuti Score, and questions. Invited from the email, LinkedIn and retargeting.',
   link:'https://crowdtolive.bayuti.com/manchester/webinar?utm_source=customerio&utm_medium=email&utm_campaign=hb_mcr_webinar&utm_content=MCR-WEB',
   pixel:['webinar_registered with city = manchester'], segment:SEG('MCR · Webinar','city_slug = manchester AND event webinar_registered'), campaign:'C9 Webinar, then C1',
   exp:[['Registrations',60,'',''],['Attendance',35,'%','A third to a half of sign ups usually turn up.'],['Calls booked from attendees',25,'%','Priority slots for 7 days.']],
   track:['webinar_registered, webinar_attended','Webinar tool to Customer.io','Fofee','']}),
  MB('MCR-RT','ad','Retargeting · "Your rent isn\'t thinking about it"',{owner:'Fofee', also:'Darcy, SJ, Anouar', when:'Days 1 to 30 after a Manchester visit with no email', platform:'meta',
   ad:{page:'Bayuti', variants:[
-    {name:'Day 1 · Still thinking?', visual:'A calendar page flipping to the 1st, with "RENT DUE" circled in red.', primary:'Still thinking about it, Manchester? Your rent isn\'t. 📅\n\nYour Quick Score takes 60 seconds and no credit check.', headline:'Your rent doesn\'t wait. Your score is ready.', desc:'60 seconds', cta:'Learn more', bigline:'RENT DUE', smallline:'every 1st of the month'},
+    {name:'Day 1 · Still thinking?', visual:'A calendar page flipping to the 1st, with "RENT DUE" circled in red.', primary:'Still thinking about it, Manchester? Your rent isn\'t. 📅\n\nYour Bayuti Score takes 60 seconds and no credit check.', headline:'Your rent doesn\'t wait. Your score is ready.', desc:'60 seconds', cta:'Learn more', bigline:'RENT DUE', smallline:'every 1st of the month'},
     {name:'Day 7 · Who checks us', visual:'The Shariah certificate number and FCA line on navy.', primary:'Fair question: who checks us? Certified Shariah compliant (2578875-01). Bayuti is a trading name of ECMS Ltd, regulated by the FCA (FRN 822039).', headline:'Checked, certified, real people', desc:'77 Marsh Wall, London', cta:'Learn more', bigline:'2578875-01', smallline:'Shariah certificate'}
-  ], audience:'Visitors to the Manchester page in the last 30 days with no Quick Score; exclude leads.'},
+  ], audience:'Visitors to the Manchester page in the last 30 days with no Bayuti Score; exclude leads.'},
   link:U_('meta','paid_social','mcr_retarget'), pixel:['Custom audience from the CrowdtoLive® Meta Pixel (needs cookie consent)'], segment:SEG('MCR · Retargeted','city_slug = manchester AND first_utm_campaign = hb_mcr_launch AND last_utm_content = mcr_retarget'), campaign:'C1 Flow 1 Nurture',
   exp:[['Returning visitor to lead',12,'%','They know us now.'],['Cost per lead',7,'£','Small, warm audience.',true]],
   track:['page_viewed, quick_score_completed','Meta Pixel','Fofee','Audience above 1,000 before spend']}),
  MB('MCR-LP','page','The Manchester page',{owner:'Omar', also:'Fofee (copy), SJ, Anouar', when:'Before any ad goes live',
-  what:'crowdtolive.bayuti.com/manchester. Hero: "Manchester, you\'ve already bought a house. It just isn\'t yours." Then: £1,380 a month is £45 a day; ten years is £165,600; a first home is £241,000; a 10% home deposit is £24,100; then the Quick Score, the Readiness Kit, Manchester FAQs, Trustpilot and the Manchester webinar.',
+  what:'crowdtolive.bayuti.com/manchester. Hero: "Manchester, you\'ve already bought a house. It just isn\'t yours." Then: £1,380 a month is £45 a day; ten years is £165,600; a first home is £241,000; a 10% home deposit is £24,100; then the Bayuti Score, the Readiness Kit, Manchester FAQs, Trustpilot and the Manchester webinar.',
   link:'https://crowdtolive.bayuti.com/manchester', pixel:['page_viewed {city: manchester, utm}','scroll_depth 25/50/75','quick_score_started'],
   segment:SEG('Anonymous Manchester visitors','Customer.io anonymous profile with city_slug = manchester'), campaign:'None until they give an email',
-  exp:[['Visitors who start the Quick Score',25,'%','Score above the fold.'],['Bounce rate',55,'%','Social traffic bounces a lot.',true]],
+  exp:[['Visitors who start the Bayuti Score',25,'%','Score above the fold.'],['Bounce rate',55,'%','Social traffic bounces a lot.',true]],
   track:['page_viewed, quick_score_started','GTM to GA4, Meta, TikTok and Customer.io','Omar','All four tools see a test visit']}),
- MB('MCR-QS','form','Quick Score · the moment we know them',{owner:'Omar', also:'Ridhima (events)', when:'On the Manchester page',
+ MB('MCR-QS','form','Bayuti Score · the moment we know them',{owner:'Omar', also:'Ridhima (events)', when:'On the Manchester page',
   what:'Six questions, then first name, email and consent. City is already Manchester from the link. Shows the score on screen and sends it by email.',
   pixel:['quick_score_completed with every answer','Meta Lead, TikTok SubmitForm, GA4 key event, Google Ads conversion'],
   segment:SEG('MCR · All leads','city_slug = manchester AND quick_score exists'), campaign:'C1 Flow 1 Nurture starts with HB-E1',
@@ -3094,7 +3094,7 @@ HB.sections.mcr = [
   track:['quick_score_completed','Page to Customer.io identify plus HubSpot form','Ridhima','A test lead lands in both with city = Manchester']}),
  MB('MCR-CIO','process','Customer.io: segments, campaign and HubSpot sync',{owner:'Fofee', also:'Ridhima',
   what:'Where every Manchester lead lands, whichever way they came in.',
-  list:['Identify by email; set city = Manchester, city_slug = manchester, all Quick Score answers, first_utm_* and first_ad_id','Segment "MCR · All leads" plus one segment per way in (Meta, TikTok, Google, Email invite, PR, LinkedIn, Event, Webinar, Retargeted)','Campaign C1 Flow 1 Nurture starts; emails read the Manchester row of the cities collection (£1,380, £165,600, £241,000, £24,100)','Webhook to HubSpot: create or update the contact, which_city = Manchester, primary_lead_source from the UTM, lifecycle lead','Meta and TikTok audience sync: add leads to exclusion audiences so we stop paying to reach them','Weekly report: leads, cost per lead and calls by way in, for Manchester only'],
+  list:['Identify by email; set city = Manchester, city_slug = manchester, all Bayuti Score answers, first_utm_* and first_ad_id','Segment "MCR · All leads" plus one segment per way in (Meta, TikTok, Google, Email invite, PR, LinkedIn, Event, Webinar, Retargeted)','Campaign C1 Flow 1 Nurture starts; emails read the Manchester row of the cities collection (£1,380, £165,600, £241,000, £24,100)','Webhook to HubSpot: create or update the contact, which_city = Manchester, primary_lead_source from the UTM, lifecycle lead','Meta and TikTok audience sync: add leads to exclusion audiences so we stop paying to reach them','Weekly report: leads, cost per lead and calls by way in, for Manchester only'],
   segment:SEG('MCR · All leads','city_slug = manchester AND quick_score exists'), campaign:'C1, C3, C4 and the rest of Flow 1',
   exp:[['Leads with a known way in',95,'%','Every link carries UTMs; only typed visits are unknown.']],
   track:['identify, quick_score_completed','Customer.io and HubSpot','Fofee','The Manchester segment counts match HubSpot within 1%']})
@@ -3103,9 +3103,9 @@ SECTIONS.splice(1, 0, ['mcr','Manchester, end to end','Every way in for one city
 SECTIONS.forEach((s,i)=>{ s[1] = (i+1) + ' · ' + s[1].replace(/^\d+ · /,''); });
 PHASES.unshift(['Phase 0 · Manchester launch', '2026-11-27', ['MCR-']]);
 
-const MCR_J = [{lane:'mcr', name:'Manchester · every way in', sub:'Ad → page → Quick Score → Customer.io → Flow 1', stages:[
+const MCR_J = [{lane:'mcr', name:'Manchester · every way in', sub:'Ad → page → Bayuti Score → Customer.io → Flow 1', stages:[
  {t:'The way in', q:'Did they click?', n:[['MCR-META','Clicked','MCR-LP','Scrolled past','MCR-RT'],['MCR-TIK','Tapped Learn more','MCR-LP','Swiped away','MCR-RT'],['MCR-GOO','Clicked','MCR-LP','Clicked a rival','MCR-RT'],['MCR-EM','Clicked','MCR-LP','Not opened in 3 days','MCR-EM'],['MCR-PR','Read and clicked','MCR-LP','Not published','MCR-LI'],['MCR-LI','Clicked','MCR-LP','',''],['MCR-EVT','Scanned the QR','MCR-QS','Came, didn\'t score','MCR-EM'],['MCR-WEB','Registered','HB-WB3','Didn\'t register','MCR-RT']]},
- {t:'The Manchester page', q:'Did they start the Quick Score?', n:[['MCR-LP','Started the score','MCR-QS','Left','MCR-RT'],['MCR-RT','Came back','MCR-LP','30 days, nothing','']]},
+ {t:'The Manchester page', q:'Did they start the Bayuti Score?', n:[['MCR-LP','Started the score','MCR-QS','Left','MCR-RT'],['MCR-RT','Came back','MCR-LP','30 days, nothing','']]},
  {t:'Capture', q:'Did they give an email?', n:[['MCR-QS','Email given','MCR-CIO','Didn\'t finish','MCR-RT']]},
  {t:'Customer.io', q:'Which segment, which campaign?', n:[['MCR-CIO','Flow 1 starts','HB-E1','','']]},
  {t:'Flow 1', q:'Did they open their score?', n:[['HB-E1','Opened','HB-E2','Not opened in 48h','HB-E3']]}
@@ -3121,9 +3121,9 @@ Object.assign(EMAILS, {
    ['moment','Live: Manchester, Your Guide to Homebuying','Wednesday 9 December at 18:00 · free · bring every question']],
   cta:['Grab your seat','web'], cta2:['Get my Bayuti Score','score'], cta2btn:1, ps:'P.S. Know a Mancunian who\'s done renting? Forward this. They\'ll thank you.',
   push:['Manchester, about your rent 🐝','£165,600 in ten years. There\'s a third way.']},
- mcr2:{from:'Anouar at Bayuti', subject:'Manchester: your homebuying questions, answered live', preview:'Wednesday 9 December at 18:00. Free. Your city\'s numbers, a live Quick Score, and your questions.',
+ mcr2:{from:'Anouar at Bayuti', subject:'Manchester: your homebuying questions, answered live', preview:'Wednesday 9 December at 18:00. Free. Your city\'s numbers, a live Bayuti Score, and your questions.',
   kicker:'Live in Manchester', art:'🎟️', h:'Your questions. *Manchester\'s numbers.* Live.', sub:'Wednesday 9 December at 18:00 · 45 minutes · free',
-  blocks:[['ticks',['How co owning works, in plain words','Manchester\'s real numbers: £1,380 rent, £241,000 homes','A live Quick Score walk through','Your questions, answered by the people who\'ll help you buy']],['p','Everyone who joins gets the first edition of "Bayuti: Your Guide to Homebuying" and priority with our Manchester home buying team.']],
+  blocks:[['ticks',['How co owning works, in plain words','Manchester\'s real numbers: £1,380 rent, £241,000 homes','A live Bayuti Score walk through','Your questions, answered by the people who\'ll help you buy']],['p','Everyone who joins gets the first edition of "Bayuti: Your Guide to Homebuying" and priority with our Manchester home buying team.']],
   cta:['Grab my seat','web'], push:['Live in Manchester 🎟️','Wednesday 9 Dec, 18:00. Your questions answered.']}
 });
 
@@ -3136,16 +3136,16 @@ mcrSet('MCR-META', {t:'Meta ads · four stories', platform:'meta',
  ad:{page:'Bayuti', variants:[
   {name:'A · The pencil marks', visual:'A white door frame with children\'s height marks in pencil, ages 3 to 9. A hand with a paint roller is about to paint over them. Caption on the frame: "Moving out Saturday."',
    primary:'Every family has a door frame with pencil marks on it. 📏\n\nRenters paint over theirs when they leave.\n\nManchester, it doesn\'t have to be that way. Buy a share of your home with your home deposit, pay rent only on the part you don\'t own yet, and keep the door frame.\n\nNo mortgage. No interest. See how close you are in 60 seconds.',
-   headline:'Keep the pencil marks.', desc:'Quick Score · no credit check', cta:'Learn more', bigline:'Age 9', smallline:'please don\'t paint over this', link:UTM('meta','paid_social','meta_pencilmarks')},
+   headline:'Keep the pencil marks.', desc:'Bayuti Score · no credit check', cta:'Learn more', bigline:'Age 9', smallline:'please don\'t paint over this', link:UTM('meta','paid_social','meta_pencilmarks')},
   {name:'B · The receipt', visual:'A long till receipt on Bayuti navy: RENT, MANCHESTER · 120 MONTHS · £165,600 · BIRTHDAYS HOSTED: 10 · WALLS PAINTED: 0 · ITEMS OWNED: 0. A neon green stamp: "YOU DESERVE TO KEEP SOMETHING".',
    primary:'Manchester, here\'s your receipt. 🧾\n\nTen years of rent: £165,600.\nTen birthdays in a flat you weren\'t allowed to paint.\nItems owned: 0.\n\nYou deserve to keep something. With CrowdtoLive® you buy a share of your home with your home deposit, pay rent only on the part you don\'t own, and buy more over time.',
-   headline:'£165,600. Items owned: 0.', desc:'60 second Quick Score', cta:'Learn more', bigline:'£165,600', smallline:'items owned: 0', link:UTM('meta','paid_social','meta_receipt')},
+   headline:'£165,600. Items owned: 0.', desc:'60 second Bayuti Score', cta:'Learn more', bigline:'£165,600', smallline:'items owned: 0', link:UTM('meta','paid_social','meta_receipt')},
   {name:'C · Mum\'s question', visual:'A phone on a kitchen table, a message from "Mum 💛": "So when are you buying your own place?" Three dots, no reply yet.',
    primary:'She asks at every family dinner. You change the subject. 💛\n\nIn Manchester, ten years of rent is £165,600, and a first home feels further away every year.\n\nThere\'s a third way: own a share of your home from day one and buy the rest over time. No mortgage. No interest. Certified Shariah compliant.\n\nNext time she asks, you might have an answer.',
    headline:'Next time she asks, have an answer.', desc:'Check how close you are', cta:'Learn more', bigline:'Mum 💛', smallline:'"So when are you buying?"', link:UTM('meta','paid_social','meta_mum')},
   {name:'D · Grew up here (carousel)', visual:'Four cards, one per neighbourhood: Levenshulme, Chorlton, Ancoats, Rusholme. Each a red brick terrace at golden hour with a green "yours?" sticker on the door.',
    primary:'You grew up here. You want to grow old here. 🐝\n\nRenting in the place you love shouldn\'t mean never belonging to it. Buy a share of your home with your home deposit, pay rent only on the rest, and watch your rent fall as you own more.',
-   headline:'Grew up in Levenshulme. Grow old here too.', desc:'60 second Quick Score', cta:'Learn more', bigline:'Yours?', smallline:'Levenshulme · Chorlton · Ancoats · Rusholme', link:UTM('meta','paid_social','meta_grewuphere')}
+   headline:'Grew up in Levenshulme. Grow old here too.', desc:'60 second Bayuti Score', cta:'Learn more', bigline:'Yours?', smallline:'Levenshulme · Chorlton · Ancoats · Rusholme', link:UTM('meta','paid_social','meta_grewuphere')}
  ], audience:'Manchester and surrounding area. Renters, people browsing property portals, people interested in first homes. Exclude existing Bayuti leads (Customer.io audience sync).', note:'Check in Ads Manager whether a special ad category (housing or financial products) applies in the UK. If it does, age and postcode targeting are limited and the radius is wider.'},
  link:UTM('meta','paid_social','meta_pencilmarks'),
  links:[['A · The pencil marks',UTM('meta','paid_social','meta_pencilmarks')],['B · The receipt',UTM('meta','paid_social','meta_receipt')],['C · Mum\'s question',UTM('meta','paid_social','meta_mum')],['D · Grew up here',UTM('meta','paid_social','meta_grewuphere')]],
@@ -3158,7 +3158,7 @@ mcrSet('MCR-TIK', {t:'TikTok ads · three videos', owner:'Darcy', platform:'tikt
    script:[['0 to 3s','No voice. On screen: "The bit of renting nobody talks about"','A parent with a paint roller, pausing at pencil height marks on a door frame'],
     ['3 to 9s','"Painting over your kid\'s height marks so the landlord signs off the flat."','Close up: "Age 9" disappearing under white paint'],
     ['9 to 16s','"Ten years of rent in Manchester is about £165,600. There\'s a third way: buy a share of your home and pay rent only on the bit you don\'t own."','Big number, then a green door'],
-    ['16 to 22s','"Keep the marks. Find out how close you are in 60 seconds."','End card: Quick Score · No credit check']],
+    ['16 to 22s','"Keep the marks. Find out how close you are in 60 seconds."','End card: Bayuti Score · No credit check']],
    caption:'Keep the marks. 📏 #Manchester #FirstTimeBuyer #RentTrap #Home', link:UTM('tiktok','paid_social','tt_doorframe')},
   {name:'2 · POV: you paid for the house', length:'20 seconds, 9:16', bigline:'£165,600', smallline:'POV: you paid for the house',
    script:[['0 to 2s','On screen: "POV: you\'ve paid for a house in Manchester"','Creator dangles a set of keys, then hands them to someone off screen'],
@@ -3169,8 +3169,8 @@ mcrSet('MCR-TIK', {t:'TikTok ads · three videos', owner:'Darcy', platform:'tikt
   {name:'3 · Mum calls', length:'18 seconds, 9:16', bigline:'Mum 💛', smallline:'"So when are you buying?"',
    script:[['0 to 3s','Phone rings. On screen: "Mum 💛"','Creator stares at the phone, then answers on speaker'],
     ['3 to 7s','Mum (voice): "So, when are you buying your own place?"','Creator looks at the camera'],
-    ['7 to 14s','Creator: "Honestly? Sooner than you think. You buy a share of your home and pay rent only on the rest."','Cut to the Quick Score on a phone'],
-    ['14 to 18s','"Next time she asks, have an answer."','End card: Quick Score · 60 seconds']],
+    ['7 to 14s','Creator: "Honestly? Sooner than you think. You buy a share of your home and pay rent only on the rest."','Cut to the Bayuti Score on a phone'],
+    ['14 to 18s','"Next time she asks, have an answer."','End card: Bayuti Score · 60 seconds']],
    caption:'Every family dinner. 😅💛 #Manchester #FirstHome', link:UTM('tiktok','paid_social','tt_mum')}
  ]},
  link:UTM('tiktok','paid_social','tt_doorframe'),
@@ -3198,7 +3198,7 @@ const LIPOSTS = [
  LI(8,'Bayuti','From Levenshulme to Ancoats: what owning a share actually looks like.','Same front door. Same keys. Your name on part of it from day one. Rent only on the rest, and it falls every time you buy more.','Explainer'),
  LI(9,'Anouar','Own together. Owe no one.','Those four words are the whole company. Here\'s what they mean for a family in Manchester.','Values'),
  LI(10,'Bayuti','If you could ask one question about buying in Manchester, what would it be?','Drop it below. We\'ll answer the best ones live on Wednesday 9 December at 18:00.','Community'),
- LI(11,'Bayuti','Live on Wednesday 9 December, 18:00: Manchester\'s homebuying questions, answered.','45 minutes, free. Manchester\'s real numbers, a live Quick Score, and the questions you sent us.','Webinar'),
+ LI(11,'Bayuti','Live on Wednesday 9 December, 18:00: Manchester\'s homebuying questions, answered.','45 minutes, free. Manchester\'s real numbers, a live Bayuti Score, and the questions you sent us.','Webinar'),
  LI(12,'Anouar','One month of CrowdtoLive® in Manchester.','[Real numbers from the board after four weeks only, nothing invented.] What we learned, what surprised us, and what\'s next.','Recap')
 ];
 const liIdx = HB.sections.mcr.findIndex(x=>x.id==='MCR-LI');
@@ -3288,8 +3288,8 @@ SECTIONS.splice(2, 0, ['app','The app: download, register, score','From the down
 SECTIONS.forEach((s,i)=>{ s[1] = (i+1) + ' · ' + s[1].replace(/^\d+ · /,''); });
 const APPC = ['Built','Tracking live','Anouar approved','SJ approved','Live'];
 HB.sections.app = [
- B('APP-D1','component','Download prompts: score page, email and push',{owner:'Omar', also:'Fofee', checks:APPC, when:'Right after the Quick Score, and in the nudges',
-  what:'A "Download the app" button under the Quick Score result, a QR code on desktop, and the same button in emails and web push. Every button carries the deep link so we know which ad brought the download.',
+ B('APP-D1','component','Download prompts: score page, email and push',{owner:'Omar', also:'Fofee', checks:APPC, when:'Right after the Bayuti Score, and in the nudges',
+  what:'A "Download the app" button under the Bayuti Score result, a QR code on desktop, and the same button in emails and web push. Every button carries the deep link so we know which ad brought the download.',
   exp:[['Leads who download within 7 days',35,'%','Today nobody is asked at this moment; a clear reason (your full score and homes in your budget) should move a third.']],
   track:['app_download_clicked','Customer.io JS on the score page','Omar','The click shows in the Customer.io activity log with the UTM']}),
  B('APP-D2','page','App Store and Google Play listings',{owner:'Fofee', also:'Darcy (screens), SJ, Anouar', checks:APPC, when:'Before ads go live',
@@ -3302,7 +3302,7 @@ HB.sections.app = [
  B('APP-R1','app','Registration screens: welcome, activate, code, password',{owner:'Omar', also:'Fofee (copy), SJ', checks:APPC, when:'Live already; copy refresh',
   what:'Welcome: "Own together. Owe no one." Then Activate your account (first name, last name, email), the email code, and a password. Four screens, one button each.',
   exp:[['Install to registered',85,'%','HubSpot today: 358 of 363 home buyers in the app finished registration.']],
-  track:['app_opened, registration_completed','App SDK to Customer.io','Omar','registration_completed appears with the same email as the Quick Score']}),
+  track:['app_opened, registration_completed','App SDK to Customer.io','Omar','registration_completed appears with the same email as the Bayuti Score']}),
  B('APP-S1','app','Bayuti Score in the app: five questions and the result',{owner:'Omar', also:'Fofee, SJ', checks:APPC, when:'Live already; copy refresh',
   what:'City, home deposit, credit, income, home price. The result never says no: ready people see their home budget and a keys date; everyone else sees "Three ways to reach your home".',
   exp:[['Registered to score done',70,'%','Five quick answers right after registering.']],
@@ -3336,7 +3336,7 @@ HB.sections.app = [
 Object.assign(EMAILS, {
  ap1:{from:'Anouar at Bayuti', sign:SIGN, subject:'Your keys are closer than your phone thinks', preview:'Your full Bayuti Score, homes in your budget, and every step to your keys. All in one app.',
   kicker:'Your next step', art:'📱', h:'Your full score lives *in the app.*', sub:'Yesterday you checked how close you are. Today, see exactly how close.',
-  blocks:[['story','The Quick Score was the first look. The app is where it gets real: your full Bayuti Score, homes you can actually buy, and a tracker that shows every step from here to your keys.'],
+  blocks:[['story','Your Bayuti Score was the first look. The app is where it gets real: the full picture, homes you can actually buy, and a tracker that shows every step from here to your keys.'],
    ['steps',[['Download','Free, two minutes.'],['Activate your account','Your name and email. That\'s it.'],['See your full score','And the homes in your budget.']]],
    ['moment','No credit check to get started.','Own together. Owe no one.']],
   cta:['Download the app','ios'], ps:'P.S. On Android? The same button works.', push:['Your full score is waiting 📱','Two minutes in the app shows homes in your budget.']},
@@ -3363,7 +3363,7 @@ const GLOSS = {
  'CPM':'What we pay for 1,000 ad views.',
  'CPC':'Cost per click: what one click costs us.',
  'CPL':'Cost per lead: what one new lead costs us. Spend divided by leads.',
- 'Lead':'A person who gave us their email by finishing the Quick Score.',
+ 'Lead':'A person who gave us their email by finishing the Bayuti Score.',
  'Conversion':'The share of people who move from one step to the next. 50% means half of them made it.',
  'UTM':'A tag on the end of a link (utm_source, utm_content...) that tells us exactly which ad, post or email the click came from.',
  'Pixel':'A small piece of Meta or TikTok code on our page that tells the ad platform someone arrived, so it can find more people like them.',
@@ -3375,7 +3375,7 @@ const GLOSS = {
  'Nudge':'A message that only goes out if the person has not done the goal yet.',
  'Push':'A short notification on the phone or in the browser.',
  'Retargeting':'Ads shown again to people who visited but did not finish.',
- 'Quick Score':'The 60 second check on the website. Five answers, no credit check. This is where we get the email.',
+ 'Bayuti Score':'The 60 second check on the website. Five answers, no credit check. This is where we get the email.',
  'Bayuti Score':'The full score inside the app. It picks the route: ready to buy, or a plan to get ready. It never says no.',
  'Home deposit':'The money the buyer puts in to buy their first share. In our copy it is always "home deposit".',
  'Share':'The part of the home the buyer owns. They pay rent only on the part they do not own yet.',
@@ -3408,13 +3408,13 @@ const AZ = {
   {id:'AZ-A', L:'A', t:'They see us', plain:'A person in Manchester sees one of our ads, posts, emails or articles. Every link has its own UTM, so we know which one they clicked.',
    cta:'Learn more', goal:'Click through to the Manchester page', event:'page_viewed (with utm_source and utm_content)', fires:'Customer.io JS on bayuti.com reads the UTM on arrival', segment:'MCR · by source (one per way in)', campaign:'None yet: they are not a lead', exp:2400, why:'Sum of every way in below.', ways:true, pieces:['MCR-UTM']},
   {id:'AZ-B', L:'B', t:'They land on the Manchester page', plain:'The page shows their city\'s real numbers and one big button. If they leave, retargeting brings them back.',
-   cta:'Get my Quick Score', goal:'Start the Quick Score', event:'quick_score_started', fires:'Customer.io JS on the page', segment:'MCR · Visited, no score', campaign:'Retargeting audience sync (Meta and TikTok)', exp:600, rate:25, why:'1 in 4 visitors start when the score sits at the top of the page.',
+   cta:'Get my Bayuti Score', goal:'Start the Bayuti Score', event:'quick_score_started', fires:'Customer.io JS on the page', segment:'MCR · Visited, no score', campaign:'Retargeting audience sync (Meta and TikTok)', exp:600, rate:25, why:'1 in 4 visitors start when the score sits at the top of the page.',
    stop:'Retargeting ads for 30 days ("Your rent isn\'t thinking about it").', pieces:['MCR-LP','HB-W5','HB-W4','MCR-RT','HB-W8']},
-  {id:'AZ-C', L:'C', t:'They get their Quick Score', plain:'Five answers, no credit check. They give their email to see the result. This is the moment they become a lead and Customer.io starts talking to them.',
+  {id:'AZ-C', L:'C', t:'They get their Bayuti Score', plain:'Five answers, no credit check. They give their email to see the result. This is the moment they become a lead and Customer.io starts talking to them.',
    cta:'Show me my score', goal:'Finish the score and give an email', event:'quick_score_completed', fires:'Customer.io JS identify (creates the person, keeps the first UTM)', segment:'Flow 1 · All leads', campaign:'C1 Flow 1 Nurture (days 0 to 14) and the webinar invite', exp:360, rate:60, why:'Once people answer five questions, most finish.',
    stop:'"It\'s sulking" email after 1 hour if they started but didn\'t finish; the Readiness Kit as an exit offer.', pieces:['MCR-QS','HB-W6','HB-W7','MCR-CIO','HB-E1','HB-E2','HB-E3','HB-E4','HB-E9','HB-P1','HB-WB1']},
   {id:'AZ-D', L:'D', t:'They download the app', plain:'Not everyone downloads straight away. The score page, the emails and web push all point to the app, and the deep link remembers which ad they came from.',
-   cta:'Download the app', goal:'Install the app', event:'app_installed (with app_install_source)', fires:'AppsFlyer only (app tracking code), through the deep link', segment:'Flow 1 · Lead, no app', campaign:'C1 Flow 1 Nurture keeps going on the web for people without the app', exp:126, rate:35, why:'A clear reason (full score and homes in budget) right after the Quick Score.',
+   cta:'Download the app', goal:'Install the app', event:'app_installed (with app_install_source)', fires:'AppsFlyer only (app tracking code), through the deep link', segment:'Flow 1 · Lead, no app', campaign:'C1 Flow 1 Nurture keeps going on the web for people without the app', exp:126, rate:35, why:'A clear reason (full score and homes in budget) right after the Bayuti Score.',
    stop:'"Your keys are closer than your phone thinks" email after 24 hours.', today:'App installs aren\'t tagged with their source yet: app_install_source is empty in HubSpot.', pieces:['APP-D1','APP-D2','APP-D3','APP-E1']},
   {id:'AZ-E', L:'E', t:'They register in the app', plain:'Four screens: Welcome, Activate your account, the email code, a password.', screens:[['Welcome','Own together. Owe no one.','Get started'],['Activate your account','First name, last name, email','Activate my account'],['Check your email','6 digit code','Confirm'],['Set a password','','Continue']],
    cta:'Activate my account', goal:'Finish registration', event:'registration_completed', fires:'App SDK', segment:'Flow 1 · In app, registered', campaign:'C2 App onboarding', exp:107, rate:85, why:'HubSpot today: 358 of 363 home buyers in the app finished.',
@@ -3464,8 +3464,8 @@ const NQ = (n, t, o) => B('APP-N'+n, o.ch==='In app'?'app':(o.ch.includes('Email
 const APPQ = [
  QB(1,'Is the user registered?','Registered',{owner:'Omar', also:'Ridhima', prop:'registration_completed_date (and account_status = Created)', event:'registration_completed', today:[358,363,'358 of 363 home buyers in the app'], screens:['598-17'], when:'First minutes in the app',
    what:'Sign up, the email code and a password. People arrive here from the website, straight from the App Store, or from a LinkedIn post they saw days ago.'}),
- QB(2,'Do we know who they are?','Known lead',{owner:'Fofee', also:'Ridhima', prop:'primary_lead_source, first_utm_source, quick_score', event:'identify (email matched to the Quick Score)', today:[0,363,'0 of 363 have a lead source in HubSpot'], screens:[], when:'Right after registering',
-   what:'Yes when we can match the email to a Quick Score or a form, and we know which ad, post or page brought them. Today no home buyer in the app has a lead source, so we can\'t tell which ads bring app users.'}),
+ QB(2,'Do we know who they are?','Known lead',{owner:'Fofee', also:'Ridhima', prop:'primary_lead_source, first_utm_source, quick_score', event:'identify (email matched to the Bayuti Score)', today:[0,363,'0 of 363 have a lead source in HubSpot'], screens:[], when:'Right after registering',
+   what:'Yes when we can match the email to a Bayuti Score or a form, and we know which ad, post or page brought them. Today no home buyer in the app has a lead source, so we can\'t tell which ads bring app users.'}),
  QB(3,'Did they do the KYC?','KYC done',{owner:'Omar', also:'SJ', prop:'kyc_status = Verified', event:'kyc_passed', today:[29,363,'29 verified, 329 not verified'], screens:['598-41','598-89','598-113'], when:'Once a home is approved and the survey is booked',
    what:'About you, address, then the Onfido ID and selfie check. Never asked straight after a home is submitted.'}),
  QB(4,'Did they pass the appropriateness test?','Appropriateness test',{owner:'Omar', also:'SJ', prop:'appropriateness_test_status = completed', event:'appropriateness_passed', today:[32,363,'32 completed, 20 pending'], screens:['598-65','598-137'], when:'After KYC',
@@ -3520,8 +3520,8 @@ JOURNEY[0].stages[1].n.push(['APP-D1','Downloaded','APP-Q1','Not yet','APP-E1'])
 (function(){
   const S = AZ.steps, by = id => S.find(s=>s.id===id);
   const B_ = by('AZ-B');
-  Object.assign(B_, {t:'They arrive through one of two doors', plain:'Door 1 is the website: the Manchester page and the Quick Score. Door 2 is the app: some people search the App Store, scan a QR, or come back from a LinkedIn post days later and download. The website door goes to C; the app door skips straight to E.',
-   cta:'Get my Quick Score  ·  or  ·  Download the app', goal:'Start the Quick Score, or install the app', event:'quick_score_started or app_installed', doors:true});
+  Object.assign(B_, {t:'They arrive through one of two doors', plain:'Door 1 is the website: the Manchester page and the Bayuti Score. Door 2 is the app: some people search the App Store, scan a QR, or come back from a LinkedIn post days later and download. The website door goes to C; the app door skips straight to E.',
+   cta:'Get my Bayuti Score  ·  or  ·  Download the app', goal:'Start the Bayuti Score, or install the app', event:'quick_score_started or app_installed', doors:true});
   const D_ = by('AZ-D'); D_.plain = 'Website visitors get a reason to download (full score, homes in budget). The deep link remembers which ad they came from, so the app door and the website door are both counted.';
   const keep = S.filter(s=>!['AZ-E','AZ-I'].includes(s.id));
   const tree = {id:'AZ-T', t:'The app, box by box', plain:'Fourteen yes or no questions, in order. Yes moves them to the next box. No sends a nudge, then asks again. Click any box to see the screen, how we know, today\'s number, and the message.',
@@ -3533,7 +3533,7 @@ JOURNEY[0].stages[1].n.push(['APP-D1','Downloaded','APP-Q1','Not yet','APP-E1'])
   const F_ = AZ.steps.find(s=>s.t.startsWith('They see their Bayuti'));
   if(F_){ F_.pieces = F_.pieces.filter(x=>x!=='APP-E3').concat(['APP-E3']); }
 })();
-GLOSS['Door'] = 'One of the two ways people arrive: the website (Quick Score first) or the app (download first).';
+GLOSS['Door'] = 'One of the two ways people arrive: the website (Bayuti Score first) or the app (download first).';
 GLOSS['Decision box'] = 'A yes or no question about one person. Yes moves them on; no sends a nudge and asks again.';
 GLOSS['Appropriateness test'] = 'Seven short questions we must ask before someone invests. They can try again straight away.';
 
@@ -3541,12 +3541,12 @@ GLOSS['Appropriateness test'] = 'Seven short questions we must ask before someon
 MCR_J.length = 0;
 MCR_J.push({lane:'mcr', name:'Manchester · A to Z', sub:'From the first ad to a monthly order in the app. Every column shows its goal and the button we want pressed.', stages:[
  {t:'A · The way in', q:'Did they click?', goal:'Click through to the Manchester page', cta:'Learn more', n:[['MCR-META','Clicked','MCR-LP','Scrolled past','MCR-RT'],['MCR-TIK','Tapped Learn more','MCR-LP','Swiped away','MCR-RT'],['MCR-GOO','Clicked','MCR-LP','Clicked a rival','MCR-RT'],['MCR-LI','Clicked a post','MCR-LP','Scrolled on','MCR-RT'],['MCR-EM','Clicked','MCR-LP','Not opened in 3 days','MCR-EM'],['MCR-PR','Read and clicked','MCR-LP','Not published','MCR-TRADE'],['MCR-TRADE','Clicked','MCR-LP','Not published','MCR-RED'],['MCR-RED','Clicked','MCR-LP','Read, no click','MCR-RT'],['MCR-EVT','Scanned the QR','MCR-QS','Came, didn\'t score','MCR-EM'],['MCR-WEB','Registered','HB-WB3','Didn\'t register','MCR-RT'],['APP-D2','Straight to the app (App Store, LinkedIn)','APP-Q1','','']]},
- {t:'B · The Manchester page', q:'Did they start the Quick Score?', goal:'Start the Quick Score', cta:'Get my Quick Score', n:[['MCR-LP','Started the score','MCR-QS','Left','MCR-RT'],['MCR-RT','Came back','MCR-LP','30 days, nothing','']]},
- {t:'C · Quick Score', q:'Did they give their email?', goal:'Become a lead', cta:'Show me my score', n:[['MCR-QS','Email given','MCR-CIO','Didn\'t finish','HB-W7'],['HB-W7','Took the Kit','MCR-QS','','']]},
+ {t:'B · The Manchester page', q:'Did they start the Bayuti Score?', goal:'Start the Bayuti Score', cta:'Get my Bayuti Score', n:[['MCR-LP','Started the score','MCR-QS','Left','MCR-RT'],['MCR-RT','Came back','MCR-LP','30 days, nothing','']]},
+ {t:'C · Bayuti Score', q:'Did they give their email?', goal:'Become a lead', cta:'Show me my score', n:[['MCR-QS','Email given','MCR-CIO','Didn\'t finish','HB-W7'],['HB-W7','Took the Kit','MCR-QS','','']]},
  {t:'D · Customer.io and the first email', q:'Did they open their score?', goal:'Open the score breakdown', cta:'Show me my breakdown', n:[['MCR-CIO','Flow 1 starts','HB-E1','',''],['HB-E1','Opened','APP-D1','Not opened in 48h','HB-E3'],['HB-E3','Opened','APP-D1','','']]},
  {t:'E · Download the app', q:'Did they install the app?', goal:'Install the app', cta:'Download the app', n:[['APP-D1','Installed','APP-Q1','Not in 24h','APP-E1'],['APP-E1','Installed','APP-Q1','',''],['APP-D3','Keeps the UTM','APP-Q1','','']]},
  {t:'F · Register', q:'Is the user registered?', goal:'Activate the account', cta:'Activate my account', n:[['APP-Q1','Yes','APP-Q2','No','APP-E2'],['APP-E2','Did it','APP-Q1','','']]},
- {t:'G · Known lead', q:'Do we know who they are?', goal:'Match to the Quick Score and source', cta:'Tell us', n:[['APP-Q2','Yes','APP-S1','No','APP-N2'],['APP-N2','Answered','APP-S1','','']]},
+ {t:'G · Known lead', q:'Do we know who they are?', goal:'Match to the Bayuti Score and source', cta:'Tell us', n:[['APP-Q2','Yes','APP-S1','No','APP-N2'],['APP-N2','Answered','APP-S1','','']]},
  {t:'H · Bayuti Score', q:'Did they finish the score?', goal:'See their route: ready or a plan', cta:'Show me my Bayuti Score', n:[['APP-S1','Finished','APP-Q3','Not in 24h','APP-E3'],['APP-E3','Finished','APP-S1','',''],['APP-G1','Ready: submit a home','APP-H1','','']]},
  {t:'I · ID check (KYC)', q:'Did they do the KYC?', goal:'ID verified', cta:'Verify my ID', n:[['APP-Q3','Yes','APP-Q4','No','APP-N3'],['APP-N3','Did it','APP-Q3','','']]},
  {t:'J · Appropriateness test', q:'Did they pass?', goal:'Pass the seven questions', cta:'Answer the questions', n:[['APP-Q4','Yes','APP-Q5','No','APP-N4'],['APP-N4','Did it','APP-Q4','','']]},
@@ -3566,7 +3566,7 @@ JOURNEY.forEach(L=>{ if(L.lane==='app') L.stages.forEach((S,i)=>{ const b = APPQ
   rt.t = 'Retargeting · trust, then decide';
   rt.ad.variants = [
    {name:'Day 1 · Don\'t take our word for it', visual:'Five big stars on Bayuti navy, the TrustScore in neon green, the official Trustpilot widget in the corner.',
-    primary:'We could tell you we\'re good, Manchester. ⭐\n\nOur customers already did: 4.6 on Trustpilot [confirm the live score].\n\nReal reviews from people who asked exactly what you\'re asking now. Your Quick Score is still waiting: 60 seconds, no credit check.',
+    primary:'We could tell you we\'re good, Manchester. ⭐\n\nOur customers already did: 4.6 on Trustpilot [confirm the live score].\n\nReal reviews from people who asked exactly what you\'re asking now. Your Bayuti Score is still waiting: 60 seconds, no credit check.',
     headline:'Don\'t take our word for it.', desc:'4.6 on Trustpilot [confirm]', cta:'Learn more', bigline:'4.6 ★', smallline:'on Trustpilot [confirm live score]', link:U_('meta','paid_social','rt_trustpilot')},
    {name:'Day 3 · Future proofing Manchester', visual:'The Manchester skyline at dusk, half the windows lit green. Small line: "every green light is a home someone owns a share of".',
     primary:'In ten years, Manchester will be full of people who either paid rent, or paid towards a home. 🏙️\n\nWe\'re here to make it more of the second. Own a share of your home from day one, pay rent only on the rest, and buy more over time.\n\nNo mortgage. No interest.',
@@ -3578,8 +3578,8 @@ JOURNEY.forEach(L=>{ if(L.lane==='app') L.stages.forEach((S,i)=>{ const b = APPQ
     primary:'Still a bit unsure? Good. That means you\'re taking it seriously. 🙋\n\nCome and ask us anything, live: Wednesday 9 December at 18:00, free. Bring the awkward questions. Especially the awkward questions.',
     headline:'Ask us anything. To our faces.', desc:'Live · Wed 9 Dec, 18:00 · free', cta:'Sign up', bigline:'Ask us live', smallline:'Wed 9 Dec, 18:00 · Manchester', link:U_('meta','paid_social','rt_asklive')},
    {name:'Day 21 · Since you last visited', visual:'A meter ticking up in neon green: £950 and counting.',
-    primary:'Since you last visited us, Manchester rent has quietly taken about £950 from you. 💸\n\nNot to rush you. Just saying. Your Quick Score takes 60 seconds and might change what next month looks like.',
-    headline:'Since your last visit: about £950 of rent.', desc:'60 second Quick Score', cta:'Learn more', bigline:'£950', smallline:'of rent since your last visit', link:U_('meta','paid_social','rt_rentmeter')}
+    primary:'Since you last visited us, Manchester rent has quietly taken about £950 from you. 💸\n\nNot to rush you. Just saying. Your Bayuti Score takes 60 seconds and might change what next month looks like.',
+    headline:'Since your last visit: about £950 of rent.', desc:'60 second Bayuti Score', cta:'Learn more', bigline:'£950', smallline:'of rent since your last visit', link:U_('meta','paid_social','rt_rentmeter')}
   ];
   rt.ad.note = 'Trustpilot: only use the live TrustScore and review count on the day the ad runs, show the official Trustpilot widget or logo as their brand rules require, and never pay or reward anyone for a review. "Regulated" always refers to Bayuti (ECMS Ltd), never to CrowdtoLive®.';
   rt.links = rt.ad.variants.map(v=>[v.name, v.link]);
@@ -3706,8 +3706,8 @@ Object.assign(EMAILS, {
  gd2:{from:'Anouar at Bayuti', sign:SIGN, subject:'Page 4 is the one people screenshot', preview:'The Manchester numbers, side by side. Then 60 seconds to see where you stand.',
   kicker:'Your next page', art:'📸', h:'You\'ve read the guide. *Now see where you stand.*', sub:'Five answers. No credit check. Sixty seconds.',
   blocks:[['p','Page 4 puts ten years of Manchester rent next to owning a share of your home. Most people screenshot it. The next question is always the same: could I actually do this?'],
-   ['big','60 sec','to your Quick Score']],
-  cta:['Get my Quick Score','score'], push:['Could you actually do this? 📸','60 seconds to find out.']},
+   ['big','60 sec','to your Bayuti Score']],
+  cta:['Get my Bayuti Score','score'], push:['Could you actually do this? 📸','60 seconds to find out.']},
  gd3:{from:'Anouar at Bayuti', sign:SIGN, subject:'The guide ends where the app begins', preview:'Your full Bayuti Score and homes in your budget live in the app.',
   kicker:'Chapter two', art:'📱', h:'Chapter two is *in your pocket.*', sub:'The guide explained it. The app does it.',
   blocks:[['steps',[['Download','Free, two minutes.'],['Activate your account','Your name and email.'],['See your full score','And homes in your Manchester budget.']]],
@@ -3728,9 +3728,9 @@ const L2 = {lane:'cta2', name:'Flow 2 · The Manchester webinar', sub:'Hear it f
  {t:'3 · Live', q:'Did they stay to the end?', goal:'Download the app before the end', cta:'Download the app', week:50, n:[['HB-WB1','Stayed','HB-WB5','','']]},
  {t:'4 · After the session', q:'Did they download?', goal:'Install the app', cta:'Download the app', week:60, timer:true, n:[['HB-WB5','Attended, installed','APP-Q1','Not in 2 hours','APP-E1'],['HB-WB6','No show, watched, installed','APP-Q1','Nothing in 7 days','HB-V7'],['HB-V7','Watched the best 5 minutes','APP-Q1','Nothing in 7 days','EVG']]}
 ]};
-const L3 = {lane:'cta3', name:'Flow 3 · The guide by email', sub:'Read first. Three emails take them from the guide to the Quick Score to the app.', stages:[
+const L3 = {lane:'cta3', name:'Flow 3 · The guide by email', sub:'Read first. Three emails take them from the guide to the Bayuti Score to the app.', stages:[
  {t:'1 · Guide sent', q:'Did they open the guide?', goal:'Open the guide', cta:'Open my guide', week:225, n:[['GD-1','Opened','GD-2','Not opened','GD-2'],['HB-WB7','The guide itself','','','']]},
- {t:'2 · Quick Score', q:'Did they do the Quick Score?', goal:'See where they stand', cta:'Get my Quick Score', week:90, n:[['GD-2','Clicked','MCR-QS','Not in 2 days','GD-3'],['MCR-QS','Scored','GD-3','','']]},
+ {t:'2 · Bayuti Score', q:'Did they do the Bayuti Score?', goal:'See where they stand', cta:'Get my Bayuti Score', week:90, n:[['GD-2','Clicked','MCR-QS','Not in 2 days','GD-3'],['MCR-QS','Scored','GD-3','','']]},
  {t:'3 · Download', q:'Did they download?', goal:'Install the app', cta:'Download the app', week:60, timer:true, n:[['GD-3','Installed','APP-Q1','Not in 2 hours','HB-V1']]}
 ]};
 JOURNEY.splice(1, 0, L1, L2, L3);
@@ -3845,7 +3845,7 @@ const PLP = {'Ready now':'LP-R','Almost there':'LP-A','Needs a plan':'LP-P','Wan
   const rt = fbk('MCR-RT');
   if(rt){
     rt.ad.variants[2] = {name:'Day 7 · Don\'t ask us. Ask them.', visual:'A real CrowdtoLive® customer at their own front door in Manchester, keys in hand, photographed with their written permission.',
-      primary:'"[A real quote from a CrowdtoLive® customer in Manchester, used with their written permission]" 🏡\n\n[First name], [Manchester area]\n\nReal people, real keys. Your Quick Score takes 60 seconds.',
+      primary:'"[A real quote from a CrowdtoLive® customer in Manchester, used with their written permission]" 🏡\n\n[First name], [Manchester area]\n\nReal people, real keys. Your Bayuti Score takes 60 seconds.',
       headline:'Don\'t ask us. Ask them.', desc:'A real Manchester customer', cta:'Learn more', bigline:'Their keys.', smallline:'a real Manchester customer [with permission]', link:U_('meta','paid_social','rt_testimonial'), persona:'Almost there'};
     ['Ready now','Needs a plan',null,'Almost there','Wants the numbers'].forEach((p,i)=>{ const v = rt.ad.variants[i]; if(v && p) v.persona = p; });
     rt.ad.variants.forEach(v=>{ if(v.persona) v.lp = PLP[v.persona]; });
@@ -3921,24 +3921,24 @@ const HBD_EXPLAIN = {
  'HB-D1': {
   why:'Every message we send depends on two things: who the person is, and what they said yes to. If the consent ticks are not in both HubSpot and Customer.io, one tool can email or text someone who never agreed. That is a compliance problem, and it also means the two tools disagree about who we can contact.',
   steps:[
-   'on every form (Quick Score, webinar, guide, calculator), call Customer.io identify with the email as the person id, and send first_name, marketing_consent and sms_consent with it.',
+   'on every form (Bayuti Score, webinar, guide, calculator), call Customer.io identify with the email as the person id, and send first_name, marketing_consent and sms_consent with it.',
    'send the same form to HubSpot, so the contact is created or updated with firstname, phone and the subscription status.',
    'add a new HubSpot property sms_consent (yes or no). Add a separate, unticked SMS box on the forms. SMS only goes to people who ticked it.',
    'web_push_opt_in lives in Customer.io only. Set it when the person accepts the browser permission.',
    'an unsubscribe in either tool must reach the other within 15 minutes (HubSpot subscription status and Customer.io unsubscribed).'],
-  test:['Submit the Quick Score 3 times with test emails: marketing yes and SMS no; both yes; both no.','Check each test person in HubSpot and in Customer.io: the fields match.','Unsubscribe one test person in Customer.io. Within 15 minutes, HubSpot shows them as unsubscribed.'],
+  test:['Submit the Bayuti Score 3 times with test emails: marketing yes and SMS no; both yes; both no.','Check each test person in HubSpot and in Customer.io: the fields match.','Unsubscribe one test person in Customer.io. Within 15 minutes, HubSpot shows them as unsubscribed.'],
   done:'Every new home buyer has email, first name and both consent fields filled in HubSpot and Customer.io, and the two tools agree.',
   watch:['Never pre-tick a consent box.','Mobile is optional: never block the form if it is empty.','Keep the proof of consent (date and which form) on the contact.']
  },
  'HB-D2': {
   why:'The emails, the score page and sales all use the person\'s own answers: their home deposit, their city, when they want to buy. If the answers only end up in a segment, no email can quote them and sales cannot see them.',
   steps:[
-   'every Quick Score answer becomes a Customer.io person attribute and a HubSpot property, using the names in the table below.',
+   'every Bayuti Score answer becomes a Customer.io person attribute and a HubSpot property, using the names in the table below.',
    'fire one quick_score_completed event with all the answers inside it.',
    'city comes from a dropdown only, and is also sent as city_slug (for example manchester) so links and pages can use it.',
    'one rule sets home_deposit_status in Customer.io and deposit_status in HubSpot: Deposit ready if the home deposit is at least 10% of the city price, Partial if it is less, No deposit yet if it is zero.',
    'quick_score and quick_score_band are worked out on the page and sent with the event.'],
-  test:['Run 3 test people through the Quick Score: 3 different cities and 3 different home deposit amounts.','Every field in the table is filled for all 3, in both tools.','Preview HB-E1 for each test person: the email shows their own numbers and city.'],
+  test:['Run 3 test people through the Bayuti Score: 3 different cities and 3 different home deposit amounts.','Every field in the table is filled for all 3, in both tools.','Preview HB-E1 for each test person: the email shows their own numbers and city.'],
   done:'No blank fields on test contacts, and every email preview shows real values instead of the default words.',
   watch:['Send numbers as numbers (15000), not text ("£15,000").','The city dropdown values must match the city_slug list exactly.','The home deposit rule lives in one place only, so HubSpot and Customer.io can never disagree.']
  },
@@ -3966,7 +3966,7 @@ const HBD_EXPLAIN = {
   watch:['Count a click on the same email once, not every time.','Points never go down on their own (unless we decide to add that later).']
  },
  'HB-D5': {
-  why:'The Quick Score is a two minute first look. The full Bayuti Score is the real readiness check, and its band decides which path the person goes down: Ready, Nearly ready or Not ready.',
+  why:'The Bayuti Score is a two minute first look. The full Bayuti Score is the real readiness check, and its band decides which path the person goes down: Ready, Nearly ready or Not ready.',
   steps:[
    'work out the score on the score page or in the app.',
    'send bayuti_score_completed with the score and band to Customer.io and HubSpot.',
@@ -4006,11 +4006,11 @@ const HBD_EXPLAIN = {
   steps:[
    'in HubSpot, go to Automation, then Workflows. Switch off every workflow that sends a marketing email or adds people to a marketing list. Keep the ones that only send webhooks to Customer.io or create sales tasks.',
    'Marketing, then Email: unschedule every scheduled email and newsletter.',
-   'Marketing, then Forms: on every form, set the follow up email to none (the Quick Score form only stores the lead).',
+   'Marketing, then Forms: on every form, set the follow up email to none (the Bayuti Score form only stores the lead).',
    'any HubSpot list used for sending gets rebuilt as a data driven segment in Customer.io (for example the 904 home buyer leads).',
    'once Customer.io is sending, set contacts to non marketing in HubSpot so we stop paying for marketing contacts.',
    'unsubscribes stay in step both ways (see HB-D1), so someone who unsubscribes in Customer.io is never emailed from anywhere.'],
-  test:['For a test home buyer, every message in their HubSpot timeline after go live comes from Customer.io, none from HubSpot.','Submit the Quick Score: no HubSpot follow up email arrives.'],
+  test:['For a test home buyer, every message in their HubSpot timeline after go live comes from Customer.io, none from HubSpot.','Submit the Bayuti Score: no HubSpot follow up email arrives.'],
   done:'No HubSpot workflow, form or scheduled email sends marketing, and the switch off dates are in the comments.',
   watch:['Switch workflows off, never delete them, so they can come back if needed.','Do not switch off webhook workflows: they feed Customer.io (calls, stages, keys).']
  },
@@ -4044,13 +4044,13 @@ const CIO_EXPLAIN = {
  'MCR-CIO': {
   why:'This is where every Manchester lead lands, whichever way they came in. If this box is wrong, every email after it goes to the wrong people or not at all.',
   steps:[
-   'in Customer.io, go to People and check a test lead shows city = Manchester, city_slug = manchester, all Quick Score answers, first_utm_* and first_ad_id (these come from HB-D1 to HB-D3).',
+   'in Customer.io, go to People and check a test lead shows city = Manchester, city_slug = manchester, all Bayuti Score answers, first_utm_* and first_ad_id (these come from HB-D1 to HB-D3).',
    'Segments, then Create segment, then Data driven. Name it "MCR · All leads". Rule: city_slug equals manchester AND quick_score exists.',
    'make one segment per way in, each the rule above plus first_utm_source equals meta, tiktok, google, customerio (email invite), pr, linkedin, event, webinar. Name them "MCR · Meta" and so on.',
    'Campaigns, then C1 Flow 1 Nurture. Trigger: event quick_score_completed. Filter: city_slug exists. This starts HB-E1.',
    'a webhook action at the top of C1 sends the person to HubSpot (create or update contact, which_city = Manchester, primary_lead_source from the UTM, lifecycle stage lead).',
    'Integrations, then Meta and TikTok audience sync: add "MCR · All leads" as an exclusion audience on the Manchester ads, so we stop paying to show ads to people we already have.'],
-  test:['Take the Quick Score as a test person through a Meta test link.','Within 15 minutes: they are in "MCR · All leads" and "MCR · Meta", HB-E1 is in their Activity log, and HubSpot has the contact with Manchester and source meta.'],
+  test:['Take the Bayuti Score as a test person through a Meta test link.','Within 15 minutes: they are in "MCR · All leads" and "MCR · Meta", HB-E1 is in their Activity log, and HubSpot has the contact with Manchester and source meta.'],
   done:'The Manchester segment counts match HubSpot within 1%, and every test person got HB-E1.',
   watch:['Never build segments on free text city: use city_slug only.','Data driven segments update on their own; manual segments do not. Use data driven.']
  },
@@ -4572,7 +4572,7 @@ function emailHTML(eid, F, bid){
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#E7E9F8"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px">
 ${risk}
-<tr><td style="background:${NAVY};padding:22px 28px ${reg?'':'22px'};${reg?'':'border-radius:18px 18px 0 0;'}"><img src="https://7221343.fs1.hubspotusercontent-na1.net/hubfs/7221343/Logos/Bayuti%20-%20White%20Logo.png" alt="Bayuti" height="30" style="height:30px;border:0"></td></tr>
+<tr><td style="background:${NAVY};padding:22px 28px ${reg?'':'22px'};${reg?'':'border-radius:18px 18px 0 0;'}"><img src="https://sussle.github.io/ctl-board/assets/bayuti-logo-white.png" alt="Bayuti" height="30" style="height:30px;border:0"></td></tr>
 <tr><td style="background:${NAVY};background-image:radial-gradient(90% 110% at 100% 100%,#3D5BFF 0%,${NAVY} 60%);padding:14px 28px 42px"><span style="display:inline-block;background:${GREEN};border-radius:999px;padding:6px 14px;${FONT}font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:${NAVY}">${E.kicker}</span>
 ${E.art?`<div style="font-size:64px;line-height:1;margin:22px 0 0">${E.art}</div>`:''}<div style="${DISPLAY}font-size:44px;line-height:1.04;color:#fff;margin:18px 0 14px;letter-spacing:-.8px">${String(E.h).replace(/\*(.+?)\*/g,`<span style="color:${GREEN}">$1</span>`)}</div><div style="${FONT}font-size:17px;line-height:1.5;color:#C9CEFF">${E.sub||''}</div></td></tr>
 <tr><td style="height:6px;background:linear-gradient(90deg,${GREEN},#3D5BFF);background-color:${GREEN};font-size:0;line-height:0">&nbsp;</td></tr>
@@ -4983,7 +4983,7 @@ const money = v => v==null || isNaN(v) ? '' : '£'+(+v).toLocaleString('en-GB',{
 
 /* ---------- words explained ---------- */
 function gl(term, label){ const d = GLOSS[term]; if(!d) return esc(label||term); return `<abbr class="gl" tabindex="0" data-tip="${esc(d)}">${esc(label||term)}</abbr>`; }
-const GLT = [['Quick Score','Quick Score'],['Bayuti Score','Bayuti Score'],['Customer.io','Customer.io'],['UTM','UTM'],['deep link','Deep link'],['retargeting','Retargeting'],['Retargeting','Retargeting'],['AIP','AIP'],['home deposit','Home deposit'],['lead','Lead'],['segment','Segment'],['nudges','Nudge']];
+const GLT = [['Bayuti Score','Bayuti Score'],['Bayuti Score','Bayuti Score'],['Customer.io','Customer.io'],['UTM','UTM'],['deep link','Deep link'],['retargeting','Retargeting'],['Retargeting','Retargeting'],['AIP','AIP'],['home deposit','Home deposit'],['lead','Lead'],['segment','Segment'],['nudges','Nudge']];
 function glText(s){
   let t = esc(s); const hits = [];
   GLT.forEach(([w, k])=>{ const re = new RegExp('\\b'+w.replace('.','\\.')+'\\b'); if(re.test(t)){ t = t.replace(re, m=>{ hits.push([k,m]); return '\u0001'+(hits.length-1)+'\u0002'; }); } });
@@ -5336,7 +5336,7 @@ function treeHTML(){
    <div class="tr-end">✓ Home deposit target reached → back to the home route: redo the Bayuti Score (step F) and find a home.</div></div>`;
 }
 function doorsHTML(){
-  return `<div class="az-doors"><div class="az-door"><p class="az-k">Door 1</p><b>The website</b><p>Manchester page, then the Quick Score. Goal: “Get my Quick Score”.</p><a href="#" data-goto="az-C">Go to step C ↓</a></div>
+  return `<div class="az-doors"><div class="az-door"><p class="az-k">Door 1</p><b>The website</b><p>Manchester page, then the Bayuti Score. Goal: “Get my Bayuti Score”.</p><a href="#" data-goto="az-C">Go to step C ↓</a></div>
    <div class="az-door app"><p class="az-k">Door 2</p><b>The app</b><p>They search the App Store, scan a QR, or come back from a LinkedIn post days later. Goal: “Download the app”, then box 1.</p><a href="#" data-goto="az-E">Go to step E ↓</a></div></div>`;
 }
 
