@@ -1309,7 +1309,7 @@ Q('Does the home fit?', Y('property_approved', [U('f3ok')]), N('property_rejecte
  d:{'Subject':'[2] documents to go','What it says':'The Readiness Kit as a live checklist','Push':'[2] documents to go','CTA':'Upload documents','Goal':'documents_complete'},
  c:[Q('Are their documents complete?', Y('documents_complete', [U('appchk')]), N('Reminder in 3 days; a call after the second reminder', [U('appdocs')]))]},
 Q('Did they pass affordability and checks?', Y('Checks passed: survey, legal and exchange follow', [{k:'msg', t:'Status update at each stage', s:'On each stage change · Email + Push', d:{'Examples':['Checks passed: next is your survey','Survey booked for [date]','Legal started','Exchange done: completion on [date]'],'Push':'One line per stage'},
-    c:[Q('Did they complete and collect the keys?', Y('keys_collected', [U('f7')]), N('Delayed or fell through', [Q('Is the same home still going ahead?', Y('Weekly update until completion'), N('Home fell through: back to Finder', [U('f3find')]))]))]}]),
+    c:[Q('Did they complete and collect the keys?', Y('keys_collected', [U('f7')]), N('Delayed', [{k:'nudge', t:'Weekly update until completion', s:'Email + Push'}]))]}]),
   N('application_declined', [{k:'msg', t:'Here\'s what would change the answer', s:'Same day · Email + call', d:{'What it says':'The reason, the plan to fix it, and a rescore date'}, c:[U('f5x')]}]), null, 'appchk'),
 
 /* ---------------- FLOW 4 ---------------- */
@@ -1718,9 +1718,9 @@ NCHI('n-g6', [
 
 /* ---------------- GOAL 7 ---------------- */
 {id:'g7', k:'goal', t:'Goal 7 · Keys collected', s:'keys_collected',
- d:{'Reached when':'keys_collected','Between':'Survey, legal and exchange; a status email and push at every stage','Back and forth case 3':'The home falls through: back to Finder and Goal 5 with the application kept'},
+ d:{'Reached when':'keys_collected','Between':'Survey, legal and exchange; a status email and push at every stage'},
  c:[Q('Did they complete on the expected date?', Y('Goal 8', [U('g8')]),
-    N('Delayed', [{k:'nudge', t:'Weekly update until completion', s:'Email + Push', c:[Q('Did the home fall through?', Y('Back and forth', [BACK('Back to Goal 5 with the application kept', 'Finder homes that fit', 'f3find')]), N('Still going', [U('g8')]))]}]))]},
+    N('Delayed', [{k:'nudge', t:'Weekly update until completion', s:'Email + Push', c:[U('g8')]}]))]},
 
 /* ---------------- GOAL 8 ---------------- */
 {id:'g8', k:'goal', t:'Goal 8 · Owning and buying more', s:'Staircasing to 100%',
@@ -1746,7 +1746,6 @@ NCHI('n-g9', [
  c:[
   BACK('1 · Not ready, then ready', 'Goal 3 → monthly plan → Goal 3', 'loop-nr'),
   BACK('2 · Home rejected, new home sent', 'Goal 5 → Finder → Goal 5', 'f3no'),
-  BACK('3 · Home falls through after the application', 'Goal 7 → Finder → Goal 5', 'f3find'),
   BACK('4 · No call after the score', 'Goal 3 → Flow 1 Day 7 → Goal 4', 'n-g3'),
   BACK('5 · Two call no shows', 'Goal 4 → Flow 1 Day 7', 'f3cns'),
   BACK('6 · Application declined', 'Goal 6 → Not ready plan → Goal 3', 'appchk'),
@@ -4227,9 +4226,6 @@ const LOOP_SPEC = [
  {n:2, name:'Home rejected, new home sent', route:'Goal 5 → Finder → Goal 5', trig:'property_rejected', filter:'none', test:{quick_score:68},
   m1:['This one doesn’t fit (HB-E14)','This one doesn’t fit. Here’s what would.','Your home review is back: see what would fit'], wait:'3 days',
   m2:['Homes that fit your numbers','Homes that fit your numbers','New homes in your budget, picked for you'], exit:'property_submitted', goal:'Back to Goal 5 with a new home'},
- {n:3, name:'Home falls through after the application', route:'Goal 7 → Finder → Goal 5', trig:'purchase_fell_through', filter:'none (new event: sales sets it in the admin panel)', test:{quick_score:72},
-  m1:['We’re sorry, here’s what happens next','We’re sorry. Here’s what happens next.','Your application is kept. Here’s the next step'], wait:'3 days',
-  m2:['Homes that fit your numbers','Homes that fit your numbers','New homes in your budget, picked for you'], exit:'property_submitted', goal:'Back to Goal 5, application kept'},
  {n:4, name:'No call after the score', route:'Goal 3 → Flow 1 Day 7 → Goal 4', trig:'quick_score_completed', filter:'quick_score is 50 or more, and no call_booked after 3 days', test:{quick_score:61},
   m1:['Flow 1 Day 7: let’s talk','Your score is in. Let’s talk about your first home.','Book a free 20 minute call'], wait:'2 days',
   m2:['SMS: book a call','SMS: Hi {{customer.first_name}}, your Bayuti Score is in. Book a free call: {link}','(SMS)'], exit:'call_booked', goal:'Goal 4: a sales call'},
@@ -4247,7 +4243,7 @@ const LOOP_SPEC = [
   m2:['Monthly progress','Your home deposit this month','See how close you are'], exit:'home deposit target reached', goal:'Ready, then Goal 4'}
 ];
 const LOOPB = [], LOOP_J = [];
-const LOOP_DUE = {1:'2026-12-11T12',4:'2026-12-11T12',7:'2026-12-11',5:'2026-12-14',2:'2026-12-15',3:'2026-12-15',6:'2026-12-15',8:'2026-12-16'};
+const LOOP_DUE = {1:'2026-12-11T12',4:'2026-12-11T12',7:'2026-12-11',5:'2026-12-14',2:'2026-12-15',6:'2026-12-15',8:'2026-12-16'};
 LOOP_SPEC.forEach(L=>{
   const p = 'LP'+L.n+'-', auto = 'LOOP '+L.n+' · '+L.name;
   const tp = JSON.stringify(Object.assign({email:'test+loop'+L.n+'@bayuti.com', first_name:'Test', city:'Manchester', city_slug:'manchester'}, L.test));
@@ -5817,7 +5813,7 @@ const DEV_TASKS = [
  ['DEV-21','app','Download prompts','The app download prompt on the score page, email and push (APP-D1).','Omar','2026-12-11T17:00',''],
  ['DEV-26','cio','situation attribute on every lead','The score page and the Day 1 “What best describes you?” click set situation (rent, refused, faith, self_employed, joint, building, ready, credit, family, parents, new_to_uk, investor) on the person in Customer.io.','Omar','2026-12-10T17:00',''],
  ['DEV-27','cio','Call events from the admin panel to Customer.io','call_booked, call_completed and call_no_show (with no_show_count) arrive in Customer.io for the same person when sales records them in the Bayuti admin panel.','Omar','2026-12-11T17:00',''],
- ['DEV-28','cio','Home and application events from the admin panel','property_rejected, application_declined and purchase_fell_through (new) arrive in Customer.io when sales sets them in the Bayuti admin panel.','Omar','2026-12-14T12:00',''],
+ ['DEV-28','cio','Home and application events from the admin panel','property_rejected and application_declined arrive in Customer.io when sales sets them in the Bayuti admin panel.','Omar','2026-12-14T12:00',''],
  ['DEV-29','cio','last_goal and invest_opt_in attributes','last_goal updates each time a person reaches a goal; invest_opt_in is set when they opt in to growing a home deposit. Used by loops 7 and 8.','Omar','2026-12-14T17:00',''],
  ['BRD-1','bradford','Bradford copy approved','The Bradford tab in City copy shows every Today and This week piece as Approved. Pages can\u2019t start before this.','Marketing','2026-12-09T12:00',''],
  ['BRD-2','bradford','Bradford numbers page and calculator','/bradford and /bradford/calculator live, CALC_DEFAULTS set to Bradford (rent 739, price 167000, dep 8350), calculator_used and calculator_results_requested show city_slug = bradford.','Omar','2026-12-09T16:00','lp/manchester-calculator-page.html'],
@@ -5901,7 +5897,7 @@ const DEV_STEPS = {
  'DEV-21':{steps:['Score page: add the download the app block (App Store and Google Play badges) under the result, using the DEV-19 link.','The email and push buttons use the same link; the email copy is already on the board (APP-E1).'],test:['Finish the score on a phone: the badge opens the right store.'],watch:[]},
  'DEV-26':{steps:['On the score page, after the result, show “What best describes you?” with the 12 options (the list is in the Situations tab).','On click, call identify with situation = the value (rent, refused, faith, self_employed, joint, building, ready, credit, family, parents, new_to_uk, investor).','Do the same for the link click in the Day 1 email (a link with ?situation=value that the page reads and sends).'],test:['Pick “Buying with a partner” as a test person: Customer.io shows situation = joint on them.'],watch:['One value per person; a new click replaces the old one.']},
  'DEV-27':{steps:['In the Bayuti admin panel, when sales records a call as booked, completed or no show, the backend sends it to Customer.io for the same email: call_booked, call_completed, call_no_show.','Keep a count on the person: no_show_count (add 1 on each no show).','Send from the backend with the Customer.io Track API, never from the app or the browser.'],test:['Record a test call as a no show twice for a test person: two call_no_show events and no_show_count = 2 in Customer.io.'],watch:['Use the person\u2019s email as the ID, the same as the website and the app.']},
- 'DEV-28':{steps:['Same as DEV-27, for three changes sales makes in the admin panel: home rejected, application declined, purchase fell through.','The backend sends property_rejected, application_declined and purchase_fell_through to Customer.io for the same email.','purchase_fell_through is new: the admin panel needs one new status for it.'],test:['Set each status on a test case: each event shows in Customer.io.'],watch:[]},
+ 'DEV-28':{steps:['Same as DEV-27, for two changes sales makes in the admin panel: home rejected and application declined.','The backend sends property_rejected and application_declined to Customer.io for the same email.'],test:['Set each status on a test case: each event shows in Customer.io.'],watch:[]},
  'DEV-29':{steps:['Each time a person reaches a goal (score done, call done, home approved, application, keys), set last_goal on them in Customer.io (g3, g4, g5, g6, g7).','When a person opts in to growing a home deposit, set invest_opt_in = true.'],test:['Walk a test person to the score and a call: last_goal = g4.'],watch:[]},
  'BRD-1':{steps:['Open the City copy tab, Bradford.','Every piece in Today and This week moves to Approved.','Tell the devs in the chase thread that Bradford is ready.'],test:['The Bradford tab shows Approved on every Today and This week row.'],watch:['If one piece is late, the pages that use it wait; the others can go ahead.']},
  'BRD-2':{steps:['Copy the latest manchester-calculator-page.html and calculator.html from the board.','In the settings, change city to bradford and CALC_DEFAULTS to rent 739, price 167000, dep 8350.','Change Manchester to Bradford in the visible text, using the approved copy from the City copy tab.','Publish at /bradford and /bradford/calculator (blank template, Custom HTML block).'],test:['Open /bradford?utm_source=test, move the sliders, send “Email me my numbers” with a test email.','In Customer.io: calculator_used and calculator_results_requested with city_slug = bradford.'],watch:['The sliders start from the city numbers: check they show Bradford\u2019s rent, not Manchester\u2019s.']},
@@ -6022,7 +6018,6 @@ function viewSitFlowOld(F){
 const LOOP_CIO = [
  ['loop-nr','Event: quick_score_completed (the Bayuti Score)','score under 50 (band Not ready)','1. Monthly plan email + push the same day · 2. Wait 30 days · 3. Rescore email + push · 4. Repeat monthly','score 50 or more at a rescore','Back to Goal 3 with the new band'],
  ['f3no','Event: property_rejected','none','1. "This one doesn’t fit. Here’s what would." email + push the same day · 2. Wait 3 days · 3. Homes that fit your numbers (Finder) email + push','property_submitted','Back to Goal 5 with a new home'],
- ['f3find','Event: purchase_fell_through (new event, sales sets it in the admin panel)','application kept on file','1. Sorry, here’s what happens next, email + push the same day · 2. Wait 3 days · 3. Homes that fit your numbers email + push','property_submitted','Back to Goal 5, application kept'],
  ['n-g3','Event: quick_score_completed','score 50 or more, and no call_booked after 3 days','1. Wait 3 days · 2. Flow 1 Day 7 email + push · 3. Wait 2 days · 4. SMS: book a call','call_booked','Goal 4: a sales call'],
  ['f3cns','Event: call_no_show','second no show (no_show_count 2 or more)','1. "Pick a new time" email + push the same day · 2. Wait 7 days · 3. Back into Flow 1 Day 7','call_booked','Goal 4 when they book again'],
  ['appchk','Event: application_declined','none','1. Call from sales first (admin panel task) · 2. Next day: Not ready plan email + push · 3. Monthly rescore, as loop 1','score 50 or more at a rescore','Back to Goal 3'],
