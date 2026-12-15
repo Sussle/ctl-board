@@ -1,0 +1,154 @@
+{
+  "journey": "CrowdtoLive homebuyer",
+  "updated": "2026-12-15",
+  "link_formats": {
+    "email_button": "",
+    "push_deep_link": "",
+    "web_fallback": ""
+  },
+  "rules": [
+    "Not logged in: show login, then the screen",
+    "Unknown or missing screen: open hb_home",
+    "On open, send deeplink_opened with screen and message_id to Customer.io"
+  ],
+  "screens": [
+    {
+      "screen": "hb_home",
+      "opens": "Homebuyer home",
+      "exists_in_app": true,
+      "deeplink": ""
+    },
+    {
+      "screen": "hb_register",
+      "opens": "Sign up",
+      "exists_in_app": true,
+      "deeplink": ""
+    },
+    {
+      "screen": "hb_score",
+      "opens": "Bayuti Score",
+      "exists_in_app": true,
+      "deeplink": ""
+    },
+    {
+      "screen": "kyc",
+      "opens": "ID check",
+      "exists_in_app": true,
+      "deeplink": ""
+    },
+    {
+      "screen": "appropriateness",
+      "opens": "Homebuyer appropriateness questions",
+      "exists_in_app": true,
+      "deeplink": ""
+    },
+    {
+      "screen": "sca",
+      "opens": "Security check",
+      "exists_in_app": true,
+      "deeplink": ""
+    },
+    {
+      "screen": "wallet",
+      "opens": "Activate wallet",
+      "exists_in_app": true,
+      "deeplink": ""
+    },
+    {
+      "screen": "bank_add",
+      "opens": "Add bank account",
+      "exists_in_app": true,
+      "deeplink": ""
+    },
+    {
+      "screen": "add_money",
+      "opens": "Add money",
+      "exists_in_app": true,
+      "deeplink": ""
+    },
+    {
+      "screen": "deposit_builder",
+      "opens": "Amana Home Purchase Deposit Builder",
+      "exists_in_app": true,
+      "deeplink": ""
+    },
+    {
+      "screen": "recurring",
+      "opens": "Monthly amount",
+      "exists_in_app": true,
+      "deeplink": ""
+    },
+    {
+      "screen": "deposit",
+      "opens": "Transfer home deposit",
+      "exists_in_app": true,
+      "deeplink": ""
+    },
+    {
+      "screen": "help",
+      "opens": "Help and support",
+      "exists_in_app": true,
+      "deeplink": ""
+    },
+    {
+      "screen": "submit_property",
+      "opens": "Submit a property",
+      "exists_in_app": false,
+      "deeplink": ""
+    },
+    {
+      "screen": "property_status",
+      "opens": "My property status tracker",
+      "exists_in_app": false,
+      "deeplink": ""
+    },
+    {
+      "screen": "affordability_form",
+      "opens": "Income, salary and job details",
+      "exists_in_app": false,
+      "deeplink": ""
+    },
+    {
+      "screen": "aip",
+      "opens": "My Agreement in Principle",
+      "exists_in_app": false,
+      "deeplink": ""
+    },
+    {
+      "screen": "book_call",
+      "opens": "Book a call",
+      "exists_in_app": false,
+      "deeplink": ""
+    },
+    {
+      "screen": "rics_invoice",
+      "opens": "Pay the survey invoice",
+      "exists_in_app": false,
+      "deeplink": ""
+    },
+    {
+      "screen": "survey_report",
+      "opens": "Survey result",
+      "exists_in_app": false,
+      "deeplink": ""
+    },
+    {
+      "screen": "term_sheet",
+      "opens": "Review and sign the term sheet",
+      "exists_in_app": false,
+      "deeplink": ""
+    },
+    {
+      "screen": "documents",
+      "opens": "Upload compliance documents",
+      "exists_in_app": false,
+      "deeplink": ""
+    },
+    {
+      "screen": "completion",
+      "opens": "Completion and keys",
+      "exists_in_app": false,
+      "deeplink": ""
+    }
+  ]
+}
