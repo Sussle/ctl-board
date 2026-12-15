@@ -68,7 +68,7 @@
 <script>
 (function(){
 var STORE='https://script.google.com/macros/s/AKfycbwp6Wj4OUJUKb7ujMp9NoaxSN4EpbG3rJcUoOoFMO3HmbmlRGQqlToFV0IIbyo3E9m7pg/exec';
-var A='cio_approval', C='cio_comments', data={}, filter='all';
+var A='cioapprove', C='ciocomment', data={}, filter='all';
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v);}catch(e){return ''}}
 function me(){return ls('ctl-me')}
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
