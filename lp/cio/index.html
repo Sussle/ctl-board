@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CrowdtoLive® Manchester · Customer.io email HTML</title>
 <style>body{margin:0;font-family:'Helvetica Neue',Arial,sans-serif;background:#F0F1FA;color:#14163A}main{max-width:1100px;margin:0 auto;padding:32px 20px 80px}h1{font-family:'Arial Black',Arial,sans-serif;color:#000F96;font-size:34px;margin:0 0 8px}.lead{font-size:16px;line-height:1.5;max-width:760px}h2{font-family:'Arial Black',Arial,sans-serif;color:#000F96;margin:40px 0 12px}section{background:#fff;border-radius:18px;padding:18px;margin:0 0 16px}.hd{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}h3{margin:6px 0 4px;font-size:18px}.hd p{margin:0;color:#4A4E70;font-size:14px}code{background:#000F96;color:#2BE08F;border-radius:6px;padding:3px 8px;font-weight:700}.reg{background:#FFE14D;border-radius:6px;padding:3px 8px;font-size:12px}.bt{display:flex;gap:8px;flex:none}button,.bt a{font:700 14px 'Helvetica Neue',Arial,sans-serif;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;text-decoration:none}button{background:#2BE08F;color:#000F96}.bt a{background:#000F96;color:#fff}iframe{width:100%;height:520px;border:1px solid #D9DCEF;border-radius:12px;margin-top:14px;background:#E7E9F8}ol{line-height:1.6}</style></head><body><main>
 <h1>Manchester · email HTML for Customer.io</h1>
-<p class="lead">Every email in the Manchester flows, ready to paste. In Customer.io: open the Email block, choose the HTML (code) editor, delete what is there, paste, then put the subject and preview text from this page into the Subject and Preheader fields. Build everything in Draft; SJ approves the copy before anything goes live.</p>
+<p class="lead">Every email in the Manchester flows, ready to paste. In Customer.io: open the Email block, choose the HTML (code) editor, delete what is there, paste, then put the subject and preview text from this page into the Subject and Preheader fields. Build everything in Draft; SJ approves the copy before anything goes live: tick <b>Approved by SJ</b> under each email, and leave comments there for everyone to see.</p>
 <ol><li>Click <b>Copy HTML</b> on the email you need.</li><li>In the campaign, click the Email block, then Edit content, then the code or HTML editor.</li><li>Select all, paste, Save.</li><li>Subject and Preheader: copy them from this page.</li><li>Send a test to yourself and check it on a phone.</li></ol>
 <h2>Page flows</h2><section><div class="hd"><div><code>APP-E1</code><h3>Your keys are closer than your phone thinks</h3><p>Your full Bayuti Score, homes in your budget, and every step to your keys. All in one app.</p></div>
 <div class="bt"><button data-f="APP-E1.html">Copy HTML</button><a href="APP-E1.html" target="_blank">Open</a></div></div><iframe loading="lazy" src="APP-E1.html" title="APP-E1"></iframe></section><section><div class="hd"><div><code>KIT-1</code><h3>Your Manchester Readiness Kit is here</h3><p>Real Manchester numbers, the questions everyone asks, and what to do first.</p></div>
@@ -46,4 +46,66 @@
 <div class="bt"><button data-f="PS-7.html">Copy HTML</button><a href="PS-7.html" target="_blank">Open</a></div></div><iframe loading="lazy" src="PS-7.html" title="PS-7"></iframe></section><section><div class="hd"><div><code>PS-8</code><h3>Your term sheet is ready to sign</h3><p>Review and sign it, and we’ll book your survey.</p></div>
 <div class="bt"><button data-f="PS-8.html">Copy HTML</button><a href="PS-8.html" target="_blank">Open</a></div></div><iframe loading="lazy" src="PS-8.html" title="PS-8"></iframe></section><p>Property rejected uses HB-E14 (under Ready buyers).</p><h2>Appropriateness test (homebuyer app)</h2><section><div class="hd"><div><code>AT-PASS</code><h3>You passed. One quick check to go</h3><p>Seven questions done. Your security check takes about two minutes.</p></div>
 <div class="bt"><button data-f="AT-PASS.html">Copy HTML</button><a href="AT-PASS.html" target="_blank">Open</a></div></div><iframe loading="lazy" src="AT-PASS.html" title="AT-PASS"></iframe></section><section><div class="hd"><div><code>AT-FAIL</code><h3>Let’s try those questions again</h3><p>Not this time. You can try again straight away.</p></div>
-<div class="bt"><button data-f="AT-FAIL.html">Copy HTML</button><a href="AT-FAIL.html" target="_blank">Open</a></div></div><iframe loading="lazy" src="AT-FAIL.html" title="AT-FAIL"></iframe></section></main><script>document.addEventListener('click',async e=>{const b=e.target.closest('button[data-f]');if(!b)return;const t=await (await fetch(b.dataset.f)).text();try{await navigator.clipboard.writeText(t);b.textContent='Copied';}catch(_){b.textContent='Copy failed: use Open, then View source';}setTimeout(()=>b.textContent='Copy HTML',2500);});</script></body></html>
+<div class="bt"><button data-f="AT-FAIL.html">Copy HTML</button><a href="AT-FAIL.html" target="_blank">Open</a></div></div><iframe loading="lazy" src="AT-FAIL.html" title="AT-FAIL"></iframe></section></main><script>document.addEventListener('click',async e=>{const b=e.target.closest('button[data-f]');if(!b)return;const t=await (await fetch(b.dataset.f)).text();try{await navigator.clipboard.writeText(t);b.textContent='Copied';}catch(_){b.textContent='Copy failed: use Open, then View source';}setTimeout(()=>b.textContent='Copy HTML',2500);});</script><style>
+.rv{margin-top:14px;border-top:2px solid #F0F1FA;padding-top:14px;display:grid;gap:10px}
+.rv-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.rv-ok{display:inline-flex;align-items:center;gap:10px;font:700 15px 'Helvetica Neue',Arial,sans-serif;color:#000F96;background:#FFF6CC;border:2px solid #FFE14D;border-radius:999px;padding:8px 16px;cursor:pointer}
+.rv-ok input{width:20px;height:20px;accent-color:#00A569;margin:0}
+.rv-ok.on{background:#E3FBEF;border-color:#2BE08F}
+.rv-meta{font-size:13px;color:#4A4E70}
+.rv-list{display:grid;gap:8px}
+.rv-c{background:#F6F7FD;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}
+.rv-c b{color:#000F96}.rv-c small{color:#4A4E70;margin-left:6px}
+.rv-c button{background:none;color:#9B1C10;padding:0 0 0 8px;font-size:12px}
+.rv-form{display:flex;gap:8px;align-items:flex-start}
+.rv-form textarea{flex:1;min-height:44px;border:1.5px solid #C9CDF0;border-radius:12px;padding:10px 12px;font:15px/1.4 'Helvetica Neue',Arial,sans-serif;resize:vertical}
+.rv-form button{background:#000F96;color:#fff}
+.rv-sum{position:sticky;top:0;z-index:5;background:#000F96;color:#fff;border-radius:14px;padding:12px 16px;margin:18px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.rv-sum b{color:#2BE08F}.rv-sum .f{display:flex;gap:6px}.rv-sum .f button{background:#1A2BB8;color:#fff;padding:8px 14px}.rv-sum .f button.on{background:#2BE08F;color:#000F96}
+.rv-me{font-size:13px;color:#C9CEFF}.rv-me a{color:#fff;cursor:pointer;text-decoration:underline}
+.rv-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#9B1C10;color:#fff;font:700 15px/1.4 system-ui,sans-serif;padding:12px 18px;border-radius:12px;z-index:99}
+</style>
+<script>
+(function(){
+var STORE='https://script.google.com/macros/s/AKfycbwp6Wj4OUJUKb7ujMp9NoaxSN4EpbG3rJcUoOoFMO3HmbmlRGQqlToFV0IIbyo3E9m7pg/exec';
+var A='cio_approval', C='cio_comments', data={}, filter='all';
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v);}catch(e){return ''}}
+function me(){return ls('ctl-me')}
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function when(t){try{return new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
+function toast(m){var d=document.createElement('div');d.className='rv-toast';d.setAttribute('role','alert');d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},6000)}
+function ask(){var n=prompt('Your name, so everyone can see who approved or commented (for example SJ or Fofee):',me());if(n&&n.trim()){ls('ctl-me',n.trim());render();return true}return false}
+function pull(){return fetch(STORE+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){data=j.data||{};render()}}).catch(function(){})}
+function post(b){b.me=me();b.key=ls('ctl-key');return fetch(STORE,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.message||j.error||'save failed');setTimeout(pull,300);return j})}
+function setLocal(col,id,d){(data[col]=data[col]||{});if(d===null)delete data[col][id];else data[col][id]=d;render()}
+function fail(e){toast('Not saved: '+(e&&e.message||'check your connection')+'. Try again.');pull()}
+var secs=[].slice.call(document.querySelectorAll('main section')).map(function(s){var c=s.querySelector('code');var id=c?c.textContent.trim():'';var box=document.createElement('div');box.className='rv';box.dataset.id=id;s.appendChild(box);return {s:s,id:id,box:box}}).filter(function(x){return x.id});
+var sum=document.createElement('div');sum.className='rv-sum';var h=document.querySelector('main ol');h.parentNode.insertBefore(sum,h.nextSibling);
+function render(){
+  var ap=data[A]||{},cm=data[C]||{},n=0;
+  secs.forEach(function(x){
+    var a=ap[x.id]||{},on=!!a.approved;if(on)n++;
+    var list=Object.keys(cm).map(function(k){var c=cm[k];return c&&c.email===x.id?Object.assign({k:k},c):null}).filter(Boolean).sort(function(p,q){return p.at<q.at?-1:1});
+    var focused=document.activeElement&&x.box.contains(document.activeElement)&&document.activeElement.tagName==='TEXTAREA';
+    var draft=focused?document.activeElement.value:(x.box.querySelector('textarea')||{}).value||'';
+    x.box.innerHTML='<div class="rv-top"><label class="rv-ok'+(on?' on':'')+'"><input type="checkbox"'+(on?' checked':'')+'> Approved by SJ</label><span class="rv-meta">'+(on?'Ticked by '+esc(a.by)+', '+when(a.at):'Waiting for SJ')+'</span></div>'+
+      '<div class="rv-list">'+list.map(function(c){return '<div class="rv-c"><b>'+esc(c.who)+'</b><small>'+when(c.at)+'</small>'+(c.who===me()?'<button type="button" data-del="'+c.k+'">Delete</button>':'')+'<br>'+esc(c.text).replace(/\n/g,'<br>')+'</div>'}).join('')+'</div>'+
+      '<div class="rv-form"><textarea aria-label="Comment on '+x.id+'" placeholder="Add a comment on '+x.id+'"></textarea><button type="button" data-add>Comment</button></div>';
+    var ta=x.box.querySelector('textarea');ta.value=draft;if(focused){ta.focus();ta.setSelectionRange(draft.length,draft.length)}
+    x.s.hidden=(filter==='wait'&&on)||(filter==='ok'&&!on);
+  });
+  sum.innerHTML='<div><b>'+n+' of '+secs.length+'</b> approved by SJ <span class="rv-me">· You are '+(me()?esc(me())+' (<a data-who>change</a>)':'<a data-who>not set</a>')+'</span></div><div class="f"><button type="button" data-f="all" class="'+(filter==='all'?'on':'')+'">All</button><button type="button" data-f="wait" class="'+(filter==='wait'?'on':'')+'">Waiting for SJ</button><button type="button" data-f="ok" class="'+(filter==='ok'?'on':'')+'">Approved</button></div>';
+}
+document.addEventListener('change',function(e){var cb=e.target.closest('.rv-ok input');if(!cb)return;var id=cb.closest('.rv').dataset.id;if(!me()&&!ask()){cb.checked=!cb.checked;return}
+  var d=cb.checked?{approved:true,by:me(),at:new Date().toISOString()}:{approved:false,by:me(),at:new Date().toISOString()};setLocal(A,id,d);post({op:'set',col:A,id:id,data:d}).catch(fail)});
+document.addEventListener('click',function(e){
+  if(e.target.closest('[data-who]')){ask();return}
+  var f=e.target.closest('.rv-sum [data-f]');if(f){filter=f.dataset.f;render();return}
+  var add=e.target.closest('[data-add]');if(add){var box=add.closest('.rv'),ta=box.querySelector('textarea'),t=ta.value.trim();if(!t)return;if(!me()&&!ask())return;
+    var id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),d={email:box.dataset.id,who:me(),at:new Date().toISOString(),text:t};ta.value='';setLocal(C,id,d);post({op:'set',col:C,id:id,data:d}).catch(fail);return}
+  var del=e.target.closest('[data-del]');if(del){var k=del.dataset.del;setLocal(C,k,null);post({op:'delete',col:C,id:k}).catch(fail)}
+});
+render();pull();setInterval(function(){if(!document.hidden&&!(document.activeElement&&document.activeElement.tagName==='TEXTAREA'))pull()},20000);
+})();
+</script>
+</body></html>
