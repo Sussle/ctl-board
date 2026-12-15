@@ -951,6 +951,25 @@ button svg[viewBox="0 0 24 24"],.tm-h svg{width:15px!important;height:15px!impor
 .ct-shared{color:#585C7A;font-size:13px;background:#F1F2FB;border-radius:12px;padding:12px 14px}
 
 .bb-duerow{display:none!important}
+
+.pf-key{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 18px;font-size:13px}
+.pf-p{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.pf-auto{background:#2BE08F;color:#000F96}.pf-man{background:#FFE14D;color:#3A2E00}.pf-mix{background:#C9CEFF;color:#000F96}.pf-nev{background:#E3E4EE;color:#555A7A}.pf-miss{background:#FF5FA2;color:#fff}
+.pf-map{display:flex;flex-direction:column;align-items:stretch;max-width:980px}
+.pf-arrow{text-align:center;font-size:22px;color:#8A8FB0;line-height:1;margin:6px 0}
+.pf-step{max-width:460px}
+.pf-card{background:#fff;border:2px solid #D9DCEF;border-radius:16px;padding:14px 16px;box-shadow:0 2px 0 rgba(0,15,150,.06)}
+.pf-card .pf-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px}.pf-card b{font-size:16px;color:#000F96}
+.pf-card dl{display:grid;grid-template-columns:84px 1fr;gap:4px 10px;margin:0;font-size:13.5px}.pf-card dt{color:#6A6F90;font-weight:700}.pf-card dd{margin:0}.pf-card small{display:block;color:#6A6F90}
+.pf-card code{background:#F0F1FA;border-radius:6px;padding:1px 6px;font-size:12.5px}.pf-evm{background:#FFE3EF!important;color:#B0004F}.pf-card em{color:#B0004F;font-style:normal;font-size:12px}
+.pf-goal{border-color:#2BE08F;background:#F1FDF7}.pf-out{border-color:#FF5FA2}.pf-gapc{border-style:dashed;border-color:#FF5FA2;background:#FFF6FA}.pf-h-never{opacity:.7}
+.pf-fork{border-left:4px solid #000F96;padding-left:14px}
+.pf-q{display:inline-block;background:#000F96;color:#fff;border-radius:12px;padding:10px 14px;font-weight:800;font-size:15px;margin-bottom:10px}.pf-q span{display:block;font-size:10.5px;letter-spacing:.12em;color:#2BE08F}.pf-q small{display:block;font-weight:600;color:#FFE14D;font-size:12px}
+.pf-split{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pf-split i{display:block;font-style:normal;font-weight:800;font-size:12px;letter-spacing:.06em;margin:0 0 6px;color:#000F96}.pf-no i{color:#C2185B}
+.pf-h{margin:26px 0 10px;color:#000F96}.pf-exits{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:980px}
+.pf-gaps{max-width:860px;line-height:1.55}.pf-gaps li{margin:0 0 6px}
+.pf-legend .pf-g{color:#0A8F55}.pf-legend .pf-x{color:#C2185B}
+@media (max-width:760px){.pf-split,.pf-exits{grid-template-columns:1fr}}
 </style>
 <meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light"><script>document.documentElement.setAttribute("data-theme","light");</script><style>#ctl-who{position:fixed;inset:0;z-index:9999;background:rgba(10,12,40,.55);display:grid;place-items:center;padding:16px}
 .ctl-who-card{background:#fff;color:#1A1A2E;border-radius:18px;padding:24px;max-width:440px;width:100%;font:16px/1.5 system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.3)}
@@ -4804,7 +4823,7 @@ function render(){
   const moreV = views.filter(([v])=>!mainV.some(m=>m[0]===v)).map(([v,l])=>[v, v==='open'?'All open tasks':l]);
   const curV = ST.view==='open' && ST.mine ? 'mine' : ST.view;
   const ac = alertCount(F) + changesAsked().length;
-  const body = ST.view==='loopflow'?viewLoopFlow(F):ST.view==='cityflow'?viewCityFlow(F):ST.view==='sitflow'?viewSitFlow(F):ST.view==='devs'?viewDevs(''):ST.view==='city'?viewCities(F):ST.view==='live'?viewLive(F):ST.view==='track'?viewTrack(F):ST.view==='report'?viewReport(F):ST.view==='tests'?viewTests(F):ST.view==='copy'?viewCopy(F):ST.view==='dev'?viewDev(F):ST.view==='az'?viewAZ(F):ST.view==='approve'?viewApprove(F):ST.view==='numbers'?viewNumbers():ST.view==='words'?viewWords():ST.view==='mcr'?viewMcr(F):ST.view==='journey'?viewJourneyFull(F):ST.view==='build'?viewBuild(F):ST.view==='analytics'?viewAnalytics(F):ST.view==='alerts'?viewAlerts(F):ST.view==='open'?viewOpen(F):viewMix();
+  const body = ST.view==='loopflow'?viewLoopFlow(F):ST.view==='cityflow'?viewCityFlow(F):ST.view==='sitflow'?viewSitFlow(F):ST.view==='devs'?viewDevs(''):ST.view==='pipeflow'?viewPipe():ST.view==='city'?viewCities(F):ST.view==='live'?viewLive(F):ST.view==='track'?viewTrack(F):ST.view==='report'?viewReport(F):ST.view==='tests'?viewTests(F):ST.view==='copy'?viewCopy(F):ST.view==='dev'?viewDev(F):ST.view==='az'?viewAZ(F):ST.view==='approve'?viewApprove(F):ST.view==='numbers'?viewNumbers():ST.view==='words'?viewWords():ST.view==='mcr'?viewMcr(F):ST.view==='journey'?viewJourneyFull(F):ST.view==='build'?viewBuild(F):ST.view==='analytics'?viewAnalytics(F):ST.view==='alerts'?viewAlerts(F):ST.view==='open'?viewOpen(F):viewMix();
   const soloTop = ST.solo ? `<div class="solo-top"><h2>CrowdtoLive® open tasks<span>Live: every date, tick and approval changes here and on the full board at the same moment.</span></h2><div class="sp"></div><button type="button" class="btn" data-solo="0">Open the full board</button></div>` : '';
   wrap.innerHTML = soloTop + `<div class="bb-bar">
     <div class="bb-seg" role="tablist" aria-label="Flow">${FLOWS.map(f=>`<button type="button" role="tab" aria-selected="${f.id===ST.flow}" data-flow="${f.id}">${esc(f.name)}</button>`).join('')}</div>
@@ -5953,6 +5972,54 @@ function devChase(){
   const lines = open.map(t=>{ const s = cityState('dev',t[0]).s||'todo', d = devDue(t[5], s)[1]; return `⚪ ${t[0]} ${t[2]} · ${DEV_ST.find(x=>x[0]===s)[1]}`; });
   return `Dev check in, ${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}\n\n${lines.join('\n')}\n\nPlease reply with the status of each one. Full list: https://sussle.github.io/ctl-board/#devs`;
 }
+// Homebuyer pipeline (CTL · Property Submissions), as the admin panel copies it. Read from the CRM on 15 Dec.
+const PIPE = [
+ {k:'stage', id:'P1', t:'Property Submitted', trig:'The buyer submits a home in the app', how:'auto', ev:'property_submitted', j:'GOAL 5 · home submitted', n:'new every day'},
+ {k:'stage', id:'P2', t:'Property Under Review', trig:'Review starts', how:'auto', ev:'(none needed)', j:'', n:'in progress'},
+ {k:'fork', id:'F1', q:'Is the home OK?', yes:{t:'Property Pre-Approved', trig:'Ops approves the home', how:'auto', note:'decision by a person, the move is automatic', ev:'property_approved', n:59},
+   no:{t:'Property Rejected', trig:'Ops rejects the home', how:'auto', note:'decision by a person, the move is automatic', ev:'property_rejected', j:'Loop 2 · homes that fit → back to GOAL 5', n:85}},
+ {k:'stage', id:'P4', t:'To be reviewed by OP', trig:'Handed to operations', how:'manual', ev:'MISSING · review_started', j:'', n:'in progress'},
+ {k:'fork', id:'F2', q:'Can they afford it?', yes:{t:'Affordability Approved', trig:'Affordability check passed', how:'mixed', ev:'MISSING · affordability_approved', j:'GOAL 6 · application', n:142},
+   no:{t:'Affordability Rejected', trig:'Affordability check failed', how:'manual', ev:'application_declined', j:'Loop 6 · your plan → back to GOAL 3', n:67}},
+ {k:'gap', t:'Documents complete', trig:'All documents uploaded', how:'missing', ev:'MISSING · documents_complete', j:'Ends MCR · 20 Documents to go', note:'No stage for this yet. Add it here.'},
+ {k:'fork', id:'F3', q:'Did the seller accept the offer?', yes:{t:'Offer Accepted', trig:'Seller accepts', how:'never', ev:'MISSING · offer_accepted', n:0},
+   no:{t:'Offer Rejected', trig:'Seller rejects', how:'never', ev:'MISSING · offer_rejected', j:'Should go back to GOAL 5', n:0}, note:'Never used: use it or remove it'},
+ {k:'fork', id:'F4', q:'Has the memorandum of sale arrived?', yes:{t:'MOS Received', trig:'MOS arrives', how:'manual', ev:'MISSING · mos_received', n:2},
+   no:{t:'MOS Not Received', trig:'No MOS', how:'never', ev:'MISSING · mos_not_received', n:0}},
+ {k:'fork', id:'F5', q:'Did they sign the term sheet?', yes:{t:'Term Sheet Signed', trig:'Buyer signs', how:'manual', ev:'MISSING · term_sheet_signed', j:'GOAL 7 · legal', n:8},
+   no:{t:'Term Sheet Not Signed', trig:'Buyer does not sign', how:'manual', ev:'MISSING · term_sheet_not_signed', j:'No follow up today: needs a nudge and a call', n:2}},
+ {k:'stage', id:'P9', t:'Project Completed', trig:'Purchase completes, keys handed over', how:'manual', ev:'keys_collected', j:'GOAL 8 · keys · MCR · 21 Keys', n:1, goal:1}
+];
+const PIPE_EXITS = [
+ {t:'Deal lost', trig:'Sales closes the deal, at any stage', how:'manual', ev:'MISSING · deal_lost', j:'Should feed Evergreen', n:1010},
+ {t:'No response', trig:'Sales stops chasing, at any stage', how:'manual', ev:'MISSING · no_response', j:'Should feed Evergreen', n:329}
+];
+const PIPE_GAPS = [
+ 'Every manual stage needs an event to Customer.io, or the flows stop at "To be reviewed by OP": review_started, affordability_approved, mos_received, term_sheet_signed, term_sheet_not_signed, deal_lost, no_response.',
+ 'Deal lost and No response (1,339 people) have no follow up. Send them into Evergreen.',
+ 'Term Sheet Not Signed has no next step. Add a nudge and a sales call.',
+ 'Offer Accepted, Offer Rejected and MOS Not Received have never been used. Use them or leave them out of the admin panel.',
+ 'There is no "Documents complete" stage, but campaign MCR · 20 waits for documents_complete. Add it after Affordability Approved.',
+ 'Deals carry no city. Add city to the deal so each city\'s flows can follow it.'
+];
+function viewPipe(){
+  const pill = h => ({auto:'<span class="pf-p pf-auto">Automatic</span>',manual:'<span class="pf-p pf-man">Manual</span>',mixed:'<span class="pf-p pf-mix">Mixed</span>',never:'<span class="pf-p pf-nev">Never used</span>',missing:'<span class="pf-p pf-miss">Missing stage</span>'})[h]||'';
+  const evs = e => e.startsWith('MISSING') ? `<code class="pf-evm">${esc(e.replace('MISSING · ',''))}</code> <em>not sent yet</em>` : `<code>${esc(e)}</code>`;
+  const card = (s, cls='') => `<div class="pf-card ${cls} pf-h-${s.how}"><div class="pf-top"><b>${esc(s.t)}</b>${pill(s.how)}</div>
+    <dl><dt>Trigger</dt><dd>${esc(s.trig)}${s.note?`<small>${esc(s.note)}</small>`:''}</dd><dt>Event</dt><dd>${evs(s.ev)}</dd>${s.j?`<dt>Journey</dt><dd>${esc(s.j)}</dd>`:''}${s.n!==undefined?`<dt>Deals now</dt><dd>${esc(String(s.n))}</dd>`:''}</dl></div>`;
+  const rows = PIPE.map(s => s.k==='fork'
+    ? `<div class="pf-fork"><div class="pf-q"><span>FORK ${s.id.slice(1)}</span>${esc(s.q)}${s.note?`<small>${esc(s.note)}</small>`:''}</div>
+       <div class="pf-split"><div class="pf-yes"><i>Yes ↓</i>${card(s.yes)}</div><div class="pf-no"><i>No →</i>${card(s.no,'pf-out')}</div></div></div>`
+    : `<div class="pf-step">${card(s, s.k==='gap'?'pf-gapc':s.goal?'pf-goal':'')}</div>`).join('<div class="pf-arrow">↓</div>');
+  const auto = PIPE.flatMap(s=>s.k==='fork'?[s.yes,s.no]:[s]).concat(PIPE_EXITS);
+  const cnt = h => auto.filter(s=>s.how===h).length;
+  return `<section class="bb-sec pf"><div class="bb-sh"><h3>Homebuyer pipeline · triggers and decisions</h3><p>The CTL · Property Submissions pipeline the admin panel copies, read from the CRM on Tue 15 Dec. Each card shows what moves a deal there, whether a person or the system does it, and the event Customer.io needs. Automatic or manual comes from the stage history of six recent deals.</p></div>
+   <div class="pf-key">${pill('auto')} ${cnt('auto')} stages &nbsp; ${pill('mixed')} ${cnt('mixed')} &nbsp; ${pill('manual')} ${cnt('manual')} &nbsp; ${pill('never')} ${cnt('never')} &nbsp; ${pill('missing')} 1 &nbsp;·&nbsp; <span class="pf-legend"><b class="pf-g">Goal</b> green · <b class="pf-x">Exit or No</b> red border</span></div>
+   <div class="pf-map">${rows}</div>
+   <h4 class="pf-h">Exits, possible at any stage</h4><div class="pf-exits">${PIPE_EXITS.map(s=>card(s,'pf-out')).join('')}</div>
+   <h4 class="pf-h">What to fix in the admin panel</h4><ol class="pf-gaps">${PIPE_GAPS.map(g=>`<li>${esc(g)}</li>`).join('')}</ol></section>`;
+}
+
 function viewDevs(tabs){
   const all = DEV_TASKS, st = t => cityState('dev',t[0]).s||'todo';
   const late = all.filter(t=>devDue(t[5],st(t))[0]==='late').length, today = all.filter(t=>devDue(t[5],st(t))[0]==='soon').length, dn = all.filter(t=>st(t)==='done').length;
@@ -6613,7 +6680,7 @@ window.BuildBoard = {
   show(h){
     const wrap = document.getElementById('buildwrap');
     ST.flow = h==='build-inv' ? 'inv' : 'hb';
-    const wasSolo = ST.solo; ST.solo = h==='tasks'; if(ST.solo) ST.view='open'; else if(wasSolo) ST.view='journey'; if(h==='tracking'){ ST.view = 'track'; ST.mine = 0; } if(h==='control'){ ST.view = 'live'; ST.mine = 0; } if(h==='citycopy'){ ST.view = 'city'; ST.mine = 0; } if(h==='cities'){ ST.view = 'cityflow'; ST.mine = 0; } if(h==='situations'){ ST.view = 'sitflow'; ST.mine = 0; } if(h==='devs'){ ST.view = 'devs'; ST.mine = 0; } if(h==='loops'){ ST.view = 'loopflow'; ST.mine = 0; }
+    const wasSolo = ST.solo; ST.solo = h==='tasks'; if(ST.solo) ST.view='open'; else if(wasSolo) ST.view='journey'; if(h==='tracking'){ ST.view = 'track'; ST.mine = 0; } if(h==='control'){ ST.view = 'live'; ST.mine = 0; } if(h==='citycopy'){ ST.view = 'city'; ST.mine = 0; } if(h==='cities'){ ST.view = 'cityflow'; ST.mine = 0; } if(h==='situations'){ ST.view = 'sitflow'; ST.mine = 0; } if(h==='devs'){ ST.view = 'devs'; ST.mine = 0; } if(h==='loops'){ ST.view = 'loopflow'; ST.mine = 0; } if(h==='pipeline'){ ST.view = 'pipeflow'; ST.mine = 0; }
     if(!wired){ wired = true; wrap.addEventListener('click', onClick); wrap.addEventListener('wheel', e=>{ if(!(e.ctrlKey||e.metaKey) || !e.target.closest('.jr-wrap')) return; e.preventDefault(); setZoom(Math.max(0.3, Math.min(1.5, (ST.zoom||1) * (e.deltaY<0?1.08:0.93)))); }, {passive:false}); wrap.addEventListener('input', onInput); wrap.addEventListener('change', onChange); wrap.addEventListener('submit', onSubmit); document.addEventListener('keydown', onKey); window.addEventListener('resize', ()=>{ if(ST.view==='journey'||ST.view==='mcr') drawLinks(); }); connect(); }
     render();
   },
@@ -6644,7 +6711,7 @@ function inst(def){ return {def, uid: uid++, open:false, kids:null}; }
 function openInst(i){ if(!i.kids) i.kids = (i.def.c||[]).map(x => inst(resolve(x))); i.open = true; }
 const hasKids = def => (def.c||[]).length > 0;
 
-const VIEWS = [['build','Build board','B:'],['cities','City flows','B:'],['situations','Situations','B:'],['loops','Loops','B:'],['devs','Devs','B:'],['citycopy','City copy','B:'],['control','Control panel','B:']];
+const VIEWS = [['build','Build board','B:'],['cities','City flows','B:'],['situations','Situations','B:'],['loops','Loops','B:'],['pipeline','Pipeline','B:'],['devs','Devs','B:'],['citycopy','City copy','B:'],['control','Control panel','B:']];
 const JUMP = [['Goals',[['g0','Goal 0 · Arrive'],['g1','Goal 1 · Known lead'],['g2','Goal 2 · Engaged'],['g3','Goal 3 · Full score'],['g4','Goal 4 · Sales conversation'],['g5','Goal 5 · Home approved'],['g6','Goal 6 · Application'],['g7','Goal 7 · Keys'],['g8','Goal 8 · Owning'],['g9','Goal 9 · Advocate']]],
  ['Flows',[['f1','Flow 1 Nurture'],['f2','Flow 2 Webinar'],['f3','Flow 3 Home sent'],['f3c','Flow 3 Call'],['f4','Flow 4 Retargeting'],['f5','Flow 5 Score'],['f6','Flow 6 Quiet'],['f7','Flow 7 Staircasing'],['f8','Flow 8 Investing'],['f9','Flow 9 Dividends'],['f10','Flow 10 Reviews'],['f11','Flow 11 Finder'],['f12','Flow 12 Kit'],['fh','Flow 13 Can\'t find a home'],['wp','Web push only'],['app','Application']]],
  ['Pages',[['pg-home','bayuti.com'],['pg-lp','Story landing page'],['pg-guides','GEO guides'],['pg-city','City pages'],['pg-faq','FAQs'],['pg-kit','Readiness Kit'],['pg-finder','Finder'],['pg-web','Webinar page']]],
