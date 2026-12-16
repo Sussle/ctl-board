@@ -1155,7 +1155,7 @@ Q('Did they start the score at least?', Y('quick_score_started, not finished', [
  c:[Q('Did they complete the Bayuti Score?', Y('quick_score_completed', [U('a-qs')]), N('', [Q('Did they click through to the story page?', Y('Story page', [U('pg-lp')]), N('Left without an email', [U('a-leave')]))]))]},
 {id:'pg-city', k:'page', t:'11 city pages', s:'/crowdtolive/{city}',
  d:{'Areas':'Birmingham, Manchester, Bradford, Leicester, Tower Hamlets, Newham, Luton, Nottingham, Blackburn, Liverpool, Coventry',
-    'On each':'Ten years of rent vs a typical first home, 10% home deposit, renter share, time to build a home deposit, 4 FAQs','Fires':'page_viewed with city'},
+    'On each':'Ten years of rent vs a typical first home, 5% home deposit, renter share, time to build a home deposit, 4 FAQs','Fires':'page_viewed with city'},
  c:[Q('Did they complete the Bayuti Score?', Y('quick_score_completed', [U('a-qs')]), N('', [Q('Did they submit a home?', Y('property_submitted', [U('a-home')]), N('Left without an email', [U('a-leave')]))]))]},
 {id:'pg-web', k:'page', t:'Webinar landing page', s:'Your Guide to Homebuying',
  d:{'Offer':'Live homebuying session; attendees get the first edition of "Bayuti: Your Guide to Homebuying" and priority with the sales team',
@@ -1800,7 +1800,7 @@ NCHI('n-g9', [
 /* ---------------- CITY FLOWS ---------------- */
 const CITIES = [
  ['birmingham','Birmingham',213000,1106,22.6,1,'Biggest reach: lead with numbers and community proof'],
- ['manchester','Manchester',241000,1380,32.3,1,'Lead city: high rent against a £24k home deposit'],
+ ['manchester','Manchester',241000,1380,32.3,1,'Lead city: high rent against a £12k home deposit'],
  ['bradford','Bradford',167000,739,23.0,1,'Low rent, so lead on ownership and low entry, not rent'],
  ['leicester','Leicester',211000,1020,29.4,1,'Strong on every measure: balanced story'],
  ['tower-hamlets','Tower Hamlets',431000,2462,38.2,1,'"The only realistic route to own here"'],
@@ -1816,9 +1816,9 @@ DEFS.push({id:'cities', k:'group', t:'City flows', s:'11 cities plus everywhere 
   d:{'How it works':'Every lead carries a city. The city flow runs alongside the goal ladder and changes the numbers, homes, events and creative. Figures: ONS first time buyer average price (Aug 2026, provisional) and average rent (Sep 2026).','Tiers':'Tier 1 push now, Tier 2 test, Tier 3 hold paid spend'},
   c:CITIES.map(c => U('city-'+c[0])).concat([U('city-other')])});
 CITIES.forEach(([slug, name, price, rent, renters, tier, angle]) => {
-  const dep = price * 0.10, ten = rent * 120;
+  const dep = price * 0.05, ten = rent * 120;
   DEFS.push({id:'city-'+slug, k:'flow', t:name, s:'Tier ' + tier + ' · ' + gbp(rent) + ' rent · ' + gbp(dep) + ' home deposit',
-   d:{'First time buyer average price':gbp(price),'Average rent a month':gbp(rent),'Ten years of rent':gbp(ten),'10% home deposit':gbp(dep),'Private renters':renters + '% of households','Angle':angle,
+   d:{'First time buyer average price':gbp(price),'Average rent a month':gbp(rent),'Ten years of rent':gbp(ten),'5% home deposit':gbp(dep),'Private renters':renters + '% of households','Angle':angle,
       'Landing page':'bayuti.com/crowdtolive?city=' + slug + ' and /crowdtolive/' + slug,
       'Hero line':'Ten years of rent in ' + name + ': ' + gbp(ten) + '. A first home: ' + gbp(price) + '.',
       'Homes in Finder':'[Coverage to confirm]','Note':'ONS local figures are provisional and revised; refresh monthly'},
@@ -2255,7 +2255,7 @@ const HB = {
     track:['identify on form submit','Page to Customer.io; HubSpot form','Ridhima','Seed test shows consent fields filled in both tools']}),
   B('HB-D2','data','The Bayuti Score answers (the simulation)',{owner:'Omar', also:'Ridhima (checks it), Fofee',
     what:'Every answer goes into Customer.io as person attributes and on the quick_score_completed event, not only a segment. The emails use these numbers.',
-    fields:[['home deposit (£)','deposit_amount_ctl (number)','home_deposit','Bayuti Score'],['home deposit status','deposit_status (Deposit ready, Partial, No deposit yet) set by rule','home_deposit_status','Rule: 10% of city price'],['income band','new: income_band','income_band','Bayuti Score'],['monthly debts (£)','new: monthly_debts','monthly_debts','Bayuti Score'],['work type','new: work_type','work_type','Bayuti Score'],['credit (self rated)','new: credit_self_rated','credit_self_rated','Bayuti Score'],['when','when_are_you_planning_to_buy_your_home_','timing','Bayuti Score'],['city','which_city_are_you_planning_to_buy_a_property_in (dropdown)','city, city_slug','Bayuti Score or ?city='],['score and band','new: quick_score, quick_score_band','quick_score, quick_score_band','Calculated on the page']],
+    fields:[['home deposit (£)','deposit_amount_ctl (number)','home_deposit','Bayuti Score'],['home deposit status','deposit_status (Deposit ready, Partial, No deposit yet) set by rule','home_deposit_status','Rule: 5% of city price'],['income band','new: income_band','income_band','Bayuti Score'],['monthly debts (£)','new: monthly_debts','monthly_debts','Bayuti Score'],['work type','new: work_type','work_type','Bayuti Score'],['credit (self rated)','new: credit_self_rated','credit_self_rated','Bayuti Score'],['when','when_are_you_planning_to_buy_your_home_','timing','Bayuti Score'],['city','which_city_are_you_planning_to_buy_a_property_in (dropdown)','city, city_slug','Bayuti Score or ?city='],['score and band','new: quick_score, quick_score_band','quick_score, quick_score_band','Calculated on the page']],
     track:['quick_score_completed {all answers}','Page to Customer.io and HubSpot','Ridhima','All fields filled for 3 test people in 3 cities']}),
   B('HB-D3','data','Where they came from',{owner:'Omar', also:'Fofee (HubSpot dropdown)',
     what:'First and last touch, kept forever, so cost per lead and cost per call can be worked out per ad.',
@@ -2353,7 +2353,7 @@ const HB = {
     what:'A master layout with blocks: hero, big number, steps, FAQ, quote, video, button. Every email on this board is built from it, so a new email takes an hour, not a day.',
     exp:[['Time to build a new email',2,'hours','From approved copy.',true]]}),
   B('HB-M3','tool','City numbers in one place',{owner:'Fofee', also:'Ridhima',
-    what:'A Customer.io Collection with each city\'s rent, first time buyer price, ten years of rent and 10% home deposit (ONS, refreshed monthly). Emails and pages read from it, so one update changes everything.',
+    what:'A Customer.io Collection with each city\'s rent, first time buyer price, ten years of rent and 5% home deposit (ONS, refreshed monthly). Emails and pages read from it, so one update changes everything.',
     exp:[['Days late on the monthly ONS refresh',0,'days','Set a reminder for the ONS release.',true]]}),
   B('HB-M4','tool','Website components with switchable content',{owner:'Omar', also:'Naveed (deploy)',
     what:'C1 to C10 built once as React components that read their copy and settings from a content file: city, headline variant, which blocks show. Changing copy or order needs no code release. New components are added as flows need them (Flow 1 needs C1 to C10).',
@@ -2486,7 +2486,7 @@ const EMAILS = {
   kicker:'Bayuti Score', h:'Your number is in, '+FN+'.', sub:'And it comes with a plan, not a lecture.',
   blocks:[['big','{{customer.quick_score}}','out of 100 · '+'{{customer.quick_score_band}}'],
    ['p','Here\'s the short version: you could own a home in '+CITY+' without a mortgage. You buy a share with your home deposit, co own the rest, and pay rent only on the part you don\'t own yet. Then you buy more, bit by bit, until it\'s all yours.'],
-   ['stats',[['{{city.ten_year_rent}}','ten years of rent in '+CITY],['{{city.ftb_price}}','a typical first home there'],['{{city.home_deposit_10}}','a 10% home deposit']]],
+   ['stats',[['{{city.ten_year_rent}}','ten years of rent in '+CITY],['{{city.ftb_price}}','a typical first home there'],['{{city.home_deposit_5}}','a 5% home deposit']]],
    ['h','The one thing that moves your score most'],['p','{{customer.top_lever}}. Your full breakdown shows the other two.']],
   cta:['See your full breakdown','score'], ps:'P.S. No credit check happened. Your credit file is exactly as you left it.',
   push:['Your score is in','See what moves it in 30 seconds']},
@@ -2509,7 +2509,7 @@ const EMAILS = {
  hb5:{subject:'What '+CITY+' really costs, minus the drama', preview:'Ten years of rent vs a home you own a share of. Real numbers.',
   kicker:CITY+' in numbers', h:'Ten years of rent in '+CITY+'.', sub:'That\'s a lot of money that never comes back.',
   blocks:[['big','{{city.ten_year_rent}}','ten years of rent at {{city.rent}} a month'],
-   ['stats',[['{{city.ftb_price}}','typical first home'],['{{city.home_deposit_10}}','10% home deposit'],['{{city.months_to_deposit}} months','typical time to build it']]],
+   ['stats',[['{{city.ftb_price}}','typical first home'],['{{city.home_deposit_5}}','5% home deposit'],['{{city.months_to_deposit}} months','typical time to build it']]],
    ['p','Now picture part of that rent going into a home with your name on it. Try your own numbers in the simulator: price, home deposit, starting share. It takes a minute and nobody\'s watching.'],
    ['video','Ten years of rent in '+CITY,'60 seconds'],['note','City figures: ONS first time buyer average price and average private rent, updated monthly. Your example is illustrative.']],
   cta:['Try the simulator','lp'], push:[CITY+': ten years of rent','vs a home you part own']},
@@ -2604,7 +2604,7 @@ const EMAILS = {
   kicker:'Thank you', h:'Thanks for coming.', sub:'Here\'s the replay, and the app when you\'re ready.', blocks:[['p','Want to talk it through? Book a call with the investor team. We explain; we don\'t advise.']],
   cta:['Get the app','ios'], cta2:['Book a call','call'], push:['Replay ready','Plus your next step']}
 };
-const SAMPLE = {'customer.first_name':'Amira','customer.city':'Birmingham','customer.quick_score':'68','customer.quick_score_band':'Nearly ready','customer.bayuti_score':'78','customer.top_lever':'Growing your home deposit by £3,000','city.ten_year_rent':'£132,720','city.ftb_price':'£213,000','city.home_deposit_10':'£21,300','city.rent':'£1,106','city.months_to_deposit':'[x]','event.call_day':'Thursday','event.call_time':'18:00','event.owner_name':'Alex','event.date':'Wed 9 Dec','event.time':'18:00','event.next_date':'Tue 12 Jan','event.amount':'£4.12','event.product':'Wakala Flex','customer.kyc_rejection_reason':'The photo was blurry','customer.mandate_amount':'£100','customer.mandate_day':'1st'};
+const SAMPLE = {'customer.first_name':'Amira','customer.city':'Birmingham','customer.quick_score':'68','customer.quick_score_band':'Nearly ready','customer.bayuti_score':'78','customer.top_lever':'Growing your home deposit by £3,000','city.ten_year_rent':'£132,720','city.ftb_price':'£213,000','city.home_deposit_5':'£10,650','city.rent':'£1,106','city.months_to_deposit':'[x]','event.call_day':'Thursday','event.call_time':'18:00','event.owner_name':'Alex','event.date':'Wed 9 Dec','event.time':'18:00','event.next_date':'Tue 12 Jan','event.amount':'£4.12','event.product':'Wakala Flex','customer.kyc_rejection_reason':'The photo was blurry','customer.mandate_amount':'£100','customer.mandate_day':'1st'};
 const FLOWS = [HB, INV];
 
 /* ---------------- VIDEOS: what to make and how ---------------- */
@@ -2639,7 +2639,7 @@ HB.sections.video = [
    script:[['0 to 3s','"You\'ve already bought a house. It just isn\'t yours."','Rent payments stacking up on screen'],['3 to 20s','"Every month your rent pays off someone else\'s home. There\'s another way."','Rent counter ticking'],['20 to 45s','"Use your home deposit to buy a share. You own part of your home from day one."','Animation: a home, a slice turns green'],['45 to 65s','"You pay rent only on the part you don\'t own. Buy more, and your rent drops."','Slices fill, rent number falls'],['65 to 80s','"No mortgage. No interest. Certified Shariah compliant."','Three ticks, certificate number'],['80 to 90s','"Find out how close you are. Bayuti Score, 60 seconds."','End card: Bayuti Score button']],
    shots:['Story page hero on a phone','The Bayuti Score screen','Simple animation of a home filling up in green (template)'], exp:VEXP(50)}),
  V('HB-V2','V2 · Ten years of rent in your city',{length:'60 seconds, one cut per city', used:'HB-E5, city ads, city pages', formats:'16:9 and 9:16; 11 city versions from one template',
-   script:[['0 to 3s','"Ten years of rent in {city}: {ten year total}."','The number, huge'],['3 to 25s','"A typical first home here is {price}. A 10% home deposit is {home deposit}."','City skyline, two numbers'],['25 to 50s','"With CrowdtoLive® you buy a share and pay rent only on the rest."','Same animation as V1'],['50 to 60s','"See your own numbers."','End card: simulator']],
+   script:[['0 to 3s','"Ten years of rent in {city}: {ten year total}."','The number, huge'],['3 to 25s','"A typical first home here is {price}. A 5% home deposit is {home deposit}."','City skyline, two numbers'],['25 to 50s','"With CrowdtoLive® you buy a share and pay rent only on the rest."','Same animation as V1'],['50 to 60s','"See your own numbers."','End card: simulator']],
    shots:['City skyline stock clip (licensed)','The simulator with that city\'s numbers'], how:'Make one master edit, then swap the numbers and skyline for each city from the city numbers sheet (ONS, refreshed monthly).', exp:VEXP(45)}),
  V('HB-V3','V3 · Is it really halal?',{length:'2 minutes', used:'HB-E6, faith situation flow, FAQ page', formats:'16:9 and 9:16',
    script:[['0 to 5s','"Is it really halal? Good question. Here\'s exactly who checks us."','Presenter to camera or voice over certificate'],['5 to 60s','"No loan, no interest. You co own the home and pay rent on the share you don\'t own."','Simple diagram'],['60 to 100s','"Certified Shariah compliant by Islamic Finance Advisory, certificate 2578875-01. You can check it on their register."','Screen recording: the register search'],['100 to 120s','"Questions? Ask us live at the webinar."','End card']],
@@ -2880,7 +2880,7 @@ Object.assign(EMAILS, {
   kicker:CITY+', in numbers', art:'💸', h:'Ten years of rent in '+CITY+'. *Gone.*', sub:'Not spent on you. Spent on someone else\'s home.',
   blocks:[['big','{{city.ten_year_rent}}','ten years of rent at {{city.rent}} a month'],
    ['story','That\'s a down payment on a future. A garden for the kids. A room for your mum when she visits. Instead, it pays off a stranger\'s home.'],
-   ['stats',[['{{city.ftb_price}}','a typical first home'],['{{city.home_deposit_10}}','a 10% home deposit'],['{{city.months_to_deposit}} months','to build one']]],
+   ['stats',[['{{city.ftb_price}}','a typical first home'],['{{city.home_deposit_5}}','a 5% home deposit'],['{{city.months_to_deposit}} months','to build one']]],
    ['moment','Now picture part of that rent with your name on it.'],
    ['video','Ten years of rent in '+CITY,'60 seconds'],['note','City figures: ONS first time buyer average price and average private rent, updated monthly. Your example is illustrative.']],
   cta:['Try it with my numbers','lp'], sign:ALEX, push:['{{city.ten_year_rent}}. Gone. 💸','What ten years of rent in '+CITY+' could build instead']},
@@ -3012,7 +3012,7 @@ EMAILS.iv6.art='🚪'; EMAILS.iv6.h='Four doors. *Which is yours?*';
 const SIGN = ['Anouar Adham, CFA','CEO and Co-Founder · Bayuti'];
 Object.keys(EMAILS).forEach(k => { EMAILS[k] = Object.assign({}, EMAILS[k], {sign:SIGN, from:'Anouar at Bayuti'}); });
 
-const MCR = {city:'Manchester', slug:'manchester', rent:1380, ten:165600, price:241000, dep:24100, renters:32.3};
+const MCR = {city:'Manchester', slug:'manchester', rent:1380, ten:165600, price:241000, dep:12050, renters:32.3};
 const U_ = (src, med, content) => 'https://crowdtolive.bayuti.com/manchester?utm_source='+src+'&utm_medium='+med+'&utm_campaign=hb_mcr_launch&utm_content='+content;
 const SEG = (name, rule) => ({name, rule});
 const MB = (id, type, t, o) => B(id, type, t, Object.assign({checks:['Draft ready','Anouar approved','SJ approved','Tracking live','Live']}, o));
@@ -3065,7 +3065,7 @@ HB.sections.mcr = [
   what:'Pitch the Manchester rent story to local and property press, with a quote from Anouar and a link with UTMs for each outlet.',
   ad:{outlets:['Manchester Evening News, money and property desk','BBC Radio Manchester','I Love Manchester','Place North West','The Mill (Manchester newsletter)','Asian Image'],
    headline:'Manchester renters hand over £165,600 a decade, and own nothing at the end of it',
-   release:['Manchester renters pay an average of £1,380 a month, or about £165,600 over ten years, according to the latest ONS figures. Nearly a third of Manchester households (32.3%) rent privately.','A typical first home in the city costs around £241,000, meaning a 10% home deposit of £24,100 sits out of reach for many renters while rent keeps climbing.','CrowdtoLive® by Bayuti offers a third way: buyers use their home deposit to buy a share of a home, pay rent only on the share they don\'t own yet, and buy more over time. There is no mortgage and no interest, and the model is certified Shariah compliant by Islamic Finance Advisory.','Bayuti is now opening CrowdtoLive® in Manchester, with a free Bayuti Score and a live homebuying evening for local renters.'],
+   release:['Manchester renters pay an average of £1,380 a month, or about £165,600 over ten years, according to the latest ONS figures. Nearly a third of Manchester households (32.3%) rent privately.','A typical first home in the city costs around £241,000, meaning even a 5% home deposit of £12,050 sits out of reach for many renters while rent keeps climbing.','CrowdtoLive® by Bayuti offers a third way: buyers use their home deposit to buy a share of a home, pay rent only on the share they don\'t own yet, and buy more over time. There is no mortgage and no interest, and the model is certified Shariah compliant by Islamic Finance Advisory.','Bayuti is now opening CrowdtoLive® in Manchester, with a free Bayuti Score and a live homebuying evening for local renters.'],
    quote:'"[Draft for Anouar to approve] Manchester renters are already paying for a home. They just don\'t get to keep it. We built CrowdtoLive® so that rent starts turning into ownership from the first day." Anouar Adham, CFA, CEO and Co-Founder, Bayuti',
    notes:'Notes to editors: Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the FCA (FRN 822039). Figures: ONS first time buyer average price (Aug 2026, provisional) and average private rent (Sep 2026). Case studies available on request [only with consent].'},
   link:'https://crowdtolive.bayuti.com/manchester?utm_source=pr&utm_medium=earned&utm_campaign=hb_mcr_launch&utm_content=men',
@@ -3099,7 +3099,7 @@ HB.sections.mcr = [
   exp:[['Returning visitor to lead',12,'%','They know us now.'],['Cost per lead',7,'£','Small, warm audience.',true]],
   track:['page_viewed, quick_score_completed','Meta Pixel','Fofee','Audience above 1,000 before spend']}),
  MB('MCR-LP','page','The Manchester page',{owner:'Omar', also:'Fofee (copy), SJ, Anouar', when:'Before any ad goes live',
-  what:'crowdtolive.bayuti.com/manchester. Hero: "Manchester, you\'ve already bought a house. It just isn\'t yours." Then: £1,380 a month is £45 a day; ten years is £165,600; a first home is £241,000; a 10% home deposit is £24,100; then the Bayuti Score, the Readiness Kit, Manchester FAQs, Trustpilot and the Manchester webinar.',
+  what:'crowdtolive.bayuti.com/manchester. Hero: "Manchester, you\'ve already bought a house. It just isn\'t yours." Then: £1,380 a month is £45 a day; ten years is £165,600; a first home is £241,000; a 5% home deposit is £12,050; then the Bayuti Score, the Readiness Kit, Manchester FAQs, Trustpilot and the Manchester webinar.',
   link:'https://crowdtolive.bayuti.com/manchester', pixel:['page_viewed {city: manchester, utm}','scroll_depth 25/50/75','quick_score_started'],
   segment:SEG('Anonymous Manchester visitors','Customer.io anonymous profile with city_slug = manchester'), campaign:'None until they give an email',
   exp:[['Visitors who start the Bayuti Score',25,'%','Score above the fold.'],['Bounce rate',55,'%','Social traffic bounces a lot.',true]],
@@ -3112,7 +3112,7 @@ HB.sections.mcr = [
   track:['quick_score_completed','Page to Customer.io identify plus HubSpot form','Ridhima','A test lead lands in both with city = Manchester']}),
  MB('MCR-CIO','process','Customer.io: segments, campaign and HubSpot sync',{owner:'Fofee', also:'Ridhima',
   what:'Where every Manchester lead lands, whichever way they came in.',
-  list:['Identify by email; set city = Manchester, city_slug = manchester, all Bayuti Score answers, first_utm_* and first_ad_id','Segment "MCR · All leads" plus one segment per way in (Meta, TikTok, Google, Email invite, PR, LinkedIn, Event, Webinar, Retargeted)','Campaign C1 Flow 1 Nurture starts; emails read the Manchester row of the cities collection (£1,380, £165,600, £241,000, £24,100)','Webhook to HubSpot: create or update the contact, which_city = Manchester, primary_lead_source from the UTM, lifecycle lead','Meta and TikTok audience sync: add leads to exclusion audiences so we stop paying to reach them','Weekly report: leads, cost per lead and calls by way in, for Manchester only'],
+  list:['Identify by email; set city = Manchester, city_slug = manchester, all Bayuti Score answers, first_utm_* and first_ad_id','Segment "MCR · All leads" plus one segment per way in (Meta, TikTok, Google, Email invite, PR, LinkedIn, Event, Webinar, Retargeted)','Campaign C1 Flow 1 Nurture starts; emails read the Manchester row of the cities collection (£1,380, £165,600, £241,000, £12,050)','Webhook to HubSpot: create or update the contact, which_city = Manchester, primary_lead_source from the UTM, lifecycle lead','Meta and TikTok audience sync: add leads to exclusion audiences so we stop paying to reach them','Weekly report: leads, cost per lead and calls by way in, for Manchester only'],
   segment:SEG('MCR · All leads','city_slug = manchester AND quick_score exists'), campaign:'C1, C3, C4 and the rest of Flow 1',
   exp:[['Leads with a known way in',95,'%','Every link carries UTMs; only typed visits are unknown.']],
   track:['identify, quick_score_completed','Customer.io and HubSpot','Fofee','The Manchester segment counts match HubSpot within 1%']})
@@ -3210,9 +3210,9 @@ const LIPOSTS = [
  LI(2,'Bayuti','Every family has a door frame with pencil marks on it.','Renters paint over theirs when they leave. Nobody talks about that part.\n\nWe built CrowdtoLive® so families can keep the door frame.','Story'),
  LI(3,'Bayuti','£45 a day.','That\'s what the average Manchester rent costs. Every day. Including the days you\'re on holiday, ill, or between jobs.\n\nNow picture part of it going into a home with your name on it.','Data'),
  LI(4,'Anouar','Why we built a way to buy a home without a mortgage.','Millions of people won\'t take on interest. Millions more can\'t get a loan. Both groups still deserve a home of their own.\n\nCo ownership, done properly, is the answer we believe in.','Founder why'),
- LI(5,'Bayuti','What a 10% home deposit means in Manchester: £24,100.','A typical first home: £241,000. Rent: £1,380 a month. The gap between those numbers is where most people give up.\n\nHere\'s how we close it.','Data'),
+ LI(5,'Bayuti','What a 5% home deposit means in Manchester: £12,050.','A typical first home: £241,000. Rent: £1,380 a month. The gap between those numbers is where most people give up.\n\nHere\'s how we close it.','Data'),
  LI(6,'Anouar','The question I get asked most: "What\'s the catch?"','Honest answer: you still need a home deposit, the home has to meet our criteria, and you pay rent on the part you don\'t own yet.\n\nNo asterisks. Here\'s the full page.','Trust'),
- LI(7,'Bayuti','Generation Rent isn\'t lazy. The maths is broken.','Rents up, prices up, wages slower. Telling people to skip coffee won\'t fix a £24,100 gap.\n\nA different route might.','Opinion'),
+ LI(7,'Bayuti','Generation Rent isn\'t lazy. The maths is broken.','Rents up, prices up, wages slower. Telling people to skip coffee won\'t fix a £12,050 gap.\n\nA different route might.','Opinion'),
  LI(8,'Bayuti','From Levenshulme to Ancoats: what owning a share actually looks like.','Same front door. Same keys. Your name on part of it from day one. Rent only on the rest, and it falls every time you buy more.','Explainer'),
  LI(9,'Anouar','Own together. Owe no one.','Those four words are the whole company. Here\'s what they mean for a family in Manchester.','Values'),
  LI(10,'Bayuti','If you could ask one question about buying in Manchester, what would it be?','Drop it below. We\'ll answer the best ones live on Wednesday 9 December at 18:00.','Community'),
@@ -3235,7 +3235,7 @@ const TRADE = [
  TP('Mortgage Solutions','mortgagesolutions','Byline by Anouar','The renters lenders can\'t reach: why a third route to ownership matters','Who falls through the gaps in mortgage lending, and how co ownership catches them.'),
  TP('MPA UK (mpamag)','mpamag','Interview pitch','The founder bringing interest free home buying to Manchester','Anouar on building CrowdtoLive® and why Manchester first.'),
  TP('IFA Magazine','ifamagazine','Explainer','Shariah compliant home ownership: what advisers should know','How the model works, who it suits, where it doesn\'t.'),
- TP('Financial Reporter','financialreporter','Data story','Manchester renters pay £165,600 a decade and own nothing at the end','ONS figures, the 10% home deposit gap, and the third way.'),
+ TP('Financial Reporter','financialreporter','Data story','Manchester renters pay £165,600 a decade and own nothing at the end','ONS figures, the 5% home deposit gap, and the third way.'),
  TP('Place North West','placenorthwest','News','CrowdtoLive® by Bayuti opens in Manchester','Local launch, the community evening, what it means for renters.'),
  TP('Islamic Finance News','ifn','Opinion','Co ownership without riba: taking it to the UK regions','Why the model scales outside London, starting with Manchester.')
 ];
@@ -3252,7 +3252,7 @@ HB.sections.mcr.splice(prIdx+1, 0, MB('MCR-TRADE','doc','Trade press · six piec
 /* ---------- Reddit answers ---------- */
 const RD = (sub, slug, q, a, linkOk) => ({sub, q, a, linkOk, link:UTM('reddit','community','rd_'+slug,'hb_mcr_reddit')});
 const REDDIT = [
- RD('r/manchester','manchester_oneincome','Is it even possible to buy in Manchester on one income anymore?','It\'s hard, honestly. Average first home is around £241k, so a 10% home deposit is about £24k, and rent at £1,380 a month makes building that slow. Options people use: a bigger home deposit and a standard mortgage, buying with someone else, shared ownership through a housing association, or co ownership models like the one I work on (CrowdtoLive® by Bayuti, so take my view with that in mind): you buy a share with your home deposit and pay rent on the rest, no mortgage. Whichever route, get your credit file clean and know your real monthly budget first.', true),
+ RD('r/manchester','manchester_oneincome','Is it even possible to buy in Manchester on one income anymore?','It\'s hard, honestly. Average first home is around £241k, so a 5% home deposit is about £12k, and rent at £1,380 a month makes building that slow. Options people use: a bigger home deposit and a standard mortgage, buying with someone else, shared ownership through a housing association, or co ownership models like the one I work on (CrowdtoLive® by Bayuti, so take my view with that in mind): you buy a share with your home deposit and pay rent on the rest, no mortgage. Whichever route, get your credit file clean and know your real monthly budget first.', true),
  RD('r/HousingUK','housinguk_nomortgage','Can\'t get a mortgage. Are there any other routes to owning?','A few, each with trade offs. Shared ownership (housing association, restricted to certain homes), rent to buy schemes, family help, or co ownership where you buy a share and pay rent on the rest. Disclosure: I work at CrowdtoLive® by Bayuti, a co ownership model. Whatever you choose, read the terms on selling, rent reviews and buying more, because that\'s where these schemes differ most.', true),
  RD('r/UKPersonalFinance','ukpf_halal','Halal alternatives to a mortgage in the UK?','Main options: Islamic home purchase plans from banks (usually diminishing musharakah or ijara), and co ownership models where you buy a share and pay rent on the rest. Compare total cost over the term, not just the monthly figure, and check who certifies the product as Shariah compliant. (I work at a company in this space, so I\'m not linking anything here.)', false),
  RD('r/islamicfinance','islamicfinance_uk','UK home finance without riba: what are the real options?','In the UK: home purchase plans from Islamic banks, and newer co ownership models. With co ownership, you own a share from day one, pay rent on the part you don\'t own, and buy more over time, with no loan and no interest. Disclosure: I work at CrowdtoLive® by Bayuti, certified Shariah compliant, certificate 2578875-01. Ask any provider for their certificate and check it on the certifier\'s register.', true),
@@ -3506,8 +3506,8 @@ const APPQ = [
    what:'Flex, Plus or Prime, from £50, monthly dividends.'}),
  QB(13,'Have they invested in Amana?','Amana',{owner:'Omar', also:'Ridhima', prop:'amana_invested (missing)', event:'investment_completed (product = amana)', today:[null,363,'Not tracked by product'], screens:[], when:'Any time after money is in', reg:true,
    what:'Amana by Bayuti is an indirect investment that pays dividends, not the direct purchase of a property.'}),
- QB(14,'Is their home deposit above £X?','Home deposit target',{owner:'Fofee', also:'Ridhima', prop:'total_portfolio_value plus wallet balance', event:'target_reached', today:[null,363,'Not tracked yet'], screens:[], x:24100, when:'Checked every month', reg:true,
-   what:'X is the home deposit they need for their home (10% of the home price). Yes sends them back to the home route: redo the Bayuti Score and find a home.'})
+ QB(14,'Is their home deposit above £X?','Home deposit target',{owner:'Fofee', also:'Ridhima', prop:'total_portfolio_value plus wallet balance', event:'target_reached', today:[null,363,'Not tracked yet'], screens:[], x:12050, when:'Checked every month', reg:true,
+   what:'X is the home deposit they need for their home (5% of the home price). Yes sends them back to the home route: redo the Bayuti Score and find a home.'})
 ];
 const RL = '';
 const APPN = [
@@ -3921,7 +3921,7 @@ HB.sections.app.push(GUIDE);
   const b = fbk('LP-C'); if(b){
   b.checks = ['Draft ready','Anouar approved','SJ approved','Built','Tracking live','Tested on phones','Live'];
   b.build = {file:'lp/manchester-calculator-page.html', owner:'Omar', host:'crowdtolive.bayuti.com (WordPress). Blank template page, slug /manchester. Generic copy at the site root.',
-   config:[['CALC_DEFAULTS.city','Manchester','Change per city'],['CALC_DEFAULTS.rent / price / dep','1380 / 241000 / 24100','The city averages the sliders start from'],['CALC_DEFAULTS.more / yrs','200 / 10','Starting monthly amount and years'],['CALC_DEFAULTS.shareUrl','crowdtolive.bayuti.com/manchester/calculator','Where "Copy my link" points']],
+   config:[['CALC_DEFAULTS.city','Manchester','Change per city'],['CALC_DEFAULTS.rent / price / dep','1380 / 241000 / 12050','The city averages the sliders start from'],['CALC_DEFAULTS.more / yrs','200 / 10','Starting monthly amount and years'],['CALC_DEFAULTS.shareUrl','crowdtolive.bayuti.com/manchester/calculator','Where "Copy my link" points']],
    events:[['page_viewed','On load','city, persona, page, utm_*'],['lp_cta_clicked','"Get the calculator"','placement'],['calculator_used','First move of each slider','field and all five values'],['calculator_results_requested','"Email me my numbers"','Customer.io identify first, with calc_* attributes for CALC-E1'],['calculator_downloaded','"Download as image"','·'],['calculator_printed','"Print or PDF"','·'],['calculator_link_copied','"Copy my link"','·']],
    todo:[['DEV 2','Paste the Customer.io JS snippet with the real Site ID'],['Product','Confirm how rent on the part they don\'t own is set; the calculator assumes it falls in line with their share'],['DEV','Check CALC-E1 reads calc_ten_year_rent, calc_share_end and calc_link']],
    accept:['Sliders work by touch, mouse and keyboard','Numbers, house and chart update as you move','"Download as image" gives a 1080 by 1350 picture','"Copy my link" reopens the calculator with the same numbers','"Email me my numbers" adds the person to Customer.io and CALC-E1 arrives within 5 minutes','Illustration line visible next to the results','No dashes; "home deposit" everywhere','Anouar approved, then SJ approved, before Live']}; }
@@ -3954,7 +3954,7 @@ const HBD_EXPLAIN = {
    'every Bayuti Score answer becomes a Customer.io person attribute and a HubSpot property, using the names in the table below.',
    'fire one quick_score_completed event with all the answers inside it.',
    'city comes from a dropdown only, and is also sent as city_slug (for example manchester) so links and pages can use it.',
-   'one rule sets home_deposit_status in Customer.io and deposit_status in HubSpot: Deposit ready if the home deposit is at least 10% of the city price, Partial if it is less, No deposit yet if it is zero.',
+   'one rule sets home_deposit_status in Customer.io and deposit_status in HubSpot: Deposit ready if the home deposit is at least 5% of the city price, Partial if it is less, No deposit yet if it is zero.',
    'quick_score and quick_score_band are worked out on the page and sent with the event.'],
   test:['Run 3 test people through the Bayuti Score: 3 different cities and 3 different home deposit amounts.','Every field in the table is filled for all 3, in both tools.','Preview HB-E1 for each test person: the email shows their own numbers and city.'],
   done:'No blank fields on test contacts, and every email preview shows real values instead of the default words.',
@@ -4084,10 +4084,10 @@ const CIO_EXPLAIN = {
   watch:['Dark mode: check the logo and buttons on a phone in dark mode.','Keep the risk warning block in every email that mentions investing.']
  },
  'HB-M3': {
-  why:'Emails and pages quote each city\'s numbers (rent, price, ten years of rent, 10% home deposit). Keeping them in one Customer.io Collection means one monthly update changes every email at once.',
+  why:'Emails and pages quote each city\'s numbers (rent, price, ten years of rent, 5% home deposit). Keeping them in one Customer.io Collection means one monthly update changes every email at once.',
   steps:[
    'Data and Integrations, then Collections, then New collection. Name it cities.',
-   'one row per city, columns: city_slug, city, avg_rent, ftb_price, ten_years_rent, home_deposit_10pct, ons_month.',
+   'one row per city, columns: city_slug, city, avg_rent, ftb_price, ten_years_rent, home_deposit_5pct, ons_month.',
    'in emails, read a value with {% assign c = collections.cities | where: "city_slug", customer.city_slug | first %} then {{ c.ten_years_rent }}.',
    'set a monthly calendar reminder for the ONS release and update the rows the same day.'],
   test:['Preview HB-E5 for a Manchester test person: the numbers match the Manchester row.','Change one number in the collection and preview again: the email changes.'],
@@ -4854,7 +4854,7 @@ function viewMcr(F){
   if(ST.heroFold) return heroSlim('Manchester launch', 'Every way in for one city', [['£1,380','rent a month'],['£165,600','ten years of rent'],['1,440','contacts'],[String(bl.length),'pieces'],[String(cnt('SJ approved')),'SJ approved']], pct) + viewJourney(F, MCR_J, typeof ENGOFFS!=='undefined'?ENGOFFS:{mcr:0});
   return `<section class="jr-hero mcr"><button type="button" class="hero-fold" data-hero="1" aria-label="Fold this header">Fold ▴</button><div><p class="jr-k">Phase 0 · Manchester launch · ready for review</p><h2>Manchester, you've already bought a house.<br><span>It just isn't yours.</span></h2>
    <p class="jr-goal">Every way in for one city: the creative, the link, the tracking, the Customer.io segment and the approvals. Click any box to see the ad, tick it, comment on it.</p>
-   <div class="jr-stats"><div><b>£1,380</b><span>rent a month</span></div><div><b>£165,600</b><span>ten years of rent</span></div><div><b>£241,000</b><span>first home</span></div><div><b>£24,100</b><span>10% home deposit</span></div><div><b>1,440</b><span>contacts we can email</span></div></div>
+   <div class="jr-stats"><div><b>£1,380</b><span>rent a month</span></div><div><b>£165,600</b><span>ten years of rent</span></div><div><b>£241,000</b><span>first home</span></div><div><b>£12,050</b><span>5% home deposit</span></div><div><b>1,440</b><span>contacts we can email</span></div></div>
    <div class="jr-stats" style="margin-top:8px"><div><b>${bl.length}</b><span>pieces</span></div><div><b>${cnt('Draft ready')}</b><span>drafts ready</span></div><div><b>${cnt('Anouar approved')}</b><span>Anouar approved</span></div><div><b>${cnt('SJ approved')}</b><span>SJ approved</span></div><div><b>${cnt('Live')}</b><span>live</span></div></div></div>
    <div class="jr-ring" style="--p:${pct}"><b>${pct}%</b><span>to launch</span><small>${done} of ${tot} ticks</small></div></section>
    ${viewJourney(F, MCR_J, typeof ENGOFFS!=='undefined'?ENGOFFS:{mcr:0})}`;
@@ -5402,7 +5402,7 @@ function heroSlim(k, t, stats, pct){
 }
 
 function lpMock(b){
-  const extra = b.calc ? `<span class="lpm-calc"><span><i>Your rent a month</i><b>£1,380</b></span><span><i>10 years of rent</i><b>£165,600</b></span><span><i>Your home deposit</i><b>£24,100</b></span></span>`
+  const extra = b.calc ? `<span class="lpm-calc"><span><i>Your rent a month</i><b>£1,380</b></span><span><i>10 years of rent</i><b>£165,600</b></span><span><i>Your home deposit</i><b>£12,050</b></span></span>`
    : b.id==='LP-A' ? `<span class="lpm-card">📅 <b>Live · Wednesday 9 December, 18:00</b> 45 minutes, free, Manchester questions only</span>`
    : b.id==='LP-P' ? `<span class="lpm-card">📘 <b>The ${esc(b.city||'')} guide</b> real numbers, every step, plain words</span>`
    : `<span class="lpm-card">⚡ <b>Answer within 24 hours</b> two minutes in the app to apply</span>`;
