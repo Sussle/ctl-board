@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bayuti social news board</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="A daily social media content board for a property fintech brand: twenty news led posts across LinkedIn, Facebook, Instagram, TikTok and a homebuyer story strand, scheduled across a 24 hour cycle. Each card has the post copy with copy and edit buttons, a shared approval status and team notes, a visual spec or ready made post tiles, and news sources. Like a newsroom planning wall or a social media content calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a punchy start up newsroom, built to ship today, not to admire
+   IDEA: the planning wall of a newsroom, one 24 hour strip and a column per channel
+   PICTURE: the cycle timeline with every post pinned to its slot, then cards with real post tiles
+   COLOUR and TYPE: Bayuti navy #000F96 field, green #00A569 accent, neon blue glow; Manrope 800/600/400
+   LAYOUT: timeline band, news hooks, channel filter, card grid that stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#F0F1FA,#070B33);--card:light-dark(#fff,#0E1450);--ink:light-dark(#1A1A2E,#EEF0FF);--mute:light-dark(#555a75,#AEB3D8);--line:light-dark(#dcdff0,#232B78);--navy:#000F96;--green:#00A569;--neon:#3D6BFF}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--neon);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:#fff;background-image:radial-gradient(900px 300px at 85% -10%,rgba(61,107,255,.55),transparent 70%)}
+.top h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+.sub{color:#C9D2FF;max-width:62ch;margin:10px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.pill b{color:#5CF0B0}
+.tl{margin-top:26px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 16px 10px}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:10px;height:38px}
+.row span{font-size:13px;font-weight:600;color:#C9D2FF}
+.lane{position:relative;height:2px;background:rgba(255,255,255,.18)}
+.dot{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:0;color:#000F96;font-size:11px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 14px rgba(92,240,176,.6)}
+.dot.done{opacity:.35;box-shadow:none}
+.hours{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;margin-top:4px}
+.hrs{position:relative;height:18px;font-size:12px;color:#9DA8E8}.hrs i{position:absolute;transform:translateX(-50%);font-style:normal;white-space:nowrap}
+@media(max-width:600px){.row,.hours{grid-template-columns:64px minmax(0,1fr)}.hrs i:nth-child(even){display:none}.dot{width:20px;height:20px;margin:-10px 0 0 -10px;font-size:9px}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.tabs a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:12px;border:1px solid rgba(255,255,255,.28);color:#fff;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}.tabs a[aria-current=page]{background:#00A569;border-color:#00A569}.tabs a:not([aria-current]):hover{background:rgba(255,255,255,.12)}
+</style>
+<header class="band top"><div class="wrap">
+  <nav class="tabs" aria-label="Boards"><a href="../../">Latest board</a><a href="./" aria-current="page">Previous: Tue 15 Dec</a><a href="../2026-12-14/">Mon 14 Dec</a><a href="../../linkedin/">LinkedIn library</a></nav>
+  <h1>Tuesday's news board: 28 posts, two accounts, one cycle</h1>
+  <p class="sub">A typical starter home costs £1,283 a month to rent and £1,204 on a mortgage. Renters already pay; the gate is the deposit. Housing starts are down 46%, rents are up 3.8%, and the Bank may raise rates on Thursday. Bayuti calls it out on LinkedIn, Facebook, Instagram and TikTok. CrowdtoLive® tells the other story: the product you did not know you wanted, and now it exists.</p>
+  <div class="meta">
+    <span class="pill">Cycle <b>Tue 15 Dec 12:00</b> to <b>Wed 16 Dec 11:59</b></span>
+    <span class="pill">Bayuti: 4 posts each on LinkedIn, Facebook, Instagram, TikTok · CrowdtoLive®: 4 each on LinkedIn, Facebook, Instagram</span>
+    <button class="pill" id="whoami" style="cursor:pointer;color:#fff"></button>
+    <a class="pill" href="img/all_visuals.zip" download="Bayuti_visuals.zip" style="color:#fff;text-decoration:none">Download all visuals</a>
+    <span class="pill" id="prog">0 of 20 posted</span>
+  </div>
+  <div class="tl" aria-label="Posting timeline">
+    <div id="lanes"></div>
+    <div class="hours"><span></span><div class="hrs" id="hrs"></div></div>
+  </div>
+</div></header>
+
+<style>
+.hooks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:16px}
+.hook{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.hook b{display:block;font-size:26px;font-weight:800;color:var(--navy)}
+:root[data-theme=dark] .hook b{color:#7FA0FF}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hook b{color:#7FA0FF}}
+.hook p{margin:4px 0 6px;font-size:15px}.hook a{font-size:13px;color:var(--mute)}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+.note{color:var(--mute);font-size:14px;margin:6px 0 0;max-width:80ch}
+</style>
+<section class="band"><div class="wrap">
+  <h2>The story: renters pay more than the mortgage they cannot get</h2>
+  <p class="note">Checked on 15 December 2026. New ONS rent figures land Wednesday 16 December and the Bank decides on Thursday 17 December: recheck rent and rate figures after each. Every post has been through the compliance reviewer: see the check on each card.</p>
+  <div class="hooks" id="hooks"></div>
+</div></section>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.bar button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.bar button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:20px}
+.card.done{opacity:.55}
+.ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--mute)}
+.tag{padding:3px 10px;border-radius:99px;color:#fff;white-space:nowrap}
+.time{font-size:22px;font-weight:800;color:var(--ink);white-space:nowrap}
+.card h3{font-size:20px;font-weight:800}
+.copy{white-space:pre-wrap;font-size:15px;background:light-dark(#F6F7FD,#0A0F3F);border-radius:12px;padding:12px 14px;max-height:320px;overflow:auto;margin:0}
+.spec{font-size:14px;color:var(--mute);margin:0}.spec b{color:var(--ink)}
+.flag{font-size:13px;font-weight:600;padding:6px 10px;border-radius:10px;background:light-dark(#E7F8F0,#0B3A2A);color:light-dark(#0B6B47,#7FE9BE)}
+.flag.p{background:light-dark(#FFF1DC,#3D2A07);color:light-dark(#8A4B00,#FFCB7A)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.acts button{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--green);color:#fff;font-weight:800}
+.acts label{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:14px;cursor:pointer}
+.acts input{width:22px;height:22px;accent-color:var(--green)}
+.src{font-size:12px;color:var(--mute)}.src a{color:inherit}
+.stl{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}
+.stl select,.stl textarea,.ed{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
+.ed{min-height:260px;width:100%;white-space:pre-wrap}
+.stl+textarea,[data-note]{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:60px;width:100%}
+.acts button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.ro{background:#FFF1DC;color:#8A4B00;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600}
+.note-saved{margin:0;background:light-dark(#FFF8E6,#2A2207);border-left:4px solid #F5B400;border-radius:8px;padding:8px 12px;font-size:15px;white-space:pre-wrap}
+.nt+.note-saved{margin-top:-4px}
+.dl{display:flex;flex-wrap:wrap;gap:8px}.dlb{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--navy);color:#fff;font-weight:800;font-size:14px;text-decoration:none}.dlb::before{content:"↓";margin-right:8px}
+.tlink{flex:none;scroll-snap-align:start;text-decoration:none;color:inherit;border-radius:12px}.tlink:focus-visible{outline:3px solid var(--neon)}
+.views button{font-weight:800}.card.yday{border-style:dashed}
+.acct{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--bc);color:#fff;border-radius:10px;padding:9px 14px;font-size:15px;font-weight:600;box-shadow:0 0 14px color-mix(in srgb,var(--bc) 45%,transparent)}.acct b{font-weight:800;font-size:17px}
+.card.brand-b{border-left:6px solid #000F96}.card.brand-c{border-left:6px solid #00A569}
+.tiles{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>The posts</h2>
+  <p class="note">Visual tiles are drawn at post size; Download any image under its card, or all of them at the top. Cards marked "Sign off first" describe how Bayuti or CrowdtoLive® works, so they go to Anouar, then SJ, before posting.</p>
+  <div class="bar views" id="views" role="group" aria-label="Today or yesterday"></div>
+  <div class="bar" id="bar" role="group" aria-label="Filter by channel"></div>
+  <p class="ro" id="ro" hidden>Saving is paused. Refresh the page and try again.</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.tile{flex:none;scroll-snap-align:start;width:216px;aspect-ratio:4/5;border-radius:12px;padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative;font-family:Manrope,sans-serif;color:#fff;background:#000F96;background-image:radial-gradient(260px 200px at 100% 0%,rgba(61,107,255,.75),transparent 70%)}
+.tile.s{aspect-ratio:9/16}
+.tile.g{background:#00A569;background-image:radial-gradient(260px 200px at 100% 0%,rgba(92,240,176,.7),transparent 70%)}
+.tile.l{background:#F0F1FA;color:#000F96;background-image:none;border:1px solid #dcdff0}
+.tile .k{font-size:10px;font-weight:600;opacity:.85}
+.tile .bg{font-size:40px;font-weight:800;line-height:1;letter-spacing:-.02em;text-wrap:balance}
+.tile .bg.m{font-size:24px;line-height:1.08}
+.tile .ln{font-size:12px;line-height:1.35;font-weight:600}
+.tile .ft{font-size:9px;font-weight:600;display:flex;justify-content:space-between;gap:6px;border-top:1px solid currentColor;padding-top:7px;opacity:.9}
+.tile .bk{position:absolute;right:16px;top:18px;width:14px;height:8px;background:#5CF0B0;border-radius:2px}
+.tile.g .bk{background:#000F96}.tile.l .bk{background:#00A569}
+.tile.ph{color:#fff;background:#000F96 var(--ph) center/cover no-repeat;justify-content:flex-end;gap:8px}
+.tile.ph::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(0,15,150,0) 30%,rgba(0,15,150,.92) 78%)}
+.tile.ph>*{position:relative;z-index:1}.tile.ph>.k{position:absolute}
+.tile.ph .k{position:absolute;top:14px;left:14px;background:#5CF0B0;color:#000F96;padding:4px 9px;border-radius:99px;transform:rotate(-4deg);opacity:1;font-weight:800;box-shadow:0 0 12px rgba(92,240,176,.7)}
+.tile.ph .bg{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.tile.ph .bg u{text-decoration:none;background:linear-gradient(transparent 62%,#00A569 62%)}
+.tile.ph .bk{display:none}
+footer{color:var(--mute);font-size:13px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;background:#000F96;color:#fff;font-weight:700;padding:12px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90vw}
+.who{position:fixed;inset:0;z-index:30;background:rgba(0,15,150,.55);display:grid;place-items:center;padding:16px}
+.whoc{background:#fff;color:#1A1A2E;border-radius:18px;padding:24px;max-width:440px;width:100%}.whoc h2{font-size:26px}.whoc p{color:#555a75}
+.whog{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.whoc button{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:#000F96;color:#fff;font:inherit;font-weight:700}
+.whoc form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.whoc label{width:100%;font-weight:600;font-size:14px}.whoc input{flex:1;min-height:44px;font:inherit;font-size:16px;border:1px solid #dcdff0;border-radius:10px;padding:0 12px}
+</style>
+<footer class="band"><div class="wrap">
+  <p>Copy follows the Bayuti rule of no dash symbols. Posts with any investing angle must carry the full prescribed risk warning and link to bayuti.com/risk-warning. Facebook group posts go out from a named team member who says they work at Bayuti, and only in groups whose rules allow it.</p>
+</div></footer>
+
+<script>
+{
+const C={li:['LinkedIn','#0A66C2','Us against the system, smart commentary','b'],fb:['Facebook','#1877F2','We are here for you, here is how','b'],ig:['Instagram','#C13584','The news, made swipeable','b'],tt:['TikTok','#111111','Hooks in the first second','b'],cli:['LinkedIn','#0A66C2','Real problems, one new answer','c'],cfb:['Facebook','#1877F2','How co owning works, in plain English','c'],cig:['Instagram','#C13584','The story, chapter by chapter','c'],ctl:['Story','#00A569','One story, four chapters','c']};
+const BR={b:['Bayuti','#000F96'],c:['CrowdtoLive®','#00A569']};
+const br=p=>(C[p.ch]||C.ctl)[3];
+const acct=p=>`<div class="acct" style="--bc:${BR[br(p)][1]}">Post on <b>${BR[br(p)][0]}</b> ${(C[p.ch]||C.ctl)[0]}</div>`;
+const fit=p=>f==='all'||f===br(p)||p.ch===f;
+const S={rmpg:['Rightmove House Price Index via Planning Geek, 14 Dec','https://www.planninggeek.co.uk/2026/house-prices-december-2026/'],itv:['Rightmove and Hamptons via ITV News, 13 Dec','https://www.itv.com/news/2026-12-13/christmas-bargains-for-home-buyers-as-average-asking-price-slides-by-10000'],gle:['Glenigan Construction Review via Specification Online, 15 Dec','https://specificationonline.co.uk/articles/2026-12-15/glenigan/construction-starts-halve-as-housing-market-holds-industry-back'],ce:['Capital Economics BoE Watch, 10 Dec','https://www.capitaleconomics.com/publications/boe-watch/boe-watch-boe-raise-rates-once-more-cutting-late-2027'],nw:['Nationwide press release, 25 Nov','https://nationwide.co.uk/media/news/nationwide-launches-1-percent-deposit-up-to-6x-income-mortgage-with-gbp-1bn-a-year-lending-pledge-to-support-first-time-buyers'],ons:['ONS Private rent and house prices, 18 Nov','https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/privaterentandhousepricesuk/november2026'],mf:['Moneyfacts, 3 Dec','https://moneyfactscompare.co.uk/news/mortgages/ominous-outlook-for-mortgage-market/'],hsbc:['Mortgage Solutions lender round up, 11 Dec','https://www.mortgagesolutions.co.uk/mortgage-news/2026/12/11/hsbc-and-natwest-lower-mortgage-rates-round-up/']};
+const H=[['£1,283','Monthly rent on a typical starter home. The mortgage on the same home with a 10% deposit: £1,204.','rmpg'],['46%','Fall in UK residential construction starts, three months to November, on a year earlier. Private housing down 49%.','gle'],['4.25%','Where Capital Economics expects Bank Rate after Thursday, up from 4%. It sees this as the last rise, with cuts from late 2027.','ce'],['1%','Deposit on Nationwide’s new first time buyer mortgage: 5.99% fixed for 5 years, up to 6x income, £30,000 minimum income. No flats or new builds.','nw'],['£1,411','Average UK private rent a month in October, up 3.8% in a year. London: £2,350.','ons'],['39%','Of average earnings goes on the mortgage at the average asking price, up from 35% at the start of 2026.','rmpg'],['5.97%','The average 2 year fix. The average 5 year fix: 5.98%.','mf'],['1% more','How much further Rightmove expects asking prices to fall by the end of 2027, after a £10,479 drop this month.','itv']];
+const T=(k,b,l,f,c='',m='',img='')=>({k,b,l,f,c:img?c+' ph':c,m,img});
+const P=[
+{id:'li1',cc:['fix', 'Rightmove’s caveat on the deposit and costs of owning added; ONS rent dated October.'],ch:'li',d:'Tue',t:'12:15',h:'Renters pay £79 a month more than the mortgage they cannot get',fmt:'Text post with one image',p:0,src:['rmpg','ons'],
+c:`A typical starter home costs £1,283 a month to rent. The mortgage on the same home, with a 10% deposit: £1,204 (Rightmove). Rightmove’s comparison leaves out the deposit and other costs of owning, like repairs and insurance.
+
+Read that again. The people paying more every month are the ones told they are too risky to lend to.
+
+Meanwhile the average private rent in the UK was £1,411 in October, up 3.8% in a year (ONS). So renters are not failing to pay for a home. They are paying for one. Just not their own.
+
+The gap is not the monthly cost. It is the deposit, the credit file and the bank saying yes. That is a gate, not a budget.
+
+Bayuti exists to open the gate. Own together. Owe no one.
+
+Honest question for my network: if renters already prove every month they can pay, what exactly is the system protecting?
+
+#UKHousing #GenerationRent #FirstTimeBuyers #Proptech #IslamicFinance`,
+tiles:[T('Rightmove, 14 Dec','Rent £1,283. Mortgage £1,204. <u>Who</u> is risky?','Typical starter home, mortgage with a 10% deposit.','A home you own, without owing anyone.','','m','1215_li1.jpg')]},
+{id:'li2',cc:['fix', '\'Every time\' softened to \'usually\'.'],ch:'li',d:'Tue',t:'17:30',h:'Construction starts down 46%. So who is building your first home?',fmt:'Text post with one image',p:0,src:['gle','itv'],
+c:`UK residential construction starts fell 46% in the three months to November, compared with a year earlier. Private housing starts: down 49% (Glenigan).
+
+At the same time, Rightmove expects asking prices to fall another 1% by the end of 2027.
+
+So prices barely move, building nearly halves, and rents keep climbing. If you are waiting for the market to fix itself, it is not on its way.
+
+Fewer new homes means more people competing for the ones that exist. And the people with the deepest pockets usually win that contest.
+
+We think the answer is not waiting for supply, or for a bigger loan. It is changing who gets to own. Own together. Owe no one.
+
+What would you build first if you ran housing for a year?
+
+#UKHousing #Housebuilding #HousingCrisis #Proptech`,
+tiles:[T('Glenigan, 15 Dec','Housing starts down <u>46%</u>','Three months to November, year on year. Private housing down 49%.','A home you own, without owing anyone.','','m','1215_li2.jpg')]},
+{id:'li3',cc:['fix', 'Unsourced \'millions\' replaced with trackers and remortgagers.'],ch:'li',d:'Wed',t:'08:00',h:'Tomorrow the Bank may raise rates on people who are already stretched',fmt:'Text post',p:0,src:['ce','mf','rmpg'],
+c:`Tomorrow the Bank of England decides. Capital Economics expects Bank Rate to rise from 4% to 4.25%, and calls it the last rise before cuts from late 2027.
+
+Here is where borrowers start from: the average 2 year fix is 5.97% (Moneyfacts). The mortgage at the average asking price already takes 39% of average earnings, up from 35% at the start of the year (Rightmove).
+
+Nobody voting tomorrow will feel it at their kitchen table. Borrowers on trackers, and anyone remortgaging soon, will.
+
+When your home runs on interest, your life runs on someone else’s meeting.
+
+We built Bayuti so owning a home does not mean waiting for a committee. A home you own, without owing anyone.
+
+Rise, hold or cut tomorrow? Put your call in the comments.
+
+#BankOfEngland #InterestRates #Mortgages #UKEconomy`,
+tiles:[T('Bank of England, Thursday','Stretched already. Now <u>4.25%</u>?','Capital Economics expects a rise from 4%.','A home you own, without owing anyone.','','m','fb2.jpg')]},
+{id:'li4',cc:['pass', 'Nationwide terms match the 25 Nov release; poll is balanced.'],ch:'li',d:'Wed',t:'11:00',h:'Poll: 1% deposit, 6x income. Is more borrowing the answer?',fmt:'Poll',p:0,src:['nw'],
+c:`Nationwide now offers first time buyers a mortgage with a 1% deposit: 5.99% fixed for 5 years, up to 6 times income, minimum income £30,000 (or £50,000 joint), existing houses only (Nationwide).
+
+It will help some people buy. It also means borrowing more, for longer.
+
+POLL: What actually helps first time buyers most?
+Smaller deposits
+Lower rates
+More homes built
+A way to own without debt
+
+We know which one we picked. A home you own, without owing anyone.
+
+#FirstTimeBuyers #Mortgages #UKHousing`,
+tiles:[T('Poll','1% deposit. 6x income. <u>More</u> borrowing?','Vote on LinkedIn.','A home you own, without owing anyone.','','m','1214_fb2.jpg')]},
+{id:'fb1',cc:['fix', 'Rightmove’s caveat on the deposit and costs of owning added. Bayuti Score claims need sign off.'],ch:'fb',d:'Tue',t:'13:00',h:'Renting and wondering if you could buy? Check this first',fmt:'Text post with checklist image',p:1,src:['rmpg'],
+c:`If you rent, here is a number worth knowing. Rightmove says a typical starter home costs £1,283 a month to rent, while the mortgage on the same home with a 10% deposit is £1,204. Rightmove’s comparison leaves out the deposit and other costs of owning, like repairs and insurance.
+
+That does not mean buying is easy. The deposit and the credit check are the hard part. But it does mean you might be closer than you think.
+
+Here is how to find out.
+
+1. Write down what you pay in rent every month. That is proof you can pay.
+2. Add up your deposit money, even if it feels small.
+3. Clear expensive debt first. Interest eats deposits.
+4. Check your credit file for free and fix any mistakes.
+5. Get your Bayuti Score in the app. It shows how ready you are to buy in your city, from your real deposit, income and local prices.
+
+We are here for you. Ask anything in the comments and our team will reply.
+
+Get the app: bayuti.com/download`,
+tiles:[T('Renting?','You might be <u>closer</u> than you think.','1 Know your rent  2 Count your deposit  3 Clear expensive debt  4 Check your credit file  5 Get your Score','bayuti.com/download','','m','1215_fb1.jpg')]},
+{id:'fb2',cc:['pass', 'Figures match Capital Economics and Moneyfacts; plain and balanced.'],ch:'fb',d:'Tue',t:'19:30',h:'Thursday’s Bank decision, in plain English',fmt:'Text post with explainer image',p:0,src:['ce','mf'],
+c:`Thursday is Bank of England day. Here is what it could mean for you, plainly.
+
+Bank Rate is 4% now. Capital Economics expects a rise to 4.25%. Others expect a hold. Nobody knows for sure until Thursday.
+
+On a tracker: your payment usually moves with Bank Rate.
+On a fix: nothing changes until your deal ends. Know your end date.
+Shopping for a fix: the average 2 year is 5.97% and the 5 year 5.98% (Moneyfacts).
+Renting: landlords with mortgages feel rate changes too.
+
+Whatever happens, you do not have to work it out alone. Drop your question below and our team will answer.`,
+tiles:[T('Plain English','Thursday: rise or <u>hold</u>?','Bank Rate 4%. Know your deal and your end date.','Questions? Ask us below.','','m','1215_ig1.jpg')]},
+{id:'fb3',cc:['fix', 'Deposit caveat added. Replace [your name] with a named team member before posting.'],ch:'fb',d:'Tue',t:'21:00',h:'Group conversation starter',fmt:'Post in home buying groups, from a named team member',p:0,src:['rmpg'],
+c:`Hi all, I am [your name] and I work at Bayuti, so take that into account. No links, no pitch, a genuine question.
+
+Rightmove says a typical starter home costs £1,283 a month to rent, and the mortgage on the same home with a 10% deposit is £1,204. That leaves out the deposit and other costs of owning.
+
+Honest poll, no judgement:
+
+A) I rent and pay more than a mortgage would cost
+B) I rent and a mortgage would cost me more
+C) I own and my payments went up this year
+D) I live with family for now
+
+I will pull together what this group says and share it back here.`,
+tiles:[T('Let us talk','What is stopping <u>you</u>?','Tell us in the comments.','Own together. Owe no one.','','m','1214_li2.jpg')]},
+{id:'fb4',cc:['fix', 'ONS figures dated October. New ONS figures come out this morning: swap them in before posting. Bayuti Score claims need sign off.'],ch:'fb',d:'Wed',t:'09:00',h:'New rent figures today. If yours is going up, start here',fmt:'Text post with image',p:1,src:['ons'],
+c:`The ONS publishes new official rent figures today. The last ones showed the October average UK private rent at £1,411 a month, up 3.8% in a year, and £2,350 in London (ONS).
+
+If your rent is going up, here is what to do.
+
+1. Read your tenancy agreement and any notice carefully, including the date.
+2. Work out the new monthly total and where it fits in your budget.
+3. If you are struggling, talk to a free debt advice charity early.
+4. Keep paying on time. It builds your record.
+5. Check where you stand on buying. Your Bayuti Score in the app shows how ready you are in your city, with a month by month plan if you are not there yet.
+
+We are here for you. Get the app: bayuti.com/download`,
+tiles:[T('Rent going up?','Rent is not a <u>life</u> sentence.','Average UK rent £1,411 in October, up 3.8% in a year. (ONS)','bayuti.com/download','','m','1215_li1.jpg')]},
+{id:'ig1',cc:['fix', 'Slide 3 now says the mortgage figure excludes the deposit and costs of owning.'],ch:'ig',d:'Tue',t:'12:30',h:'Rent vs mortgage: the maths nobody shows you',fmt:'Carousel, 6 slides, 4:5',p:1,src:['rmpg','ons'],
+c:`Renting is not throwing money away. But nobody tells you this. Swipe.
+
+£1,283 rent on a typical starter home. £1,204 for the mortgage on the same home with a 10% deposit. 39% of earnings on a mortgage at the average asking price. £1,411 average UK rent, up 3.8%.
+
+There is another way to own a home. Shariah compliant, no interest. Own together. Owe no one.
+
+Get your Bayuti Score: link in bio.
+
+#GenerationRent #FirstTimeBuyer #RentersOfInstagram #HalalFinance #UKHousing`,
+tiles:[T('The maths nobody shows you','Rent vs <u>mortgage</u>','Same starter home. Two very different stories.','1 of 6','','m','1215_ig1.jpg'),T('Renting it','£1,283','A month for a typical starter home. (Rightmove)','2 of 6','l'),T('Buying it','£1,204','The mortgage on the same home with a 10% deposit. Excludes the deposit and other costs of owning. (Rightmove, Dec)','3 of 6'),T('The catch','39%','Of earnings on a mortgage at the average asking price. Plus the deposit. (Rightmove)','4 of 6','l'),T('Meanwhile','£1,411','Average UK private rent, up 3.8% in a year. (ONS)','5 of 6'),T('There is another way','Own together. Owe no one.','Shariah compliant. No interest. Get your Bayuti Score in the app.','6 of 6','g','m')]},
+{id:'ig2',cc:['fix', 'Caption now carries Rightmove’s deposit and costs caveat.'],ch:'ig',d:'Tue',t:'18:30',h:'Too risky for a £1,204 mortgage. Perfect for £1,283 rent.',fmt:'Single image meme, 4:5',p:0,src:['rmpg'],
+c:`The bank: sorry, £1,204 a month is too risky for you.
+Also the bank, watching you pay £1,283 rent on time for 5 years: 👀
+
+(Rightmove, Dec: typical starter home rent £1,283 a month; mortgage on the same home with a 10% deposit £1,204, not counting the deposit or other costs of owning.)
+
+Tag the friend who has never missed a rent payment. Own together. Owe no one.
+
+#RentersOfInstagram #MoneyMemes #GenerationRent #UKHousing`,
+tiles:[T('Me, paying rent on time again','Too risky for a <u>mortgage</u>. Apparently.','Rent £1,283. Mortgage on the same home £1,204. (Rightmove)','Own together. Owe no one.','','m','1215_li1.jpg')]},
+{id:'ig3',cc:['pass', '46% and 49% match Glenigan; quiz answer correct.'],ch:'ig',d:'Tue',t:'21:30',h:'Stories: poll, quiz, reveal, link',fmt:'4 stories, 9:16, with stickers',p:0,src:['gle'],
+c:`Story 1, poll sticker: "Would you rather rent forever or co own with others?" Rent / Co own
+Story 2, quiz sticker: "How far did UK housing construction starts fall this autumn, year on year?" 12% / 28% / 46% (correct)
+Story 3, reveal: "46%, three months to November. Private housing down 49%. (Glenigan)"
+Story 4, link sticker: "Fewer homes. More reason to own together. Start with your Bayuti Score" to bayuti.com/download`,
+tiles:[T('Quick poll','Rent forever or <u>co own</u>?','Rent  /  Co own','1 of 4','s','m','1215_ig3.jpg'),T('Quiz','How far did UK housing construction starts fall this autumn?','12%  /  28%  /  46%','2 of 4','s l','m'),T('The answer','46%','Three months to November, year on year. Private housing down 49%. (Glenigan)','3 of 4','s'),T('Your move','Fewer homes. Own together.','Start with your Bayuti Score. Link below.','4 of 4','s g','m')]},
+{id:'ig4',cc:['fix', '\'Survival kit\' changed to \'cheat sheet\' to avoid fear framing.'],ch:'ig',d:'Wed',t:'08:30',h:'Bank decision tomorrow: your cheat sheet',fmt:'Carousel, 6 slides, 4:5',p:0,src:['ce','mf'],
+c:`Bank decision tomorrow. Your cheat sheet.
+
+1. Where we are: Bank Rate 4%.
+2. The call: Capital Economics expects 4.25%. Others expect a hold.
+3. The fixes: average 2 year 5.97%, 5 year 5.98%.
+4. Your move: know your deal type and your end date.
+
+Or skip the interest entirely. Own together. Owe no one. That is Bayuti. Link in bio.
+
+Send this to the friend whose deal ends next year.
+
+#BankOfEngland #Mortgages #MoneyTips #UKHousing #HalalFinance`,
+tiles:[T('Save this','Bank day <u>cheat</u> sheet','Swipe before Thursday','1 of 6','','m','1215_li2.jpg'),T('Where we are','4%','Bank Rate today. (Bank of England via Capital Economics)','2 of 6','l'),T('The call','4.25%','Capital Economics expects a rise. Others expect a hold.','3 of 6'),T('The fixes','5.97%','Average 2 year fix. The 5 year: 5.98%. (Moneyfacts)','4 of 6','l'),T('Your move','Know your end date','Tracker? It moves. Fix? Nothing changes until your deal ends.','5 of 6','','m'),T('Or skip the interest','Own together. Owe no one.','Bayuti. Link in bio.','6 of 6','g','m')]},
+{id:'tt1',cc:['fix', 'On screen line now mentions the deposit and other costs of owning.'],ch:'tt',d:'Tue',t:'13:30',h:'POV: your rent is higher than the mortgage on the same home',fmt:'Skit, 15 seconds, trending audio',p:0,src:['rmpg'],
+c:`ON SCREEN (0s): "POV: you pay £1,283 rent and the mortgage on the same home is £1,204"
+SHOT: pays rent on phone, smiles, then reads the mortgage figure. Slow zoom. Dramatic music.
+ON SCREEN (5s): "But you need the deposit, and owning has other costs too"
+VOICEOVER (7s): "Rightmove says a typical starter home costs £1,283 to rent and £1,204 a month on a mortgage with a 10% deposit."
+VOICEOVER (11s): "So we built a way in that is not more debt. Own together. Owe no one."
+CAPTION: Paying someone else’s mortgage like it’s a hobby #generationrent #firsttimebuyer #ukhousing #moneytok`,
+tiles:[T('POV','My rent is higher than the <u>mortgage</u>.','£1,283 rent. £1,204 mortgage. Rightmove.','Own together. Owe no one.','s','m','ig2.jpg')]},
+{id:'tt2',cc:['fix', 'Glenigan measures the value of starts, not numbers of homes; wording fixed.'],ch:'tt',d:'Tue',t:'16:30',h:'Green screen: Britain nearly halved new housing starts',fmt:'Green screen over the Glenigan figures, 20 seconds',p:0,src:['gle'],
+c:`HOOK (0s): "New housing construction starts in Britain nearly halved this autumn. Nobody told you."
+ON SCREEN (2s): "Housing starts: down 46%"
+POINT (5s): "Glenigan says the value of residential construction starts fell 46% in the three months to November, compared with last year. Private housing: down 49%."
+TURN (12s): "Fewer homes, same number of people who need one. Guess who wins: whoever has the most money."
+CTA (16s): "Follow if you want in without the debt."
+CAPTION: Where are the homes though #ukhousing #genz #moneytok #housingcrisis`,
+tiles:[T('Green screen','New homes started: <u>down 46%</u>.','Glenigan, three months to November.','Own together. Owe no one.','s','m','ig1.jpg')]},
+{id:'tt3',cc:['pass', 'Nationwide terms and exclusions match the source; balanced.'],ch:'tt',d:'Tue',t:'19:30',h:'A 1% deposit mortgage exists now. Here is the small print',fmt:'Talking head, 30 seconds',p:0,src:['nw'],
+c:`HOOK (0s): "A 1% deposit mortgage just landed in the UK. Before you screenshot it, here is the small print."
+ONE (3s): "Nationwide: 5.99% fixed for 5 years, up to 6 times your income."
+TWO (9s): "Minimum income £30,000 on your own, £50,000 joint. Existing houses only, no flats, no new builds, not for the self employed."
+THREE (17s): "It helps some people in. It also means borrowing more, for longer. Do the maths for your own situation."
+CTA (24s): "Want a way in that is not more debt? Own together. Follow us."
+CAPTION: Read the small print, bestie #firsttimebuyer #mortgage #ukhousing #moneytok`,
+tiles:[T('Small print','1% deposit. Read <u>this</u> first.','5.99% fixed. Up to 6x income. No flats or new builds.','Own together. Owe no one.','s','m','li2.jpg')]},
+{id:'tt4',cc:['pass', 'Figures verified; tracker vs fix explanation accurate.'],ch:'tt',d:'Wed',t:'07:30',h:'Bank decision tomorrow, explained in 20 seconds',fmt:'Green screen over the Capital Economics and Moneyfacts figures, 20 seconds',p:0,src:['ce','mf'],
+c:`HOOK (0s): "Tomorrow a committee you have never met might change your monthly bills."
+ON SCREEN (2s): "4% now. 4.25% tomorrow?"
+POINT (5s): "Capital Economics expects the Bank of England to raise rates to 4.25%. Others expect a hold. The average 2 year fix is already 5.97%, says Moneyfacts."
+TURN (12s): "Tracker? It moves. Fix? Nothing changes until your deal ends. Know your end date."
+CTA (16s): "Or own together and owe no one. Follow."
+CAPTION: Your mortgage has a meeting tomorrow #bankofengland #mortgage #moneytok #halalfinance`,
+tiles:[T('In 20 seconds','Bank decision <u>tomorrow</u>.','Capital Economics expects 4.25%.','Own together. Owe no one.','s','m','1214_ig4.jpg')]},
+{id:'ctl1',cc:['fix', 'ONS rent dated October; deposit and costs caveat added. Product story, so sign off.'],ch:'cig',d:'Tue',t:'14:00',h:'Chapter 1: The rent that pays someone else’s mortgage',fmt:'Carousel or reel',p:1,src:['rmpg','ons'],
+c:`Chapter 1: The rent that pays someone else’s mortgage.
+
+Every month, on time. £1,411 was the average UK rent in October, up 3.8% in a year (ONS).
+
+Then you read it: the mortgage on a typical starter home with a 10% deposit is £1,204, less than the £1,283 rent on the same home (Rightmove). That leaves out the deposit and other costs of owning.
+
+You were never the risk. You were just on the wrong side of the door.
+
+Now there is another way through it.
+
+Chapter 2 tonight.
+
+#CrowdtoLive #FirstHome #GenerationRent`,
+tiles:[T('CrowdtoLive® story','Chapter 1: Someone else’s <u>mortgage</u>','Every month, on time. This story is for you.','Chapter 2 tonight','','m','1215_li1.jpg')]},
+{id:'ctl2',cc:['pass', 'Investors mentioned only as co funders, no invitation. Sign off to verify mechanics.'],ch:'cig',d:'Tue',t:'20:00',h:'Chapter 2: Own it together',fmt:'Reel with simple animated diagram',p:1,src:[],
+c:`Chapter 2: Own it together.
+
+CrowdtoLive® by Bayuti. The home is bought jointly: part by you, part by investors.
+
+You live in it. You pay rent on the share you do not own yet. You buy more of it over time, aiming for full ownership.
+
+So you are not paying interest to a lender. Your rent covers only the part you do not own yet, and you buy more of the home when you are ready.
+
+No interest. Shariah compliant. A home you own, without owing anyone.
+
+Chapter 3 tomorrow morning.
+
+#CrowdtoLive #HalalHome #IslamicFinance`,
+tiles:[T('CrowdtoLive® story','Chapter 2: Own it <u>together</u>','Buy jointly. Live in it. Own more over time. No interest.','Chapter 3 tomorrow','','m','1215_ig3.jpg')]},
+{id:'ctl3',cc:['fix', 'Rate sentence now says CrowdtoLive® charges no interest. Sign off to confirm.'],ch:'cig',d:'Wed',t:'08:15',h:'Chapter 3: Tomorrow’s meeting is not your story',fmt:'Screen recording of the app with captions',p:1,src:['ce'],
+c:`Chapter 3: Tomorrow’s meeting is not your story.
+
+Tomorrow the Bank of England decides on rates. Capital Economics expects a rise to 4.25%. CrowdtoLive® does not charge interest, so there is no mortgage rate on your home to watch.
+
+Your story runs in one app:
+Step 1. Your Bayuti Score. How ready you are to buy in your city, from your real deposit, real income and real local prices.
+Step 2. Homes you can actually afford, filtered to you.
+Step 3. Co own it with CrowdtoLive®.
+
+The product you did not know you wanted. Now it exists.
+
+Chapter 4 at lunch.
+
+#CrowdtoLive #HomeBuying #Proptech`,
+tiles:[T('CrowdtoLive® story','Chapter 3: One <u>app</u>','1 Your Bayuti Score  2 Homes you can afford  3 Co own it','Chapter 4 at lunch','','m','1215_fb1.jpg')]},
+{id:'ctl4',cc:['pass', 'Sign off must confirm CrowdtoLive® is available in the four cities named.'],ch:'cig',d:'Wed',t:'11:30',h:'Chapter 4: Your own front door',fmt:'Single image plus link',p:1,src:[],
+c:`Chapter 4: Your own front door.
+
+You do not have to wait for more homes to be built, a rate cut or a family windfall. CrowdtoLive® by Bayuti is a full process in one app: know where you stand, find a home that fits, and co own it.
+
+Your story does not start with a mortgage. It starts with one number: your Bayuti Score.
+
+Looking in Manchester, Bradford, Birmingham or London? Start here: bayuti.com/download
+
+#CrowdtoLive #Manchester #Bradford #Birmingham #London`,
+tiles:[T('CrowdtoLive®','Your own front <u>door</u>.','Know where you stand. Find a home that fits. Co own it. Start with your Bayuti Score.','bayuti.com/download','','m','1215_ctl4.jpg')]}
+,
+{id:'cli1',ch:'cli',d:'Tue',t:'12:45',h:'The renter nobody built a product for',fmt:'Text post with one image',p:1,src:['rmpg','ons'],
+c:`A typical starter home costs £1,283 a month to rent. The mortgage on the same home with a 10% deposit: £1,204 (Rightmove, which leaves out the deposit and other costs of owning).
+
+So the monthly cost is not what keeps people out. The front door is: the deposit, the credit file, the bank saying yes.
+
+CrowdtoLive® by Bayuti was built for exactly that person. The home is bought jointly, part by you and part by investors. You live in it, pay rent only on the share you do not own yet, and buy more of it over time, aiming for full ownership. No interest. Shariah compliant.
+
+The product you did not know you wanted. Now it exists.
+
+A question for founders and people leaders: how many people on your team pay a mortgage's worth of rent with no way in?
+
+#CrowdtoLive #HomeOwnership #GenerationRent #Proptech`,
+tiles:[T('CrowdtoLive®','Rent £1,283. Mortgage £1,204. The <u>door</u> is the problem.','Typical starter home, Rightmove. Deposit and costs of owning not included.','A home you own, without owing anyone.','','m','1215_li1.jpg')]},
+{id:'cli2',ch:'cli',d:'Tue',t:'18:00',h:'46% fewer homes started. Waiting is not a plan.',fmt:'Text post with one image',p:1,src:['gle','itv'],
+c:`UK residential construction starts fell 46% in the three months to November, on a year earlier. Private housing starts: down 49% (Glenigan).
+
+If your plan was to wait for more homes and lower prices, the builders just told you how that goes. Rightmove expects asking prices to fall only about 1% more by the end of 2027.
+
+CrowdtoLive® does not wait for the market to fix itself. It changes how you get in: buy together, live in it, own more over time.
+
+What would it take for you to stop waiting?
+
+#CrowdtoLive #UKHousing #FirstHome`,
+tiles:[T('CrowdtoLive®','46% fewer homes <u>started</u>.','UK residential construction starts, three months to November (Glenigan).','Waiting is not a plan.','l','m','1214_ctl4.jpg')]},
+{id:'cli3',ch:'cli',d:'Wed',t:'08:30',h:'Thursday is a Bank of England day. Your home does not have to care.',fmt:'Text post',p:1,src:['ce'],
+c:`Tomorrow the Bank of England decides on rates. Capital Economics expects a rise to 4.25%, from 4%.
+
+For millions of mortgage holders, that is a monthly number about to change.
+
+CrowdtoLive® charges no interest. You pay rent on the share of the home you do not own yet, and buy more of it when you are ready. There is no mortgage rate to watch.
+
+If your housing cost did not hang on a Thursday announcement, what would you plan differently?
+
+#CrowdtoLive #BankOfEngland #InterestRates #IslamicFinance`,
+tiles:[T('CrowdtoLive®','Bank day. Your home does not <u>care</u>.','No interest. No rate to watch.','A home you own, without owing anyone.','','m','1214_ctl1.jpg')]},
+{id:'cli4',ch:'cli',d:'Wed',t:'11:15',h:'Poll: what really stops you owning a home?',fmt:'Poll',p:0,src:['rmpg'],
+c:`At the average asking price, the mortgage now takes 39% of average earnings, up from 35% at the start of 2026 (Rightmove).
+
+But the monthly payment is rarely the only wall. We want to hear what yours is.
+
+POLL: What really stops you owning a home?
+The deposit
+My credit history
+The monthly cost
+Not wanting to pay interest
+
+We built CrowdtoLive® around the answers people give us. Tell us yours.
+
+#CrowdtoLive #FirstTimeBuyers #UKHousing`,
+tiles:[T('CrowdtoLive® poll','What really stops <u>you</u>?','Deposit, credit, monthly cost or interest?','Vote on LinkedIn.','','m','1214_li1.jpg')]},
+{id:'cfb1',ch:'cfb',d:'Tue',t:'13:30',h:'Paying rent on time every month? Here is how CrowdtoLive® works',fmt:'Text post with explainer image',p:1,src:[],
+c:`Paying rent on time every month and still told you cannot own a home? Here is how CrowdtoLive® works, in plain English.
+
+1. Find out where you stand. Your Bayuti Score shows how ready you are to buy in your city, from your real deposit, real income and real local prices.
+2. The home is bought jointly: part by you, part by investors.
+3. You live in it and pay rent only on the share you do not own yet.
+4. You buy more of it over time, aiming for full ownership.
+
+No interest. Shariah compliant. A home you own, without owing anyone.
+
+We are here for you. Ask us anything below, no question is too basic.
+
+Get the app: bayuti.com/download`,
+tiles:[T('CrowdtoLive®, in plain English','How it <u>works</u>','1 Know your Score  2 Buy together  3 Live in it  4 Own more over time','bayuti.com/download','g','m','ctl4.jpg')]},
+{id:'cfb2',ch:'cfb',d:'Tue',t:'20:30',h:'Rent vs mortgage: what the headline leaves out',fmt:'Text post with checklist image',p:0,src:['rmpg','ons'],
+c:`You may have seen it: renting a typical starter home costs £1,283 a month, while the mortgage on the same home with a 10% deposit is £1,204 (Rightmove).
+
+Before you decide owning is cheaper, check what that comparison leaves out:
+1. The deposit you need first.
+2. Fees to buy: legal costs, surveys, moving.
+3. Repairs and maintenance. No landlord to call.
+4. Insurance and service charges.
+
+And if you rent, you are not alone: the average UK rent was £1,411 a month in October, up 3.8% in a year (ONS).
+
+The first step is knowing your own numbers. Your Bayuti Score uses your real deposit, real income and real local prices, and gives you a plan if you are not ready yet.
+
+We are here for you: bayuti.com/download`,
+tiles:[T('Before you compare','Rent vs mortgage: the <u>small print</u>','Deposit. Fees. Repairs. Insurance.','A home you own, without owing anyone.','','m','1215_fb1.jpg')]},
+{id:'cfb3',ch:'cfb',d:'Wed',t:'09:30',h:'The 1% deposit mortgage: who it suits, and who it does not',fmt:'Text post with image',p:0,src:['nw'],
+c:`Heard about the 1% deposit mortgage? Here are the facts, so you can decide for yourself.
+
+What it is: Nationwide's new first time buyer mortgage.
+Deposit: 1%.
+Rate: 5.99% fixed for 5 years.
+How much you can borrow: up to 6 times your income.
+Who can apply: a minimum income of £30,000.
+What you cannot buy with it: flats or new builds.
+
+It will open the door for some people. It also means borrowing up to 6 times your income at almost 6%.
+
+If you would rather own together than owe that much, CrowdtoLive® is another way in.
+
+Questions? Ask below and we will answer.`,
+tiles:[T('The facts','1% <u>deposit</u>. 6x income. 5.99%.','Nationwide first time buyer mortgage. No flats or new builds.','Know the facts, then decide.','l','m','ctl2.jpg')]},
+{id:'cfb4',ch:'cfb',d:'Wed',t:'11:45',h:'Group conversation starter',fmt:'Post in home buying groups, from a named team member',p:0,src:[],
+c:`Hi all, I am [your name] and I work at Bayuti on CrowdtoLive®, so take that into account. No links, I am genuinely curious.
+
+Has anyone here looked at buying a home together with other people instead of on your own with a mortgage? Family, friends, or investors?
+
+What put you off, or what made it work?
+
+I will share what this group says back here next week.`,
+tiles:[T('CrowdtoLive®','Buying <u>together</u>? Tell us.','Family, friends or investors.','Join the conversation.','','m','1214_fb4.jpg')]}
+
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const VER=Date.now().toString(36).slice(0,6);
+const STORE='https://script.google.com/macros/s/AKfycbwp6Wj4OUJUKb7ujMp9NoaxSN4EpbG3rJcUoOoFMO3HmbmlRGQqlToFV0IIbyo3E9m7pg/exec',COL='newsboard',DAY='20261215',PREV_DAY='20261214',PREV_PATH='../2026-12-14/';
+window.__BOARD={P,DAY};
+let ST={posts:{}},ro=false,editing=null,loaded=false,pending=null;const drafts={};
+const me=()=>{try{return localStorage.getItem('ctl-me')||''}catch(e){return ''}};
+const key=()=>{try{return localStorage.getItem('ctl-key')||''}catch(e){return ''}};
+const STS=[['draft','Draft'],['anouar','Approved by Anouar'],['sj','Approved by SJ'],['posted','Posted']];
+const gs=id=>ST.posts[id]||{};
+const pos=(d,t)=>{const[h,m]=t.split(':').map(Number);let mins=h*60+m-720;if(d==='Wed')mins+=1440;return mins/1440*100};
+const tile=(x,id,i)=>`<a class="tlink" href="img/${id}_${i+1}.png?v=${VER}" download="${id}_${i+1}.png" title="Download this image"><div class="tile ${x.c}" data-png="${id}_${i+1}"${x.img?` style="--ph:url(img/photos/${x.img})"`:''}><span class="bk"></span><div class="k">${esc(x.k)}</div><div class="bg ${x.m}">${esc(x.b).replace(/&lt;u&gt;(.*?)&lt;\/u&gt;/,"<u>$1</u>")}</div><div><div class="ln">${esc(x.l)}</div><div class="ft" style="margin-top:10px"><span>${esc(x.f)}</span></div></div></div></a>`;
+document.getElementById('hooks').innerHTML=H.map(h=>`<div class="hook"><b>${h[0]}</b><p>${esc(h[1])}</p><a href="${S[h[2]][1]}">${esc(S[h[2]][0])}</a></div>`).join('');
+document.getElementById('hrs').innerHTML=['12:00','15:00','18:00','21:00','00:00','03:00','06:00','09:00','11:59'].map((h,i)=>`<i style="left:${i*12.5}%">${h}</i>`).join('');
+const dotc={draft:'#fff',anouar:'#FFCB7A',sj:'#5CF0B0',posted:'#7a83c9'};
+let f='all',view='today',RAW={},YP=null;
+fetch('../../days/'+PREV_DAY+'.json?v='+VER).then(r=>r.ok?r.json():null).then(j=>{YP=j&&j.P||[];render()}).catch(()=>{YP=[]});
+const ys=id=>RAW[PREV_DAY+'_'+id]||{};
+const ydone=id=>ys(id).st==='posted';
+const txt=p=>gs(p.id).c??p.c;
+function render(){
+ const n=P.filter(p=>gs(p.id).st==='posted').length,a=P.filter(p=>['sj','posted'].includes(gs(p.id).st)).length;
+ document.getElementById('lanes').innerHTML=Object.keys(C).filter(k=>P.some(p=>p.ch===k)).map(k=>`<div class="row"><span>${BR[C[k][3]][0]} ${C[k][0]}</span><div class="lane">${P.filter(p=>p.ch===k).map((p,i)=>`<button class="dot ${gs(p.id).st==='posted'?'done':''}" style="left:${pos(p.d,p.t)}%;background:${dotc[gs(p.id).st||'draft']}" data-go="${p.id}" title="${p.d} ${p.t}: ${esc(p.h)}" aria-label="${C[k][0]} ${p.d} ${p.t}">${i+1}</button>`).join('')}</div></div>`).join('');
+ document.getElementById('bar').innerHTML=[['all',`All ${P.length}`],['b',`Bayuti (${P.filter(p=>br(p)==='b').length})`],['c',`CrowdtoLive® (${P.filter(p=>br(p)==='c').length})`],...Object.keys(C).filter(k=>P.some(p=>p.ch===k)).map(k=>[k,BR[C[k][3]][0]+' '+C[k][0]])].map(([k,l])=>`<button data-f="${k}" aria-pressed="${f===k}">${l}</button>`).join('');
+ const yn=(YP||[]).filter(p=>!ydone(p.id)),yp=(YP||[]).filter(p=>ydone(p.id));
+ document.getElementById('views').innerHTML=[['today','Today'],['ynot',`Yesterday: not posted (${yn.length})`],['ypost',`Yesterday: posted (${yp.length})`]].map(([k,l])=>`<button data-view="${k}" aria-pressed="${view===k}">${l}</button>`).join('');
+ if(view!=='today'){const list=(view==='ynot'?yn:yp).filter(fit);document.getElementById('grid').innerHTML=YP===null?'<p class="note">Loading yesterday\'s posts…</p>':list.length?list.map(p=>{const g=ys(p.id),st=g.st||'draft';return `<article class="card yday brand-${br(p)}" id="y-${p.id}">
+  ${acct(p)}<div class="ch"><span>Yesterday ${esc(p.d)} ${esc(p.t)}</span></div>
+  <h3>${esc(p.h)}</h3>
+  ${p.n?`<div class="dl">${Array.from({length:p.n},(_,i)=>`<a class="dlb" href="${PREV_PATH}img/${p.id}_${i+1}.png" download="${BR[br(p)][0].replace('®','')}_${p.id}_${i+1}_${PREV_DAY}.png">Download image${p.n>1?' '+(i+1):''}</a>`).join('')}</div>`:''}
+  <pre class="copy">${esc(g.c??p.c)}</pre>
+  ${g.n?`<p class="note-saved">${esc(g.n)}</p>`:''}
+  ${g.at?`<span class="src">Last change by ${esc(g.by||'someone')}, ${esc(g.at)}</span>`:''}
+  <label class="stl">Status <select data-yst="${p.id}">${STS.map(([v,l])=>`<option value="${v}" ${v===st?'selected':''}>${l}</option>`).join('')}</select></label>
+  <div class="acts"><button data-ycopy="${p.id}">Copy text</button></div>
+ </article>`}).join(''):`<p class="note">${view==='ynot'?'Everything from yesterday was posted.':'Nothing from yesterday is marked Posted yet.'}</p>`;}
+ else document.getElementById('grid').innerHTML=P.filter(fit).map(p=>{const g=gs(p.id),st=g.st||'draft';return `<article class="card brand-${br(p)} ${st==='posted'?'done':''}" id="${p.id}">
+  ${acct(p)}<div class="ch"><span>${esc(C[p.ch][2])}</span></div>
+  <div class="ch"><span class="time">${p.d} ${p.t}</span><span>${esc(p.fmt)}</span></div>
+  <h3>${esc(p.h)}</h3>
+  ${p.tiles?`<div class="tiles">${p.tiles.map((x,i)=>tile(x,p.id,i)).join('')}</div><div class="dl">${p.tiles.map((x,i)=>`<a class="dlb" href="img/${p.id}_${i+1}.png?v=${VER}" download="${BR[br(p)][0].replace('®','')}_${p.id}_${i+1}.png">Download image${p.tiles.length>1?' '+(i+1):''}</a>`).join('')}</div>`:''}
+  ${editing===p.id?`<textarea class="copy ed" id="ed-${p.id}">${esc(txt(p))}</textarea><div class="acts"><button data-save="${p.id}">Save copy</button><button class="sec" data-cancel="1">Cancel</button>${g.c!=null?`<button class="sec" data-reset="${p.id}">Back to original</button>`:''}</div>`:`<pre class="copy">${esc(txt(p))}</pre>`}
+  ${g.at?`<span class="src">Last change by ${esc(g.by||'someone')}, ${esc(g.at)}${g.c!=null?' (copy edited)':''}</span>`:''}
+  <span class="flag ${p.p?'p':''}">${p.p?'Sign off first: explains how CrowdtoLive® works. Check every app feature named is live':'News commentary: quick check of figures, then post'}</span>
+  ${p.cc?`<span class="flag ${p.cc[0]==='pass'?'':'p'}">Compliance check (AI, ${p.cc[0]==='pass'?'pass':p.cc[0]==='fix'?'fixed':'hold'}): ${esc(p.cc[1])}</span>`:''}
+  <label class="stl">Status <select data-st="${p.id}" ${ro?'disabled':''}>${STS.map(([v,l])=>`<option value="${v}" ${v===st?'selected':''}>${l}</option>`).join('')}</select></label>
+  <label class="stl nt" for="nt-${p.id}">Notes for the team</label>${g.n&&!(p.id in drafts)?`<p class="note-saved">${esc(g.n)}</p>`:''}<textarea id="nt-${p.id}" data-note="${p.id}" rows="2" placeholder="${g.n?'Change the note':'e.g. change line 3, OK to post'}">${esc(p.id in drafts?drafts[p.id]:'')}</textarea><div class="acts"><button data-savenote="${p.id}">Save note</button>${g.n?`<button class="sec" data-clearnote="${p.id}">Clear note</button>`:''}</div>
+  ${p.src.length?`<div class="src">Sources: ${p.src.map(s=>`<a href="${S[s][1]}" target="_blank" rel="noopener">${esc(S[s][0])}</a>`).join(' · ')}</div>`:''}
+  <div class="acts"><button data-copy="${p.id}">Copy text</button>${editing===p.id?'':`<button class="sec" data-edit="${p.id}">Edit copy</button>`}</div>
+ </article>`}).join('');
+ document.getElementById('prog').textContent=`${a} of ${P.length} signed off · ${n} posted`;
+ document.getElementById('ro').hidden=!ro;
+ document.getElementById('whoami').textContent=me()?`You are ${me()} · change`:'Tell us who you are';
+}
+const stamp=()=>{const d=new Date();return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
+function toast(m){const d=document.createElement('div');d.className='toast';d.setAttribute('role','alert');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}
+function pull(){if(editing||Object.keys(drafts).length||document.activeElement?.dataset?.note)return Promise.resolve();return fetch(STORE+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.ok)return;const all=(j.data&&j.data[COL])||{},pre=DAY+'_';RAW=all;ST.posts={};Object.keys(all).forEach(k=>{if(k.indexOf(pre)===0)ST.posts[k.slice(pre.length)]=all[k]});loaded=true;render()}).catch(()=>{})}
+function save(id,data,day){return fetch(STORE,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'set',col:COL,id:(day||DAY)+'_'+id,data,me:me(),key:key()})}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.message||j.error||'save failed');toast('Saved for everyone')}).catch(e=>{toast('Not saved: '+e.message+'. Check your connection and try again.');pull()})}
+function ask(){const w=document.createElement('div');w.className='who';const people=['Fofee','Anouar','SJ','Darcy','Alex','Pankaj','Louise'];w.innerHTML=`<div class="whoc" role="dialog" aria-modal="true" aria-labelledby="whoh"><h2 id="whoh">Who are you?</h2><p>So everyone can see who approved or changed a post. Asked once on this device.</p><div class="whog">${people.map(p=>`<button type="button" data-n="${p}">${p}</button>`).join('')}</div><form><label for="whoo">Someone else</label><input id="whoo" maxlength="30" placeholder="Your first name"><button>Go</button></form></div>`;document.body.appendChild(w);const pick=n=>{n=(n||'').trim();if(!n)return;try{localStorage.setItem('ctl-me',n)}catch(e){}w.remove();render();if(pending){const[a,b]=pending;pending=null;upd(a,b)}};w.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)pick(b.dataset.n)});w.querySelector('form').addEventListener('submit',e=>{e.preventDefault();pick(w.querySelector('input').value)})}
+const upd=(id,o)=>{if(!me()){pending=[id,o];ask();return}ST.posts[id]=Object.assign({},gs(id),o,{at:stamp(),by:me()});render();save(id,ST.posts[id])};
+document.addEventListener('click',e=>{
+ if(e.target.id==='whoami'){ask();return}
+ const v=e.target.closest('[data-view]');if(v){view=v.dataset.view;render();return}
+ const yc=e.target.closest('[data-ycopy]');if(yc){const p=(YP||[]).find(x=>x.id===yc.dataset.ycopy);navigator.clipboard.writeText(ys(p.id).c??p.c).then(()=>{yc.textContent='Copied';setTimeout(()=>yc.textContent='Copy text',1500)}).catch(()=>{yc.textContent='Select the text to copy'});return}
+ const b=e.target.closest('[data-f],[data-copy],[data-go],[data-edit],[data-save],[data-cancel],[data-reset],[data-savenote],[data-clearnote]');if(!b)return;
+ if(b.dataset.savenote){const id=b.dataset.savenote,v=(document.getElementById('nt-'+id).value||'').trim();if(!v){toast('Type a note first');return}delete drafts[id];upd(id,{n:v});return}
+ if(b.dataset.clearnote){const id=b.dataset.clearnote;delete drafts[id];upd(id,{n:''});return}
+ if(b.dataset.f){f=b.dataset.f;render()}
+ else if(b.dataset.go){const id=b.dataset.go;if(f!=='all'&&!id.startsWith(f)){f='all';render()}document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+ else if(b.dataset.edit){editing=b.dataset.edit;render();document.getElementById('ed-'+editing)?.focus()}
+ else if(b.dataset.cancel){editing=null;render()}
+ else if(b.dataset.save){const id=b.dataset.save,v=document.getElementById('ed-'+id).value;editing=null;upd(id,{c:v})}
+ else if(b.dataset.reset){const id=b.dataset.reset;editing=null;const g=Object.assign({},gs(id));delete g.c;upd(id,Object.assign(g,{c:undefined}))}
+ else{const p=P.find(x=>x.id===b.dataset.copy);navigator.clipboard.writeText(txt(p)).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy text',1500)}).catch(()=>{b.textContent='Select the text to copy'})}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.yst){if(!me()){ask();return}const id=t.dataset.yst,d=Object.assign({},ys(id),{st:t.value,at:stamp(),by:me()});RAW[PREV_DAY+'_'+id]=d;render();save(id,d,PREV_DAY);return}if(t.dataset.st)upd(t.dataset.st,{st:t.value});});
+document.addEventListener('input',e=>{const id=e.target.dataset&&e.target.dataset.note;if(id){if(e.target.value)drafts[id]=e.target.value;else delete drafts[id]}});
+document.addEventListener('keydown',e=>{const id=e.target.dataset&&e.target.dataset.note;if(id&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();document.querySelector(`[data-savenote="${id}"]`)?.click()}});
+render();pull().then(()=>{if(!me())ask()});setInterval(()=>{if(!document.hidden)pull()},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+}
+</script>
+</body>
+</html>

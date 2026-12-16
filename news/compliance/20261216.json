@@ -1,0 +1,206 @@
+{
+ "day": "20261216",
+ "posts": {
+  "li1": {
+   "verdict": "fix",
+   "issues": [
+    "Tile says 53% 'needed' the family bank; Savills says 53% were given family money, not that they needed it.",
+    "'Your other option is a bigger loan' overstates: Savills shows 64% used own savings and 12% government schemes."
+   ],
+   "suggested": "Tile big line: 53% got <u>family</u> money. | Copy: If your family could not hand you a deposit, the usual answer is a bigger loan."
+  },
+  "li2": {
+   "verdict": "fix",
+   "issues": [
+    "'Plenty of people are borrowing just to keep up' is an unsourced claim about why people borrow; AJ Bell/BoE only give the 9.8% growth rate.",
+    "Figures verified: CPI 3.6% unchanged, 86% odds, consumer credit 9.8% in October."
+   ],
+   "suggested": "That is a lot of new borrowing going into a rate decision."
+  },
+  "li3": {
+   "verdict": "pass",
+   "issues": [
+    "Figures verified (86%, brokers split per MPA, 5.97%). Tracker and fix explanation accurate."
+   ],
+   "suggested": ""
+  },
+  "li4": {
+   "verdict": "pass",
+   "issues": [
+    "53%, 32%, 16% verified against Savills. 'Owning together, without interest' is about Bayuti's own model, allowed."
+   ],
+   "suggested": ""
+  },
+  "fb1": {
+   "verdict": "pass",
+   "issues": [
+    "Ofgem +26%, £2,166 from £1,723, 1 Jan, typical Direct Debit household verified. Practical, supportive tone. p:1 correct."
+   ],
+   "suggested": ""
+  },
+  "fb2": {
+   "verdict": "pass",
+   "issues": [
+    "Figures verified. Balanced: says nobody knows until tomorrow."
+   ],
+   "suggested": ""
+  },
+  "fb3": {
+   "verdict": "pass",
+   "issues": [
+    "Discloses Bayuti employment; [your name] must be replaced by a real team member's name before posting."
+   ],
+   "suggested": ""
+  },
+  "fb4": {
+   "verdict": "hold",
+   "issues": [
+    "ONS source page could not be opened by the reviewer, so £1,411, +3.8% and £2,350 are unverified.",
+    "'Keep paying on time. It builds your record.' implies rent payments build a credit record, which is not automatic."
+   ],
+   "suggested": "After ONS figures are confirmed: 4. Keep paying on time if you can. Missed payments can cause bigger problems later."
+  },
+  "ig1": {
+   "verdict": "fix",
+   "issues": [
+    "Copy says 53% 'needed' family money; Savills says 53% were given money by family.",
+    "Other figures verified (3.6%, 86%, 26%, £2,166, 5.97%)."
+   ],
+   "suggested": "53% of first time buyers got family money."
+  },
+  "ig2": {
+   "verdict": "pass",
+   "issues": [
+    "63%, +12 points since 2011 verified (Resolution Foundation). Self deprecating humour, no group mocked."
+   ],
+   "suggested": ""
+  },
+  "ig3": {
+   "verdict": "pass",
+   "issues": [
+    "63%, +12 points and 24% for 25 to 29s verified. Quiz is fair, correct answer shown."
+   ],
+   "suggested": ""
+  },
+  "ig4": {
+   "verdict": "pass",
+   "issues": [
+    "4%, 86%, 3.6%, 5.97% verified. Neutral cheat sheet."
+   ],
+   "suggested": ""
+  },
+  "tt1": {
+   "verdict": "pass",
+   "issues": [
+    "63% and +12 points verified. 'It is not laziness. It is rent, deposits and debt.' is Bayuti's opinion; voiceover should not attribute it to Resolution Foundation."
+   ],
+   "suggested": ""
+  },
+  "tt2": {
+   "verdict": "pass",
+   "issues": [
+    "3.6% unchanged, expectations of a rise, 86% odds and BoE expecting about 5% by mid 2027 (MPA) verified."
+   ],
+   "suggested": ""
+  },
+  "tt3": {
+   "verdict": "pass",
+   "issues": [
+    "53%, 32%, 16% (Savills) and close to £70,000 (L&C) verified. Tone supportive."
+   ],
+   "suggested": ""
+  },
+  "tt4": {
+   "verdict": "pass",
+   "issues": [
+    "86% and 5.97% verified. 'Some brokers still expect a hold' comes from MPA, so add mpa to src on the card."
+   ],
+   "suggested": ""
+  },
+  "ctl1": {
+   "verdict": "pass",
+   "issues": [
+    "53% and close to £70,000 verified. Empathetic tone, no pressure. p:1 correct."
+   ],
+   "suggested": ""
+  },
+  "ctl2": {
+   "verdict": "fix",
+   "issues": [
+    "'No family deposit to wait for' could read as no upfront money needed, but the buyer funds their own share; product claim needs sign off (p:1)."
+   ],
+   "suggested": "You put in your own share, so there is no family deposit to wait for."
+  },
+  "ctl3": {
+   "verdict": "pass",
+   "issues": [
+    "86% verified. 'No mortgage rate on your home to watch' is literally accurate; Anouar/SJ to confirm how rent on the unowned share is set and reviewed. p:1 correct."
+   ],
+   "suggested": ""
+  },
+  "ctl4": {
+   "verdict": "pass",
+   "issues": [
+    "Product claims (one app, co own) and city list need confirmation at p:1 sign off. No figures."
+   ],
+   "suggested": ""
+  },
+  "cli1": {
+   "verdict": "pass",
+   "issues": [
+    "53% and close to £70,000 verified; 'the other 47%' is a fair inference. Investors mentioned as co funders only, no invitation."
+   ],
+   "suggested": ""
+  },
+  "cli2": {
+   "verdict": "pass",
+   "issues": [
+    "22% (1989) to 11% (2023 to 24) and 63% verified; Resolution Foundation measures 'benefit units' headed by 19 to 29s, 'households' is a close paraphrase. Explicitly avoids blaming older owners."
+   ],
+   "suggested": ""
+  },
+  "cli3": {
+   "verdict": "fix",
+   "issues": [
+    "Headline 'Your home does not have to care' and tile 'Your home does not care' / 'No rate to watch' imply CrowdtoLive® costs are immune to rates; rent on the unowned share still applies."
+   ],
+   "suggested": "Headline: Bank day. No mortgage rate to watch. | Tile big line: Bank day. No mortgage <u>rate</u>. | Tile small line: No interest. You pay rent on the share you do not own yet."
+  },
+  "cli4": {
+   "verdict": "pass",
+   "issues": [
+    "Close to £70,000 and 20.7% verified (L&C, typical price over £305,000). Fair poll."
+   ],
+   "suggested": ""
+  },
+  "cfb1": {
+   "verdict": "pass",
+   "issues": [
+    "Plain English product explanation, p:1 correct, investors mentioned only as co funders. Standard line exact."
+   ],
+   "suggested": ""
+  },
+  "cfb2": {
+   "verdict": "pass",
+   "issues": [
+    "53%, 32%, 16%, 64%, 14%, 12% all verified against Savills. Supportive, accurate."
+   ],
+   "suggested": ""
+  },
+  "cfb3": {
+   "verdict": "fix",
+   "issues": [
+    "'there is no rate to watch' is broader than accurate; there is no mortgage rate, but rent on the unowned share is still paid."
+   ],
+   "suggested": "Co owning with CrowdtoLive®: no interest is charged, so there is no mortgage rate to watch. You pay rent on the share you do not own yet."
+  },
+  "cfb4": {
+   "verdict": "pass",
+   "issues": [
+    "Discloses Bayuti/CrowdtoLive® employment, no links or pitch; [your name] must be a real team member."
+   ],
+   "suggested": ""
+  }
+ },
+ "summary": "All figures in H and P verified against sources except ONS rents (page could not be opened), so fb4 is held until checked. 21 pass, 6 fix (li1, li2, ig1, ctl2, cli3, cfb3: overstated 'needed', an unsourced borrowing claim, and CrowdtoLive® rate immunity wording), 1 hold (fb4). Mechanical check: 0 errors, no dashes, standard line exact, ® present. Note: Morningstar gives no mid 2027 date for the 5% BoE forecast; MPA does, and tt2 cites MPA. Replace [your name] in fb3 and cfb4 with a real team member. p:1 posts still need Anouar then SJ."
+}
