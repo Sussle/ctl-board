@@ -34,4 +34,7 @@ for f in pngs:
     im.resize((1080,1920 if h/w>1.5 else 1350),Image.LANCZOS).save(f)
 with zipfile.ZipFile(os.path.join(ROOT,'img','all_visuals.zip'),'w') as z:
     for f in pngs: z.write(f,os.path.basename(f))
+import json as _j
+ph=os.path.join(ROOT,'img','photos');os.makedirs(ph,exist_ok=True)
+_j.dump(sorted(f for f in os.listdir(ph) if f.lower().endswith(('.jpg','.jpeg','.png','.webp'))),open(os.path.join(ph,'index.json'),'w'))
 print(len(pngs),'visuals exported')

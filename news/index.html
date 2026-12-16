@@ -45,7 +45,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 @media(max-width:600px){.row,.hours{grid-template-columns:64px minmax(0,1fr)}.hrs i:nth-child(even){display:none}.dot{width:20px;height:20px;margin:-10px 0 0 -10px;font-size:9px}}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.tabs a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:12px;border:1px solid rgba(255,255,255,.28);color:#fff;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}.tabs a[aria-current=page]{background:#00A569;border-color:#00A569}.tabs a:not([aria-current]):hover{background:rgba(255,255,255,.12)}
 </style>
-<header class="band top"><div class="wrap">
+<header class="band top"><div class="wrap hdr">
+  <div class="topacts"><button type="button" id="addpost">+ Add a post</button><button type="button" id="openstudio" class="sec">Open edit studio</button></div>
   <nav class="tabs" aria-label="Boards"><a href="./" aria-current="page">Today: Wed 16 Dec</a><a href="archive/2026-12-15/">Previous: Tue 15 Dec</a><a href="linkedin/">LinkedIn library</a></nav>
   <h1>Today's news board: 28 posts, two accounts, one cycle</h1>
   <p class="sub">53% of first time buyers got money from family to buy. Everyone else gets the Bank of England, which markets expect to raise rates tomorrow even though inflation held at 3.6%. Energy bills rise 26% in January, and 63% of 20 to 24 year olds live with their parents. Bayuti calls it out on LinkedIn, Facebook, Instagram and TikTok. CrowdtoLive® tells the other story: the product you did not know you wanted, and now it exists.</p>
@@ -112,6 +113,30 @@ h2{font-size:clamp(24px,3vw,32px);font-weight:800}
 .acct{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--bc);color:#fff;border-radius:10px;padding:9px 14px;font-size:15px;font-weight:600;box-shadow:0 0 14px color-mix(in srgb,var(--bc) 45%,transparent)}.acct b{font-weight:800;font-size:17px}
 .card.brand-b{border-left:6px solid #000F96}.card.brand-c{border-left:6px solid #00A569}
 .tiles{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.hdr{position:relative}.topacts{position:absolute;top:0;right:0;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.topacts button{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:#00A569;color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 0 16px rgba(92,240,176,.45)}.topacts button.sec{background:transparent;border:1px solid rgba(255,255,255,.45);box-shadow:none}
+.hdr .tabs{padding-right:340px}
+@media(max-width:900px){.topacts{position:static;justify-content:flex-start;margin-bottom:12px}.hdr .tabs{padding-right:0}}
+.acts button.del{background:transparent;color:#C0262D;border:1px solid #E7A4A7}
+.delask{background:light-dark(#FDECEC,#3A0F12);border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700;font-size:14px;color:light-dark(#8E1B20,#FFB3B6)}
+.delask button{min-height:44px;padding:0 14px;border-radius:10px;border:0;font:inherit;font-weight:800;cursor:pointer}.delask .yes{background:#C0262D;color:#fff}.delask .no{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.newtag{background:#F5B400;color:#1A1A2E;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:800}
+.dlb.gen{border:0;font:inherit;cursor:pointer}
+.studio{position:fixed;inset:0;z-index:40;background:rgba(0,10,80,.6);display:grid;place-items:center;padding:12px}
+.stc{background:var(--card);color:var(--ink);border-radius:20px;width:min(1100px,100%);max-height:calc(100vh - 24px);overflow:auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0}
+.stc h2{font-size:26px;margin:0 0 4px}.stf{padding:22px;display:flex;flex-direction:column;gap:12px}.stp{padding:22px;background:light-dark(#F0F1FA,#070B33);display:flex;flex-direction:column;gap:12px;align-items:center;position:sticky;top:0;align-self:start}
+.stf label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+.stf input,.stf select,.stf textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;width:100%}
+.stf textarea{min-height:200px}.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.stf fieldset{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;margin:0}.stf legend{font-weight:800;padding:0 6px}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;max-height:190px;overflow:auto}
+.lib button{aspect-ratio:4/5;border-radius:8px;border:2px solid transparent;background:#ddd center/cover;cursor:pointer;padding:0;min-height:0}.lib button[aria-pressed=true]{border-color:#00A569;box-shadow:0 0 0 2px #00A569}
+.lib .none{background:var(--card);border:1px dashed var(--line);font-size:12px;font-weight:700;color:var(--mute)}
+.stp .tile{width:270px}.stp .tile.s{width:220px}
+.stacts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;position:sticky;bottom:0;background:var(--card);padding:12px 22px;border-top:1px solid var(--line);grid-column:1/-1}
+.stacts button{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:#00A569;color:#fff;font:inherit;font-weight:800;cursor:pointer}.stacts button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}.stacts button.nv{background:#000F96}
+.hint{font-size:12px;color:var(--mute);font-weight:600}
+@media(max-width:820px){.stc{grid-template-columns:minmax(0,1fr)}.stp{position:static}}
 </style>
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>The posts</h2>
@@ -521,8 +546,17 @@ const me=()=>{try{return localStorage.getItem('ctl-me')||''}catch(e){return ''}}
 const key=()=>{try{return localStorage.getItem('ctl-key')||''}catch(e){return ''}};
 const STS=[['draft','Draft'],['anouar','Approved by Anouar'],['sj','Approved by SJ'],['posted','Posted']];
 const gs=id=>ST.posts[id]||{};
+let IMG={},delAsk=null;
+const DAYS=[...new Set(P.map(p=>p.d))];
+const CH_ORDER=['li','fb','ig','tt','cli','cfb','cig'];
+const baseTile=p=>(p.tiles&&p.tiles[0])||{k:'',b:'',l:'',f:'',c:'',m:'m',img:''};
+function effTiles(p){const g=gs(p.id);if(!g.tile)return p.tiles||null;const t=g.tile,b=baseTile(p);const ph=!!(t.up||t.img);const x={k:t.k??b.k,b:t.b??b.b,l:t.l??b.l,f:t.f??b.f,m:t.m??b.m,img:t.up?'':(t.img||''),up:t.up||'',live:1};x.c=((t.c??(b.c||'').replace(/\bph\b/,'').trim())+(ph?' ph':'')).trim();return [x].concat((p.tiles||[]).slice(1))}
+function live(){const L=P.filter(p=>!gs(p.id).del).map(p=>Object.assign({},p,{tiles:effTiles(p),isNew:0}));Object.keys(ST.posts).forEach(id=>{const g=ST.posts[id];if(g&&g.custom&&!g.del){const q=Object.assign({id,p:0,src:[],c:'',tiles:null,fmt:'',isNew:1},g.custom);L.push(Object.assign(q,{tiles:effTiles(q)}))}});const di=d=>DAYS.indexOf(d);return L.sort((a,b)=>CH_ORDER.indexOf(a.ch)-CH_ORDER.indexOf(b.ch)||di(a.d)-di(b.d)||a.t.localeCompare(b.t))}
+const findPost=id=>live().find(p=>p.id===id)||P.find(p=>p.id===id);
+const deleted=()=>P.filter(p=>gs(p.id).del).concat(Object.keys(ST.posts).filter(id=>ST.posts[id].custom&&ST.posts[id].del).map(id=>Object.assign({id,p:0,src:[],tiles:null},ST.posts[id].custom)));
 const pos=(d,t)=>{const[h,m]=t.split(':').map(Number);let mins=h*60+m-720;if(d==='Thu')mins+=1440;return mins/1440*100};
-const tile=(x,id,i)=>`<a class="tlink" href="img/${id}_${i+1}.png?v=${VER}" download="${id}_${i+1}.png" title="Download this image"><div class="tile ${x.c}" data-png="${id}_${i+1}"${x.img?` style="--ph:url(img/photos/${x.img})"`:''}><span class="bk"></span><div class="k">${esc(x.k)}</div><div class="bg ${x.m}">${esc(x.b).replace(/&lt;u&gt;(.*?)&lt;\/u&gt;/,"<u>$1</u>")}</div><div><div class="ln">${esc(x.l)}</div><div class="ft" style="margin-top:10px"><span>${esc(x.f)}</span></div></div></div></a>`;
+const tile=(x,id,i)=>x.live||id[0]==='x'?`<span class="tlink">`+tileIn(x,id,i)+`</span>`:`<a class="tlink" href="img/${id}_${i+1}.png?v=${VER}" download="${id}_${i+1}.png" title="Download this image">`+tileIn(x,id,i)+`</a>`;
+const tileIn=(x,id,i)=>`<div class="tile ${x.c}" data-png="${id}_${i+1}"${x.up&&IMG[x.up]?` style="--ph:url(${IMG[x.up]})"`:x.img?` style="--ph:url(img/photos/${x.img})"`:''}><span class="bk"></span><div class="k">${esc(x.k)}</div><div class="bg ${x.m}">${esc(x.b).replace(/&lt;u&gt;(.*?)&lt;\/u&gt;/,"<u>$1</u>")}</div><div><div class="ln">${esc(x.l)}</div><div class="ft" style="margin-top:10px"><span>${esc(x.f)}</span></div></div></div>`;
 document.getElementById('hooks').innerHTML=H.map(h=>`<div class="hook"><b>${h[0]}</b><p>${esc(h[1])}</p><a href="${S[h[2]][1]}">${esc(S[h[2]][0])}</a></div>`).join('');
 document.getElementById('hrs').innerHTML=['12:00','15:00','18:00','21:00','00:00','03:00','06:00','09:00','11:59'].map((h,i)=>`<i style="left:${i*12.5}%">${h}</i>`).join('');
 const dotc={draft:'#fff',anouar:'#FFCB7A',sj:'#5CF0B0',posted:'#7a83c9'};
@@ -532,12 +566,14 @@ const ys=id=>RAW[PREV_DAY+'_'+id]||{};
 const ydone=id=>ys(id).st==='posted';
 const txt=p=>gs(p.id).c??p.c;
 function render(){
- const n=P.filter(p=>gs(p.id).st==='posted').length,a=P.filter(p=>['sj','posted'].includes(gs(p.id).st)).length;
- document.getElementById('lanes').innerHTML=Object.keys(C).filter(k=>P.some(p=>p.ch===k)).map(k=>`<div class="row"><span>${BR[C[k][3]][0]} ${C[k][0]}</span><div class="lane">${P.filter(p=>p.ch===k).map((p,i)=>`<button class="dot ${gs(p.id).st==='posted'?'done':''}" style="left:${pos(p.d,p.t)}%;background:${dotc[gs(p.id).st||'draft']}" data-go="${p.id}" title="${p.d} ${p.t}: ${esc(p.h)}" aria-label="${C[k][0]} ${p.d} ${p.t}">${i+1}</button>`).join('')}</div></div>`).join('');
- document.getElementById('bar').innerHTML=[['all',`All ${P.length}`],['b',`Bayuti (${P.filter(p=>br(p)==='b').length})`],['c',`CrowdtoLive® (${P.filter(p=>br(p)==='c').length})`],...Object.keys(C).filter(k=>P.some(p=>p.ch===k)).map(k=>[k,BR[C[k][3]][0]+' '+C[k][0]])].map(([k,l])=>`<button data-f="${k}" aria-pressed="${f===k}">${l}</button>`).join('');
+ const L=live();
+ const n=L.filter(p=>gs(p.id).st==='posted').length,a=L.filter(p=>['sj','posted'].includes(gs(p.id).st)).length;
+ document.getElementById('lanes').innerHTML=Object.keys(C).filter(k=>L.some(p=>p.ch===k)).map(k=>`<div class="row"><span>${BR[C[k][3]][0]} ${C[k][0]}</span><div class="lane">${L.filter(p=>p.ch===k).map((p,i)=>`<button class="dot ${gs(p.id).st==='posted'?'done':''}" style="left:${pos(p.d,p.t)}%;background:${dotc[gs(p.id).st||'draft']}" data-go="${p.id}" title="${p.d} ${p.t}: ${esc(p.h)}" aria-label="${C[k][0]} ${p.d} ${p.t}">${i+1}</button>`).join('')}</div></div>`).join('');
+ document.getElementById('bar').innerHTML=[['all',`All ${L.length}`],['b',`Bayuti (${L.filter(p=>br(p)==='b').length})`],['c',`CrowdtoLive® (${L.filter(p=>br(p)==='c').length})`],...Object.keys(C).filter(k=>L.some(p=>p.ch===k)).map(k=>[k,BR[C[k][3]][0]+' '+C[k][0]])].map(([k,l])=>`<button data-f="${k}" aria-pressed="${f===k}">${l}</button>`).join('');
  const yn=(YP||[]).filter(p=>!ydone(p.id)),yp=(YP||[]).filter(p=>ydone(p.id));
- document.getElementById('views').innerHTML=[['today','Today'],['ynot',`Yesterday: not posted (${yn.length})`],['ypost',`Yesterday: posted (${yp.length})`]].map(([k,l])=>`<button data-view="${k}" aria-pressed="${view===k}">${l}</button>`).join('');
- if(view!=='today'){const list=(view==='ynot'?yn:yp).filter(fit);document.getElementById('grid').innerHTML=YP===null?'<p class="note">Loading yesterday\'s posts…</p>':list.length?list.map(p=>{const g=ys(p.id),st=g.st||'draft';return `<article class="card yday brand-${br(p)}" id="y-${p.id}">
+ document.getElementById('views').innerHTML=[['today','Today'],['ynot',`Yesterday: not posted (${yn.length})`],['ypost',`Yesterday: posted (${yp.length})`],...(deleted().length?[['del',`Deleted (${deleted().length})`]]:[])].map(([k,l])=>`<button data-view="${k}" aria-pressed="${view===k}">${l}</button>`).join('');
+ if(view==='del'){const D=deleted();document.getElementById('grid').innerHTML=D.length?D.map(p=>`<article class="card yday brand-${br(p)}">${acct(p)}<div class="ch"><span class="time">${esc(p.d)} ${esc(p.t)}</span></div><h3>${esc(p.h)}</h3><span class="src">Deleted by ${esc(gs(p.id).by||'someone')}, ${esc(gs(p.id).at||'')}</span><div class="acts"><button data-restore="${p.id}">Restore post</button></div></article>`).join(''):'<p class="note">No deleted posts.</p>';}
+ else if(view!=='today'){const list=(view==='ynot'?yn:yp).filter(fit);document.getElementById('grid').innerHTML=YP===null?'<p class="note">Loading yesterday\'s posts…</p>':list.length?list.map(p=>{const g=ys(p.id),st=g.st||'draft';return `<article class="card yday brand-${br(p)}" id="y-${p.id}">
   ${acct(p)}<div class="ch"><span>Yesterday ${esc(p.d)} ${esc(p.t)}</span></div>
   <h3>${esc(p.h)}</h3>
   ${p.n?`<div class="dl">${Array.from({length:p.n},(_,i)=>`<a class="dlb" href="${PREV_PATH}img/${p.id}_${i+1}.png" download="${BR[br(p)][0].replace('®','')}_${p.id}_${i+1}_${PREV_DAY}.png">Download image${p.n>1?' '+(i+1):''}</a>`).join('')}</div>`:''}
@@ -547,32 +583,41 @@ function render(){
   <label class="stl">Status <select data-yst="${p.id}">${STS.map(([v,l])=>`<option value="${v}" ${v===st?'selected':''}>${l}</option>`).join('')}</select></label>
   <div class="acts"><button data-ycopy="${p.id}">Copy text</button></div>
  </article>`}).join(''):`<p class="note">${view==='ynot'?'Everything from yesterday was posted.':'Nothing from yesterday is marked Posted yet.'}</p>`;}
- else document.getElementById('grid').innerHTML=P.filter(fit).map(p=>{const g=gs(p.id),st=g.st||'draft';return `<article class="card brand-${br(p)} ${st==='posted'?'done':''}" id="${p.id}">
+ else document.getElementById('grid').innerHTML=L.filter(fit).map(p=>{const g=gs(p.id),st=g.st||'draft';return `<article class="card brand-${br(p)} ${st==='posted'?'done':''}" id="${p.id}">
   ${acct(p)}<div class="ch"><span>${esc(C[p.ch][2])}</span></div>
-  <div class="ch"><span class="time">${p.d} ${p.t}</span><span>${esc(p.fmt)}</span></div>
+  <div class="ch"><span class="time">${p.d} ${p.t}</span><span>${esc(p.fmt)}</span>${p.isNew?'<span class="newtag">Added by the team</span>':''}</div>
   <h3>${esc(p.h)}</h3>
-  ${p.tiles?`<div class="tiles">${p.tiles.map((x,i)=>tile(x,p.id,i)).join('')}</div><div class="dl">${p.tiles.map((x,i)=>`<a class="dlb" href="img/${p.id}_${i+1}.png?v=${VER}" download="${BR[br(p)][0].replace('®','')}_${p.id}_${i+1}.png">Download image${p.tiles.length>1?' '+(i+1):''}</a>`).join('')}</div>`:''}
+  ${p.tiles?`<div class="tiles">${p.tiles.map((x,i)=>tile(x,p.id,i)).join('')}</div><div class="dl">${p.tiles.map((x,i)=>x.live||p.isNew?`<button type="button" class="dlb gen" data-gen="${p.id}_${i+1}" data-name="${BR[br(p)][0].replace('®','')}_${p.id}_${i+1}.png">Download image${p.tiles.length>1?' '+(i+1):''}</button>`:`<a class="dlb" href="img/${p.id}_${i+1}.png?v=${VER}" download="${BR[br(p)][0].replace('®','')}_${p.id}_${i+1}.png">Download image${p.tiles.length>1?' '+(i+1):''}</a>`).join('')}</div>`:`<p class="src">No image yet. Open in studio to add one.</p>`}
   ${editing===p.id?`<textarea class="copy ed" id="ed-${p.id}">${esc(txt(p))}</textarea><div class="acts"><button data-save="${p.id}">Save copy</button><button class="sec" data-cancel="1">Cancel</button>${g.c!=null?`<button class="sec" data-reset="${p.id}">Back to original</button>`:''}</div>`:`<pre class="copy">${esc(txt(p))}</pre>`}
   ${g.at?`<span class="src">Last change by ${esc(g.by||'someone')}, ${esc(g.at)}${g.c!=null?' (copy edited)':''}</span>`:''}
   <span class="flag ${p.p?'p':''}">${p.p?'Sign off first: explains how CrowdtoLive® works. Check every app feature named is live':'News commentary: quick check of figures, then post'}</span>
   ${p.cc?`<span class="flag ${p.cc[0]==='pass'?'':'p'}">Compliance check (AI, ${p.cc[0]==='pass'?'pass':p.cc[0]==='fix'?'fixed':'hold'}): ${esc(p.cc[1])}</span>`:''}
   <label class="stl">Status <select data-st="${p.id}" ${ro?'disabled':''}>${STS.map(([v,l])=>`<option value="${v}" ${v===st?'selected':''}>${l}</option>`).join('')}</select></label>
   <label class="stl nt" for="nt-${p.id}">Notes for the team</label>${g.n&&!(p.id in drafts)?`<p class="note-saved">${esc(g.n)}</p>`:''}<textarea id="nt-${p.id}" data-note="${p.id}" rows="2" placeholder="${g.n?'Change the note':'e.g. change line 3, OK to post'}">${esc(p.id in drafts?drafts[p.id]:'')}</textarea><div class="acts"><button data-savenote="${p.id}">Save note</button>${g.n?`<button class="sec" data-clearnote="${p.id}">Clear note</button>`:''}</div>
-  ${p.src.length?`<div class="src">Sources: ${p.src.map(s=>`<a href="${S[s][1]}" target="_blank" rel="noopener">${esc(S[s][0])}</a>`).join(' · ')}</div>`:''}
-  <div class="acts"><button data-copy="${p.id}">Copy text</button>${editing===p.id?'':`<button class="sec" data-edit="${p.id}">Edit copy</button>`}</div>
+  ${(p.src||[]).length?`<div class="src">Sources: ${p.src.map(s=>`<a href="${S[s][1]}" target="_blank" rel="noopener">${esc(S[s][0])}</a>`).join(' · ')}</div>`:''}
+  <div class="acts"><button data-copy="${p.id}">Copy text</button>${editing===p.id?'':`<button class="sec" data-edit="${p.id}">Edit copy</button><button class="sec" data-studio="${p.id}">Open in studio</button><button class="del" data-del="${p.id}">Delete post</button>`}</div>
+  ${delAsk===p.id?`<div class="delask" role="alert">Delete this post for everyone? You can restore it from Deleted.<button class="yes" data-delyes="${p.id}">Delete</button><button class="no" data-delno="1">Keep it</button></div>`:''}
  </article>`}).join('');
- document.getElementById('prog').textContent=`${a} of ${P.length} signed off · ${n} posted`;
+ document.getElementById('prog').textContent=`${a} of ${L.length} signed off · ${n} posted`;
  document.getElementById('ro').hidden=!ro;
  document.getElementById('whoami').textContent=me()?`You are ${me()} · change`:'Tell us who you are';
 }
 const stamp=()=>{const d=new Date();return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
 function toast(m){const d=document.createElement('div');d.className='toast';d.setAttribute('role','alert');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}
-function pull(){if(editing||Object.keys(drafts).length||document.activeElement?.dataset?.note)return Promise.resolve();return fetch(STORE+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.ok)return;const all=(j.data&&j.data[COL])||{},pre=DAY+'_';RAW=all;ST.posts={};Object.keys(all).forEach(k=>{if(k.indexOf(pre)===0)ST.posts[k.slice(pre.length)]=all[k]});loaded=true;render()}).catch(()=>{})}
+function pull(){if(document.querySelector('.studio')||editing||Object.keys(drafts).length||document.activeElement?.dataset?.note)return Promise.resolve();return fetch(STORE+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.ok)return;const all=(j.data&&j.data[COL])||{},pre=DAY+'_';RAW=all;const im=(j.data&&j.data.newsimg)||{};IMG={};Object.keys(im).forEach(k=>{if(im[k]&&im[k].d)IMG[k]=im[k].d});ST.posts={};Object.keys(all).forEach(k=>{if(k.indexOf(pre)===0)ST.posts[k.slice(pre.length)]=all[k]});loaded=true;render()}).catch(()=>{})}
 function save(id,data,day){return fetch(STORE,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'set',col:COL,id:(day||DAY)+'_'+id,data,me:me(),key:key()})}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.message||j.error||'save failed');toast('Saved for everyone')}).catch(e=>{toast('Not saved: '+e.message+'. Check your connection and try again.');pull()})}
 function ask(){const w=document.createElement('div');w.className='who';const people=['Fofee','Anouar','SJ','Darcy','Alex','Pankaj','Louise'];w.innerHTML=`<div class="whoc" role="dialog" aria-modal="true" aria-labelledby="whoh"><h2 id="whoh">Who are you?</h2><p>So everyone can see who approved or changed a post. Asked once on this device.</p><div class="whog">${people.map(p=>`<button type="button" data-n="${p}">${p}</button>`).join('')}</div><form><label for="whoo">Someone else</label><input id="whoo" maxlength="30" placeholder="Your first name"><button>Go</button></form></div>`;document.body.appendChild(w);const pick=n=>{n=(n||'').trim();if(!n)return;try{localStorage.setItem('ctl-me',n)}catch(e){}w.remove();render();if(pending){const[a,b]=pending;pending=null;upd(a,b)}};w.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)pick(b.dataset.n)});w.querySelector('form').addEventListener('submit',e=>{e.preventDefault();pick(w.querySelector('input').value)})}
 const upd=(id,o)=>{if(!me()){pending=[id,o];ask();return}ST.posts[id]=Object.assign({},gs(id),o,{at:stamp(),by:me()});render();save(id,ST.posts[id])};
 document.addEventListener('click',e=>{
  if(e.target.id==='whoami'){ask();return}
+ if(e.target.id==='addpost'){studio(null);return}
+ if(e.target.id==='openstudio'){studio(live()[0]?live()[0].id:null);return}
+ const sb=e.target.closest('[data-studio]');if(sb){studio(sb.dataset.studio);return}
+ const dl=e.target.closest('[data-del]');if(dl){delAsk=dl.dataset.del;render();return}
+ if(e.target.closest('[data-delno]')){delAsk=null;render();return}
+ const dy=e.target.closest('[data-delyes]');if(dy){const id=dy.dataset.delyes;delAsk=null;upd(id,{del:true});toast('Post deleted. Restore it from Deleted.');return}
+ const rs=e.target.closest('[data-restore]');if(rs){upd(rs.dataset.restore,{del:false});return}
+ const gn=e.target.closest('[data-gen]');if(gn){const el=document.querySelector(`[data-png="${gn.dataset.gen}"]`);if(el)downloadTile(el,gn.dataset.name,gn);return}
  const v=e.target.closest('[data-view]');if(v){view=v.dataset.view;render();return}
  const yc=e.target.closest('[data-ycopy]');if(yc){const p=(YP||[]).find(x=>x.id===yc.dataset.ycopy);navigator.clipboard.writeText(ys(p.id).c??p.c).then(()=>{yc.textContent='Copied';setTimeout(()=>yc.textContent='Copy text',1500)}).catch(()=>{yc.textContent='Select the text to copy'});return}
  const b=e.target.closest('[data-f],[data-copy],[data-go],[data-edit],[data-save],[data-cancel],[data-reset],[data-savenote],[data-clearnote]');if(!b)return;
@@ -584,11 +629,68 @@ document.addEventListener('click',e=>{
  else if(b.dataset.cancel){editing=null;render()}
  else if(b.dataset.save){const id=b.dataset.save,v=document.getElementById('ed-'+id).value;editing=null;upd(id,{c:v})}
  else if(b.dataset.reset){const id=b.dataset.reset;editing=null;const g=Object.assign({},gs(id));delete g.c;upd(id,Object.assign(g,{c:undefined}))}
- else{const p=P.find(x=>x.id===b.dataset.copy);navigator.clipboard.writeText(txt(p)).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy text',1500)}).catch(()=>{b.textContent='Select the text to copy'})}
+ else{const p=findPost(b.dataset.copy);navigator.clipboard.writeText(txt(p)).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy text',1500)}).catch(()=>{b.textContent='Select the text to copy'})}
 });
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.yst){if(!me()){ask();return}const id=t.dataset.yst,d=Object.assign({},ys(id),{st:t.value,at:stamp(),by:me()});RAW[PREV_DAY+'_'+id]=d;render();save(id,d,PREV_DAY);return}if(t.dataset.st)upd(t.dataset.st,{st:t.value});});
 document.addEventListener('input',e=>{const id=e.target.dataset&&e.target.dataset.note;if(id){if(e.target.value)drafts[id]=e.target.value;else delete drafts[id]}});
 document.addEventListener('keydown',e=>{const id=e.target.dataset&&e.target.dataset.note;if(id&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();document.querySelector(`[data-savenote="${id}"]`)?.click()}});
+let H2C=null;
+function loadH2C(){return H2C||(H2C=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='vendor/html2canvas.min.js';sc.onload=()=>ok(window.html2canvas);sc.onerror=no;document.head.appendChild(sc)}))}
+function downloadTile(el,name,btn){const t0=btn?btn.textContent:'';if(btn)btn.textContent='Making image…';loadH2C().then(h=>h(el,{scale:1080/el.offsetWidth,backgroundColor:null,useCORS:true,logging:false,onclone:d=>{d.querySelectorAll('.tile').forEach(t=>{t.style.borderRadius='0';t.style.border='0'})}})).then(cv=>{const a=document.createElement('a');a.download=name;a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();if(btn)btn.textContent=t0}).catch(()=>{if(btn)btn.textContent=t0;toast('Could not make the image. Try again.')})}
+let LIB=null;fetch('img/photos/index.json?v='+VER).then(r=>r.ok?r.json():[]).then(j=>{LIB=j}).catch(()=>{LIB=[]});
+function shrink(file){return new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=no;fr.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{let w=640,q=.7,out='';for(let k=0;k<8;k++){const sc=Math.min(1,w/im.width),cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);out=cv.toDataURL('image/jpeg',q);if(out.length<43000)break;q-=.08;w-=60}out.length<43000?ok(out):no(new Error('too large'))};im.src=fr.result};fr.readAsDataURL(file)})}
+function studio(id){
+ const ex=id?findPost(id):null,g=ex?gs(ex.id):{},bt=ex?(ex.tiles&&ex.tiles[0])||baseTile(ex):{k:'',b:'',l:'',f:'A home you own, without owing anyone.',c:'',m:'m',img:''};
+ const S0={id:ex?ex.id:null,ch:ex?ex.ch:'li',d:ex?ex.d:DAYS[0],t:ex?ex.t:'12:00',h:ex?ex.h:'',fmt:ex?ex.fmt:'Text post with one image',c:ex?(g.c??ex.c):'',k:bt.k||'',b:bt.b||'',l:bt.l||'',f:bt.f||'',sty:/\bl\b/.test(bt.c||'')?'l':/\bg\b/.test(bt.c||'')?'g':'',shape:/\bs\b/.test(bt.c||'')?'s':'',img:bt.up?'':(bt.img||''),up:bt.up||'',upData:bt.up?IMG[bt.up]||'':'',m:bt.m||'m'};
+ const isStatic=ex&&!ex.isNew;
+ const w=document.createElement('div');w.className='studio';
+ const opts=live().map(p=>`<option value="${p.id}" ${ex&&p.id===ex.id?'selected':''}>${esc(BR[br(p)][0]+' '+C[p.ch][0]+' · '+p.d+' '+p.t+' · '+p.h.slice(0,50))}</option>`).join('');
+ w.innerHTML=`<div class="stc" role="dialog" aria-modal="true" aria-labelledby="sth"><div class="stf">
+  <h2 id="sth">Edit studio</h2><p class="hint">Changes save for everyone on today's board. The image preview updates as you type.</p>
+  <label>Post<select id="s_pick"><option value="">+ New post</option>${opts}</select></label>
+  <div class="row2"><label>Account and channel<select id="s_ch" ${isStatic?'disabled':''}>${CH_ORDER.map(k=>`<option value="${k}" ${k===S0.ch?'selected':''}>${BR[C[k][3]][0]} ${C[k][0]}</option>`).join('')}</select></label>
+  <label>Format<input id="s_fmt" value="${esc(S0.fmt)}"></label></div>
+  <div class="row2"><label>Day<select id="s_d" ${isStatic?'disabled':''}>${DAYS.map(d=>`<option ${d===S0.d?'selected':''}>${d}</option>`).join('')}</select></label><label>Time<input id="s_t" type="time" value="${esc(S0.t)}" ${isStatic?'disabled':''}></label></div>
+  <label>Title on the card<input id="s_h" value="${esc(S0.h)}" ${isStatic?'disabled':''} placeholder="e.g. Renters pay more than the mortgage"></label>
+  <label>Post text<textarea id="s_c" placeholder="Paste or write the post here">${esc(S0.c)}</textarea></label>
+  <fieldset><legend>Image</legend>
+   <label>Small label at the top<input id="s_k" value="${esc(S0.k)}" placeholder="e.g. Rightmove, 14 Dec"></label>
+   <label>Big line<input id="s_b" value="${esc(S0.b)}" placeholder="Wrap one word in &lt;u&gt;&lt;/u&gt; for the green highlight"><span class="hint">Tip: &lt;u&gt;word&lt;/u&gt; gives one word the green highlight.</span></label>
+   <label>Line under it<input id="s_l" value="${esc(S0.l)}"></label>
+   <label>Footer<input id="s_f" value="${esc(S0.f)}"></label>
+   <div class="row2"><label>Colour (no photo)<select id="s_sty"><option value="">Navy</option><option value="l" ${S0.sty==='l'?'selected':''}>Light</option><option value="g" ${S0.sty==='g'?'selected':''}>Green</option></select></label>
+   <label>Shape<select id="s_shape"><option value="">Feed 4:5</option><option value="s" ${S0.shape==='s'?'selected':''}>Story or TikTok 9:16</option></select></label></div>
+   <span class="hint">Photo: pick one, upload your own, or none.</span>
+   <div class="lib" id="s_lib"></div>
+   <label>Upload your own photo<input id="s_up" type="file" accept="image/*"></label>
+  </fieldset></div>
+  <div class="stp"><span class="hint">Preview</span><div id="s_prev"></div><button type="button" class="dlb gen" id="s_dl">Download this image</button></div>
+  <div class="stacts"><button type="button" class="sec" id="s_close">Close</button>${ex?`<button type="button" class="sec" id="s_reset">Undo all my studio changes</button>`:''}<button type="button" class="nv" id="s_save">Save for everyone</button></div></div>`;
+ document.body.appendChild(w);
+ const $=x=>w.querySelector('#'+x);
+ const cur=()=>({k:$('s_k').value,b:$('s_b').value,l:$('s_l').value,f:$('s_f').value,c:[S0.sty,S0.shape].filter(Boolean).join(' ')+((S0.img||S0.upData)?' ph':''),m:S0.m||'m',img:S0.upData?'':S0.img,up:S0.upData?'__prev':''});
+ const prev=()=>{const x=cur();if(S0.upData)IMG.__prev=S0.upData;$('s_prev').innerHTML=tileIn(x,'studio',0)};
+ const libDraw=()=>{$('s_lib').innerHTML=`<button type="button" class="none" data-ph="" aria-pressed="${!S0.img&&!S0.upData}">No photo</button>`+(S0.upData?`<button type="button" data-ph="__up" aria-pressed="true" style="background-image:url(${S0.upData})" aria-label="Your uploaded photo"></button>`:'')+(LIB||[]).slice().reverse().map(f=>`<button type="button" data-ph="${esc(f)}" aria-pressed="${S0.img===f&&!S0.upData}" style="background-image:url(img/photos/${encodeURI(f)})" aria-label="${esc(f)}"></button>`).join('')};
+ libDraw();prev();
+ w.addEventListener('input',e=>{if(e.target.id==='s_sty')S0.sty=e.target.value;if(e.target.id==='s_shape')S0.shape=e.target.value;prev()});
+ w.addEventListener('change',e=>{if(e.target.id==='s_sty'){S0.sty=e.target.value;prev()}if(e.target.id==='s_shape'){S0.shape=e.target.value;prev()}
+  if(e.target.id==='s_pick'){w.remove();studio(e.target.value||null)}
+  if(e.target.id==='s_up'&&e.target.files[0]){shrink(e.target.files[0]).then(d=>{S0.upData=d;S0.up='';S0.img='';libDraw();prev()}).catch(()=>toast('That photo is too large to use. Try a smaller one.'))}});
+ w.addEventListener('click',e=>{const ph=e.target.closest('[data-ph]');if(ph){const v=ph.dataset.ph;if(v!=='__up'){S0.img=v;S0.upData='';S0.up=''}libDraw();prev();return}
+  if(e.target.id==='s_close'||e.target===w){w.remove();render();return}
+  if(e.target.id==='s_dl'){const el=$('s_prev').querySelector('.tile');downloadTile(el,(BR[C[$('s_ch').value][3]][0].replace('®',''))+'_'+(S0.id||'new')+'.png',e.target);return}
+  if(e.target.id==='s_reset'){const g2=Object.assign({},gs(S0.id));delete g2.tile;delete g2.c;w.remove();if(ex.isNew){toast('This post was added by the team. Delete it from its card if it is not needed.');return}ST.posts[S0.id]=g2;upd(S0.id,{c:undefined,tile:undefined});return}
+  if(e.target.id==='s_save'){if(!me()){ask();return}
+   const t=cur();delete t.up;if(t.img==='')delete t.img;t.c=t.c.replace(/\s*\bph\b/,'').trim();
+   const go=up=>{if(up)t.up=up;const c=$('s_c').value;
+    if(S0.id&&!ex.isNew){const o={tile:t};if(c!==ex.c)o.c=c;w.remove();upd(S0.id,o);return}
+    const h=$('s_h').value.trim()||'New post';const custom={ch:$('s_ch').value,d:$('s_d').value,t:$('s_t').value||'12:00',h,fmt:$('s_fmt').value};
+    const nid=S0.id||('x'+Date.now().toString(36));w.remove();upd(nid,{custom,c,tile:t});if(!S0.id){view='today';f='all';setTimeout(()=>document.getElementById(nid)?.scrollIntoView({behavior:'smooth'}),300)}};
+   if(S0.upData&&!S0.up){const uid=DAY+'_u'+Date.now().toString(36);fetch(STORE,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'set',col:'newsimg',id:uid,data:{d:S0.upData},me:me(),key:key()})}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.message||j.error||'');IMG[uid]=S0.upData;go(uid)}).catch(err=>toast('Photo not saved: '+err.message+'. Try a smaller photo.'))}
+   else go(S0.up||'')}});
+ w.addEventListener('keydown',e=>{if(e.key==='Escape'){w.remove();render()}});
+ setTimeout(()=>$('s_c').focus(),50);
+}
 render();pull().then(()=>{if(!me())ask()});setInterval(()=>{if(!document.hidden)pull()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
 }
