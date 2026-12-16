@@ -1,9 +1,88 @@
-{"date":"2026-12-16","kind":"mentions","note":"Evening scan. Searched Bayuti, CrowdtoLive®, Elite Capital and Management Services, Amana, Wakala, Namyia and Taddart by Bayuti, store listings, Trustpilot, directories and forums. Six new items, two need action. No new Trustpilot reviews, forum or Reddit posts naming us showed up. CrowdtoLive® and ECMS searches still return unrelated firms.",
-"items":[
-{"title":"Shariah certificate register: Bayuti Home certificate shown as expired, main certificate ends 23 December","source":"Islamic Finance Advisory register","date":"2026-12-16","url":"https://ifadvisory.org/certification/register/bayuti","sentiment":"risk","summary":"The certifier's public register lists Elite Capital and Management Services with an overall status of Mixed. The Bayuti certificate is active but expires on 23 December 2026. The Bayuti Home certificate is shown as expired on 14 September 2026 with review pending.","action":"Today: ask SJ to confirm with Islamic Finance Advisory that both renewals are in hand before 23 December and that the register is updated. Until Bayuti Home shows as certified again, hold any Shariah certified claims about Bayuti Home in posts and ads."},
-{"title":"Other Finance review flags a Wakala fee mismatch, narrow FCA permissions and an expired certificate","source":"otherfinance.co.uk","date":"2026-10","url":"https://otherfinance.co.uk/directory/bayuti","sentiment":"risk","summary":"An independent platform review (checked October 2026) says our FAQ states Wakala has no fees while the investor terms add a 1.5% yearly fee on Plus and Prime after lock in. It also says the FCA register limits our permissions to venture capital business, notes accumulated losses in the accounts, the expired Bayuti Home certificate, and reports Amana closing to new investment on 21 October 2026. It gives the right £50 minimum and the Wakala target rates.","action":"Ask SJ to check the Wakala FAQ against the investor terms and fix whichever is wrong, and to confirm the FCA wording on the site and in the apps matches our register permissions. Check the Amana status is the same everywhere (the App Store version notes still mention Amana Flex). Then send the directory any corrections."},
-{"title":"Google Play UK listing now says from £50","source":"Google Play (UK English)","date":"2026-12-07","url":"https://play.google.com/store/apps/details?id=com.workable.bayuti&hl=en_GB","sentiment":"neutral","summary":"Change since this morning: the UK English listing, updated 7 December, now gives £50 to invest and a 5% deposit to buy, says returns are not guaranteed and capital is at risk. Rating about 4 from around 28 reviews. Recent reviews praise ease of use and staff.","action":"Open the US English version of the listing (flagged this morning with £500) on a phone to confirm it shows the same copy, then close the morning risk."},
-{"title":"Halal Investing EU directory lists Bayuti correctly","source":"halalinvesting.eu","date":"2026-10-20","url":"https://www.halalinvesting.eu/halal-investment-platforms","sentiment":"neutral","summary":"The directory describes Bayuti as a UK Shariah compliant property app with fractional shares from £50, CrowdtoLive® co ownership and a deposit builder, tagged scholar certified and FCA regulated.","action":"No change needed now. If the certificate renewal slips, ask them to update the scholar certified tag."},
-{"title":"PitchBook profile uses old name and description","source":"PitchBook","date":"2026-12","url":"https://pitchbook.com/profiles/company/469686-61","sentiment":"neutral","summary":"The profile is under Elite Capital and Management Services, formerly Elite Crowdfunding, founded 2016 in London, with 15 staff and about $4.25M raised. It calls us a property crowdfunding platform and does not mention CrowdtoLive® or the current products.","action":"Claim the profile and update the description, products and trading name Bayuti."},
-{"title":"IFN Investor feature on Bayuti and Shariah tokenisation","source":"IFN Investor","date":"2025-11-21","url":"https://ifninvestor.com/bayuti-sees-value-creation-with-real-estate-shariah-tokenization/","sentiment":"neutral","summary":"An older trade press piece (behind a paywall) presents Bayuti as a UK Shariah investment company aiming to reduce reliance on conventional mortgages, with a tokenisation angle.","action":"Check the full text says nothing out of date about products; if it is accurate, it can go on the press page."}
-]}
+{
+ "date": "2026-12-16",
+ "kind": "mentions",
+ "note": "Evening scan. Searched Bayuti, CrowdtoLive®, Elite Capital and Management Services, Amana, Wakala, Namyia and Taddart by Bayuti, store listings, Trustpilot, directories and forums. Six new items, two need action. No new Trustpilot reviews, forum or Reddit posts naming us showed up. CrowdtoLive® and ECMS searches still return unrelated firms. Follow up check of Glassdoor, Indeed and LinkedIn: three more items, one risk. LinkedIn company page, posts and articles could not be read (LinkedIn blocks the web tools), so LinkedIn was seen only through search results, which showed staff profiles and nothing new about us. Glassdoor search results for Bayuti are mostly Bayut, the Dubai property portal, which is unrelated.",
+ "items": [
+  {
+   "title": "Shariah certificate register: Bayuti Home certificate shown as expired, main certificate ends 23 December",
+   "source": "Islamic Finance Advisory register",
+   "date": "2026-12-16",
+   "url": "https://ifadvisory.org/certification/register/bayuti",
+   "sentiment": "risk",
+   "summary": "The certifier's public register lists Elite Capital and Management Services with an overall status of Mixed. The Bayuti certificate is active but expires on 23 December 2026. The Bayuti Home certificate is shown as expired on 14 September 2026 with review pending.",
+   "action": "Today: ask SJ to confirm with Islamic Finance Advisory that both renewals are in hand before 23 December and that the register is updated. Until Bayuti Home shows as certified again, hold any Shariah certified claims about Bayuti Home in posts and ads."
+  },
+  {
+   "title": "Other Finance review flags a Wakala fee mismatch, narrow FCA permissions and an expired certificate",
+   "source": "otherfinance.co.uk",
+   "date": "2026-10",
+   "url": "https://otherfinance.co.uk/directory/bayuti",
+   "sentiment": "risk",
+   "summary": "An independent platform review (checked October 2026) says our FAQ states Wakala has no fees while the investor terms add a 1.5% yearly fee on Plus and Prime after lock in. It also says the FCA register limits our permissions to venture capital business, notes accumulated losses in the accounts, the expired Bayuti Home certificate, and reports Amana closing to new investment on 21 October 2026. It gives the right £50 minimum and the Wakala target rates.",
+   "action": "Ask SJ to check the Wakala FAQ against the investor terms and fix whichever is wrong, and to confirm the FCA wording on the site and in the apps matches our register permissions. Check the Amana status is the same everywhere (the App Store version notes still mention Amana Flex). Then send the directory any corrections."
+  },
+  {
+   "title": "Google Play UK listing now says from £50",
+   "source": "Google Play (UK English)",
+   "date": "2026-12-07",
+   "url": "https://play.google.com/store/apps/details?id=com.workable.bayuti&hl=en_GB",
+   "sentiment": "neutral",
+   "summary": "Change since this morning: the UK English listing, updated 7 December, now gives £50 to invest and a 5% deposit to buy, says returns are not guaranteed and capital is at risk. Rating about 4 from around 28 reviews. Recent reviews praise ease of use and staff.",
+   "action": "Open the US English version of the listing (flagged this morning with £500) on a phone to confirm it shows the same copy, then close the morning risk."
+  },
+  {
+   "title": "Halal Investing EU directory lists Bayuti correctly",
+   "source": "halalinvesting.eu",
+   "date": "2026-10-20",
+   "url": "https://www.halalinvesting.eu/halal-investment-platforms",
+   "sentiment": "neutral",
+   "summary": "The directory describes Bayuti as a UK Shariah compliant property app with fractional shares from £50, CrowdtoLive® co ownership and a deposit builder, tagged scholar certified and FCA regulated.",
+   "action": "No change needed now. If the certificate renewal slips, ask them to update the scholar certified tag."
+  },
+  {
+   "title": "PitchBook profile uses old name and description",
+   "source": "PitchBook",
+   "date": "2026-12",
+   "url": "https://pitchbook.com/profiles/company/469686-61",
+   "sentiment": "neutral",
+   "summary": "The profile is under Elite Capital and Management Services, formerly Elite Crowdfunding, founded 2016 in London, with 15 staff and about $4.25M raised. It calls us a property crowdfunding platform and does not mention CrowdtoLive® or the current products.",
+   "action": "Claim the profile and update the description, products and trading name Bayuti."
+  },
+  {
+   "title": "IFN Investor feature on Bayuti and Shariah tokenisation",
+   "source": "IFN Investor",
+   "date": "2025-11-21",
+   "url": "https://ifninvestor.com/bayuti-sees-value-creation-with-real-estate-shariah-tokenization/",
+   "sentiment": "neutral",
+   "summary": "An older trade press piece (behind a paywall) presents Bayuti as a UK Shariah investment company aiming to reduce reliance on conventional mortgages, with a tokenisation angle.",
+   "action": "Check the full text says nothing out of date about products; if it is accurate, it can go on the press page."
+  },
+  {
+   "title": "Expired Glassdoor job ad still public, calls Amana savings earning 5% paid monthly",
+   "source": "Glassdoor (Full Stack Developer listing)",
+   "date": "2026-08-10",
+   "url": "https://www.glassdoor.co.uk/job-listing/full-stack-developer-bayuti-JV_IC2671300_KO0,20_KE21,27.htm?jl=1010226480231",
+   "sentiment": "risk",
+   "summary": "A developer job ad from August, now closed to applications but still visible, describes Amana as savings from £50 that earn 5% paid monthly, with no risk warning and no regulation wording. It also lists the Readiness Score, Finder and the giving loop.",
+   "action": "Ask whoever runs hiring to take the ad down through the Glassdoor employer account or the job board it was posted from, and fix the job ad template before the next role goes out: never call Amana savings, no return figures, add the capital at risk line, and check Amana's current status. Tell SJ."
+  },
+  {
+   "title": "Glassdoor sales consultant ad describes home buying from a 5% deposit",
+   "source": "Glassdoor (Property Sales Consultant listing)",
+   "date": "2026-10",
+   "url": "https://www.glassdoor.co.uk/job-listing/property-sales-consultant-bayuti-JV_KO0,25_KE26,32.htm?jl=1010289375699",
+   "sentiment": "neutral",
+   "summary": "The ad describes buying a home in England with no mortgage, debt or interest, from a 5% deposit, paying rent only on the share you do not own, and says Elite Capital and Management Services is authorised and regulated by the FCA. It offers a £30k base plus commission and promotes earnings of more than £40k extra on target. There is no Bayuti rating or review on Glassdoor.",
+   "action": "Check the FCA sentence matches the register wording SJ signs off (see the Other Finance item). Claim the Glassdoor employer profile so the company has its own page, separate from Bayut."
+  },
+  {
+   "title": "Indeed company page for Bayuti is empty",
+   "source": "Indeed UK",
+   "date": "2026-12-16",
+   "url": "https://uk.indeed.com/cmp/Bayuti",
+   "sentiment": "neutral",
+   "summary": "The page exists but has no description, no reviews and no jobs.",
+   "action": "Claim the page and add the approved company description, so candidates and customers who search us find accurate copy."
+  }
+ ]
+}
