@@ -63,49 +63,69 @@
 .rv-sum{position:sticky;top:0;z-index:5;background:#000F96;color:#fff;border-radius:14px;padding:12px 16px;margin:18px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .rv-sum b{color:#2BE08F}.rv-sum .f{display:flex;gap:6px}.rv-sum .f button{background:#1A2BB8;color:#fff;padding:8px 14px}.rv-sum .f button.on{background:#2BE08F;color:#000F96}
 .rv-me{font-size:13px;color:#C9CEFF}.rv-me a{color:#fff;cursor:pointer;text-decoration:underline}
-.rv-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#9B1C10;color:#fff;font:700 15px/1.4 system-ui,sans-serif;padding:12px 18px;border-radius:12px;z-index:99}
+.rv-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;width:100%}.rv-sum{flex-direction:column;align-items:stretch}.rv-pick{display:grid;gap:8px;font-size:14px}.rv-pick div{display:flex;flex-wrap:wrap;gap:6px}.rv-pick button{background:#fff;color:#000F96;padding:8px 14px}.rv-other{display:flex;gap:6px}.rv-other input{border:0;border-radius:999px;padding:8px 12px;font-size:14px;width:150px}.rv-st{font-size:13px;color:#2BE08F;min-height:0}.rv-st:empty{display:none}.rv-st.bad{color:#fff;background:#9B1C10;border-radius:10px;padding:8px 12px}.rv-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#9B1C10;color:#fff;font:700 15px/1.4 system-ui,sans-serif;padding:12px 18px;border-radius:12px;z-index:99}
 </style>
 <script>
 (function(){
 var STORE='https://script.google.com/macros/s/AKfycbwp6Wj4OUJUKb7ujMp9NoaxSN4EpbG3rJcUoOoFMO3HmbmlRGQqlToFV0IIbyo3E9m7pg/exec';
-var A='cioapprove', C='ciocomment', data={}, filter='all';
+var A='cioapprove', C='ciocomment', data={}, filter='all', status='', statusBad=false, picking=false, pending={};
+var PEOPLE=['Fofee','SJ','Anouar','Naveed','Omar','Ridhima','Alex','Louise','Darcy'];
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v);}catch(e){return ''}}
-function me(){return ls('ctl-me')}
+var memName='';function me(){return ls('ctl-me')||memName}
+function setMe(n){memName=n;ls('ctl-me',n);picking=false;render()}
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function when(t){try{return new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
-function toast(m){var d=document.createElement('div');d.className='rv-toast';d.setAttribute('role','alert');d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},6000)}
-function ask(){var n=prompt('Your name, so everyone can see who approved or commented (for example SJ or Fofee):',me());if(n&&n.trim()){ls('ctl-me',n.trim());render();return true}return false}
-function pull(){return fetch(STORE+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){data=j.data||{};render()}}).catch(function(){})}
-function post(b){b.me=me();b.key=ls('ctl-key');return fetch(STORE,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.message||j.error||'save failed');setTimeout(pull,300);return j})}
+function say(m,bad){status=m;statusBad=!!bad;var el=document.querySelector('.rv-st');if(el){el.textContent=m;el.className='rv-st'+(bad?' bad':'')}}
+function pull(){return fetch(STORE+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){data=j.data||{};Object.keys(pending).forEach(function(k){var p=pending[k];(data[p.col]=data[p.col]||{});if(p.d===null)delete data[p.col][p.id];else if(!data[p.col][p.id])data[p.col][p.id]=p.d});render();return true}throw new Error('read failed')})}
+function inStore(col,id,d){var c=data[col]||{};return d===null?!c[id]:!!c[id]&&JSON.stringify(c[id])===JSON.stringify(d)}
+function save(col,id,d){
+  var key=col+'/'+id;pending[key]={col:col,id:id,d:d};say('Saving…');
+  var body=JSON.stringify({op:d===null?'delete':'set',col:col,id:id,data:d||{},me:me(),key:ls('ctl-key')});
+  var opts={method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body};
+  var check=function(){return pull().then(function(){if(inStore(col,id,d)){delete pending[key];say('Saved '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}));return}throw new Error('not in storage')})};
+  return fetch(STORE,opts).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.message||j.error||'refused');return check()})
+   .catch(function(e1){
+     if(/not allowed|refused|bad collection|too large/.test(String(e1&&e1.message)))throw e1;
+     return fetch(STORE,Object.assign({mode:'no-cors'},opts)).then(function(){return new Promise(function(r){setTimeout(r,1500)})}).then(check);
+   })
+   .catch(function(e){delete pending[key];say('Not saved: '+(e&&e.message||'no connection')+'. Your text is kept below; try again or send Fofee a screenshot.',true);pull().catch(function(){})});
+}
 function setLocal(col,id,d){(data[col]=data[col]||{});if(d===null)delete data[col][id];else data[col][id]=d;render()}
-function fail(e){toast('Not saved: '+(e&&e.message||'check your connection')+'. Try again.');pull()}
 var secs=[].slice.call(document.querySelectorAll('main section')).map(function(s){var c=s.querySelector('code');var id=c?c.textContent.trim():'';var box=document.createElement('div');box.className='rv';box.dataset.id=id;s.appendChild(box);return {s:s,id:id,box:box}}).filter(function(x){return x.id});
 var sum=document.createElement('div');sum.className='rv-sum';var h=document.querySelector('main ol');h.parentNode.insertBefore(sum,h.nextSibling);
+var keep={};
 function render(){
   var ap=data[A]||{},cm=data[C]||{},n=0;
   secs.forEach(function(x){
     var a=ap[x.id]||{},on=!!a.approved;if(on)n++;
     var list=Object.keys(cm).map(function(k){var c=cm[k];return c&&c.email===x.id?Object.assign({k:k},c):null}).filter(Boolean).sort(function(p,q){return p.at<q.at?-1:1});
-    var focused=document.activeElement&&x.box.contains(document.activeElement)&&document.activeElement.tagName==='TEXTAREA';
-    var draft=focused?document.activeElement.value:(x.box.querySelector('textarea')||{}).value||'';
+    var ta0=x.box.querySelector('textarea');if(ta0)keep[x.id]=ta0.value;
+    var focused=ta0&&document.activeElement===ta0;
     x.box.innerHTML='<div class="rv-top"><label class="rv-ok'+(on?' on':'')+'"><input type="checkbox"'+(on?' checked':'')+'> Approved by SJ</label><span class="rv-meta">'+(on?'Ticked by '+esc(a.by)+', '+when(a.at):'Waiting for SJ')+'</span></div>'+
       '<div class="rv-list">'+list.map(function(c){return '<div class="rv-c"><b>'+esc(c.who)+'</b><small>'+when(c.at)+'</small>'+(c.who===me()?'<button type="button" data-del="'+c.k+'">Delete</button>':'')+'<br>'+esc(c.text).replace(/\n/g,'<br>')+'</div>'}).join('')+'</div>'+
       '<div class="rv-form"><textarea aria-label="Comment on '+x.id+'" placeholder="Add a comment on '+x.id+'"></textarea><button type="button" data-add>Comment</button></div>';
-    var ta=x.box.querySelector('textarea');ta.value=draft;if(focused){ta.focus();ta.setSelectionRange(draft.length,draft.length)}
+    var ta=x.box.querySelector('textarea');ta.value=keep[x.id]||'';if(focused){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}
     x.s.hidden=(filter==='wait'&&on)||(filter==='ok'&&!on);
   });
-  sum.innerHTML='<div><b>'+n+' of '+secs.length+'</b> approved by SJ <span class="rv-me">· You are '+(me()?esc(me())+' (<a data-who>change</a>)':'<a data-who>not set</a>')+'</span></div><div class="f"><button type="button" data-f="all" class="'+(filter==='all'?'on':'')+'">All</button><button type="button" data-f="wait" class="'+(filter==='wait'?'on':'')+'">Waiting for SJ</button><button type="button" data-f="ok" class="'+(filter==='ok'?'on':'')+'">Approved</button></div>';
+  var who=me();
+  sum.innerHTML='<div class="rv-row"><div><b>'+n+' of '+secs.length+'</b> approved by SJ <span class="rv-me">· '+(who?'You are '+esc(who)+' (<a data-who>change</a>)':'<a data-who>Tell us who you are</a>')+'</span></div><div class="f"><button type="button" data-f="all" class="'+(filter==='all'?'on':'')+'">All</button><button type="button" data-f="wait" class="'+(filter==='wait'?'on':'')+'">Waiting for SJ</button><button type="button" data-f="ok" class="'+(filter==='ok'?'on':'')+'">Approved</button></div></div>'+
+   ((picking||!who)?'<div class="rv-pick"><span>Who are you? Pick your name so everyone sees who approved or commented:</span><div>'+PEOPLE.map(function(p){return '<button type="button" data-name="'+p+'">'+p+'</button>'}).join('')+'<form class="rv-other"><input aria-label="Another name" placeholder="Another name"><button type="submit">OK</button></form></div></div>':'')+
+   '<div class="rv-st'+(statusBad?' bad':'')+'" role="status">'+esc(status)+'</div>';
 }
-document.addEventListener('change',function(e){var cb=e.target.closest('.rv-ok input');if(!cb)return;var id=cb.closest('.rv').dataset.id;if(!me()&&!ask()){cb.checked=!cb.checked;return}
-  var d=cb.checked?{approved:true,by:me(),at:new Date().toISOString()}:{approved:false,by:me(),at:new Date().toISOString()};setLocal(A,id,d);post({op:'set',col:A,id:id,data:d}).catch(fail)});
+function needName(){if(me())return false;picking=true;render();sum.scrollIntoView({block:'start'});say('Pick your name at the top first, then press Comment again.',true);return true}
+document.addEventListener('change',function(e){var cb=e.target.closest('.rv-ok input');if(!cb)return;var id=cb.closest('.rv').dataset.id;if(needName()){cb.checked=!cb.checked;return}
+  var d={approved:cb.checked,by:me(),at:new Date().toISOString()};setLocal(A,id,d);save(A,id,d)});
+document.addEventListener('submit',function(e){var f=e.target.closest('.rv-other');if(!f)return;e.preventDefault();var v=f.querySelector('input').value.trim();if(v)setMe(v)});
 document.addEventListener('click',function(e){
-  if(e.target.closest('[data-who]')){ask();return}
+  var nm=e.target.closest('[data-name]');if(nm){setMe(nm.dataset.name);say('Thanks '+nm.dataset.name+'. You can comment now.');return}
+  if(e.target.closest('[data-who]')){picking=true;render();return}
   var f=e.target.closest('.rv-sum [data-f]');if(f){filter=f.dataset.f;render();return}
-  var add=e.target.closest('[data-add]');if(add){var box=add.closest('.rv'),ta=box.querySelector('textarea'),t=ta.value.trim();if(!t)return;if(!me()&&!ask())return;
-    var id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),d={email:box.dataset.id,who:me(),at:new Date().toISOString(),text:t};ta.value='';setLocal(C,id,d);post({op:'set',col:C,id:id,data:d}).catch(fail);return}
-  var del=e.target.closest('[data-del]');if(del){var k=del.dataset.del;setLocal(C,k,null);post({op:'delete',col:C,id:k}).catch(fail)}
+  var add=e.target.closest('[data-add]');if(add){var box=add.closest('.rv'),ta=box.querySelector('textarea'),t=ta.value.trim();if(!t){ta.focus();return}if(needName())return;
+    var id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),d={email:box.dataset.id,who:me(),at:new Date().toISOString(),text:t};ta.value='';keep[box.dataset.id]='';setLocal(C,id,d);save(C,id,d);return}
+  var del=e.target.closest('[data-del]');if(del){var k=del.dataset.del;setLocal(C,k,null);save(C,k,null)}
 });
-render();pull();setInterval(function(){if(!document.hidden&&!(document.activeElement&&document.activeElement.tagName==='TEXTAREA'))pull()},20000);
+render();pull().catch(function(){say('Could not load the approvals and comments. Check your connection and reload.',true)});
+setInterval(function(){if(!document.hidden&&!(document.activeElement&&document.activeElement.tagName==='TEXTAREA'))pull().catch(function(){})},20000);
 })();
 </script>
 </body></html>
