@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bayuti listening</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a newsroom wire desk, quick to scan
+   IDEA: two wires, what people say about buying a home and what they say about us
+   PICTURE: the alert counts as big badges, then the cards
+   COLOUR and TYPE: Bayuti navy #000F96, green #00A569, amber for risks; Manrope
+   LAYOUT: header band with tabs, day picker, two views */
+:root{color-scheme:light dark;--bg:light-dark(#F0F1FA,#070B33);--card:light-dark(#fff,#0E1450);--ink:light-dark(#1A1A2E,#EEF0FF);--mute:light-dark(#555a75,#AEB3D8);--line:light-dark(#dcdff0,#232B78);--navy:#000F96;--green:#00A569}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+button,select{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--navy);color:#fff;background-image:radial-gradient(900px 300px at 85% -10%,rgba(61,107,255,.55),transparent 70%)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.tabs a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:12px;border:1px solid rgba(255,255,255,.28);color:#fff;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}.tabs a[aria-current=page]{background:#00A569;border-color:#00A569}
+.top h1{font-size:clamp(30px,4.5vw,46px);font-weight:800}
+.sub{color:#C9D2FF;max-width:70ch;margin:10px 0 0}
+.badges{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.badge{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:12px 18px;min-width:150px}
+.badge b{display:block;font-size:34px;font-weight:800;line-height:1}.badge span{font-size:14px;color:#C9D2FF}.badge.r b{color:#FFCB7A}.badge.g b{color:#5CF0B0}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.ctrl select{min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;padding:0 12px}
+.ctrl select option{color:#1A1A2E}
+.vw{display:flex;gap:8px;flex-wrap:wrap}.vw button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:800;cursor:pointer}.vw button[aria-pressed=true]{background:#fff;color:#000F96}
+</style>
+<header class="band top"><div class="wrap">
+  <nav class="tabs" aria-label="Boards"><a href="../">News board</a><a href="./" aria-current="page">Listening</a><a href="../linkedin/">LinkedIn library</a></nav>
+  <h1>What people are saying, and what they say about us</h1>
+  <p class="sub">Two alerts run every day. Conversations: what people write about buying a home, deposits and halal home finance, turned into story ideas for Bayuti and CrowdtoLive®. Mentions: anything written about Bayuti, CrowdtoLive®, ECMS and our investing products, with what to do about it.</p>
+  <div class="badges" id="badges"></div>
+  <div class="ctrl"><div class="vw" id="vw" role="group" aria-label="View"></div><label style="display:flex;gap:8px;align-items:center;font-weight:700">Day <select id="day"></select></label></div>
+</div></header>
+
+<style>
+.note{color:var(--mute);font-size:14px;margin:0 0 14px;max-width:85ch}
+h2{font-size:clamp(22px,3vw,30px);font-weight:800;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px;margin-bottom:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card.risk{border-left:6px solid #F5B400}.card.positive{border-left:6px solid var(--green)}.card.neutral{border-left:6px solid var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:700;color:var(--mute)}
+.pill{padding:2px 10px;border-radius:99px;background:light-dark(#EEF0FA,#1A2270);color:var(--ink);white-space:nowrap}
+.pill.risk{background:#FFF1DC;color:#8A4B00}.pill.positive{background:#E7F8F0;color:#0B6B47}
+.card h3{font-size:18px;font-weight:800}.card p{margin:0;font-size:15px}
+.angle{font-weight:700;color:light-dark(#000F96,#9FB4FF)}
+.act{background:light-dark(#FFF8E6,#2A2207);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600}
+.card a.src{font-size:13px;color:var(--mute)}
+.idea{border-left:6px solid var(--navy)}.idea.c{border-left-color:var(--green)}
+.acct{display:inline-flex;align-self:flex-start;color:#fff;border-radius:8px;padding:4px 10px;font-weight:800;font-size:14px}
+.copy{align-self:flex-start;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--green);color:#fff;font-weight:800;cursor:pointer}
+.empty{color:var(--mute)}
+.howto{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:15px}
+.howto ol{margin:8px 0 0;padding-left:20px}
+</style>
+<main class="band"><div class="wrap" id="main"><p class="empty">Loading the latest alerts…</p></div></main>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^https:\/\//.test(u||'')?u:'';
+let files=[],day='',view='conv',D={};
+const main=document.getElementById('main');
+function days(){return [...new Set(files.map(f=>f.slice(0,10)))].sort().reverse()}
+function load(d){const want=files.filter(f=>f.startsWith(d));return Promise.all(want.map(f=>fetch('data/'+f+'?v='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null))).then(arr=>{D={};arr.forEach(j=>{if(!j)return;const k=j.kind==='mentions'?'ment':'conv';if(D[k]){D[k].items=D[k].items.concat(j.items||[]);D[k].ideas=(D[k].ideas||[]).concat(j.ideas||[])}else D[k]=j});render()})}
+function badges(){const c=D.conv||{items:[],ideas:[]},m=D.ment||{items:[]};const risks=m.items.filter(i=>i.sentiment==='risk').length,pos=m.items.filter(i=>i.sentiment==='positive').length;
+ document.getElementById('badges').innerHTML=`<div class="badge"><b>${c.items.length}</b><span>conversations found</span></div><div class="badge g"><b>${(c.ideas||[]).length}</b><span>story ideas</span></div><div class="badge"><b>${m.items.length}</b><span>mentions of us</span></div><div class="badge r"><b>${risks}</b><span>need action</span></div><div class="badge g"><b>${pos}</b><span>positive</span></div>`;
+ document.getElementById('vw').innerHTML=[['conv','Conversations and story ideas'],['ment','Mentions of us']].map(([k,l])=>`<button data-v="${k}" aria-pressed="${view===k}">${l}</button>`).join('')}
+function render(){badges();
+ if(view==='conv'){const c=D.conv;if(!c){main.innerHTML='<p class="empty">No conversation scan for this day.</p>'+howto();return}
+  main.innerHTML=`<h2>Story ideas</h2><p class="note">${esc(c.note||'')} Ideas are paraphrased: never copy people's words or name them, and send product claims to Anouar, then SJ.</p><div class="grid">${(c.ideas||[]).map((x,i)=>{const isC=/crowd/i.test(x.account);return `<article class="card idea ${isC?'c':''}"><span class="acct" style="background:${isC?'#00A569':'#000F96'}">${esc(x.account)} ${esc(x.channel)}</span><h3>${esc(x.hook)}</h3><p>${esc(x.story)}</p>${(x.from||[]).map(u=>safe(u)?`<a class="src" href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname)}</a>`:'').join(' ')}<button class="copy" data-copy="${i}">Copy idea</button></article>`}).join('')||'<p class="empty">No ideas today.</p>'}</div>
+  <h2>What people are saying</h2><div class="grid">${c.items.map(x=>`<article class="card"><div class="meta"><span class="pill">${esc(x.theme)}</span><span>${esc(x.source)}</span><span>${esc(x.date)}</span></div><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p>${x.angle?`<p class="angle">Angle: ${esc(x.angle)}</p>`:''}${safe(x.url)?`<a class="src" href="${esc(x.url)}" target="_blank" rel="noopener">Open the source</a>`:''}</article>`).join('')||'<p class="empty">Nothing new found.</p>'}</div>`+howto()}
+ else{const m=D.ment;if(!m){main.innerHTML='<p class="empty">No mentions scan for this day.</p>';return}
+  const order={risk:0,positive:1,neutral:2};const it=m.items.slice().sort((a,b)=>(order[a.sentiment]??3)-(order[b.sentiment]??3));
+  main.innerHTML=`<h2>Mentions of Bayuti, CrowdtoLive® and ECMS</h2><p class="note">${esc(m.note||'')}</p><div class="grid">${it.map(x=>`<article class="card ${esc(x.sentiment)}"><div class="meta"><span class="pill ${esc(x.sentiment)}">${x.sentiment==='risk'?'Needs action':x.sentiment==='positive'?'Positive':'Neutral'}</span><span>${esc(x.source)}</span>${x.date?`<span>${esc(x.date)}</span>`:''}</div><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p>${x.action?`<p class="act">What to do: ${esc(x.action)}</p>`:''}${safe(x.url)?`<a class="src" href="${esc(x.url)}" target="_blank" rel="noopener">Open the source</a>`:''}</article>`).join('')}</div>`}}
+function howto(){return `<div class="howto"><b>Reddit:</b> Claude's web tools cannot read Reddit, so Reddit threads only show here when a search result surfaces them. For every Reddit post, use F5Bot (free, f5bot.com): sign up with your email and add keywords such as <i>halal mortgage</i>, <i>home purchase plan</i>, <i>Islamic mortgage UK</i>, <i>first time buyer deposit</i>, <i>Bayuti</i> and <i>CrowdtoLive</i>. It emails you each new post or comment that uses them.</div>`}
+document.addEventListener('click',e=>{const v=e.target.closest('[data-v]');if(v){view=v.dataset.v;render();return}
+ const c=e.target.closest('[data-copy]');if(c){const x=D.conv.ideas[+c.dataset.copy];navigator.clipboard.writeText(`${x.account} ${x.channel}: ${x.hook}\n\n${x.story}\n\nSources: ${(x.from||[]).join(' ')}`).then(()=>{c.textContent='Copied';setTimeout(()=>c.textContent='Copy idea',1500)}).catch(()=>{c.textContent='Select the text to copy'})}});
+document.getElementById('day').addEventListener('change',e=>{day=e.target.value;load(day)});
+fetch('data/index.json?v='+Date.now()).then(r=>r.json()).then(j=>{files=j||[];const ds=days();day=ds[0]||'';document.getElementById('day').innerHTML=ds.map(d=>`<option value="${d}">${new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</option>`).join('');if(day)load(day);else main.innerHTML='<p class="empty">No alerts yet.</p>'}).catch(()=>{main.innerHTML='<p class="empty">Could not load the alerts. Refresh the page.</p>'});
+}
+</script>
+</body>
+</html>
