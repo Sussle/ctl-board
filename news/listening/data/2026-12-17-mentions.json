@@ -1,0 +1,25 @@
+{
+ "date": "2026-12-17",
+ "kind": "mentions",
+ "note": "Morning scan. Searched Bayuti, CrowdtoLive®, Elite Capital and Management Services, ECMS, Amana, Wakala, Namyia and Taddart by Bayuti, store listings, Trustpilot, directories, forums and halal property conversations. No new risks. Two new neutral items. No new Trustpilot reviews (the readable copy still shows September as the latest), and no new forum, news or Reddit posts naming us showed up in search results. CrowdtoLive® and ECMS searches still return unrelated firms. Open risks from yesterday are unchanged: the certifier register still shows Bayuti Home as expired and the main certificate ending 23 December, now six days away. The US English Google Play page could not be opened in this run, so the £500 check from yesterday morning is still open.",
+ "items": [
+  {
+   "title": "Store listings outside the UK now carry the current copy and full risk warning",
+   "source": "Google Play (New Zealand English) and Apple App Store (New Zealand)",
+   "date": "2026-12-08",
+   "url": "https://play.google.com/store/apps/details?id=com.workable.bayuti&hl=en_NZ",
+   "sentiment": "neutral",
+   "summary": "Change since yesterday's checks: the Google Play page in New Zealand English (updated 7 December) says invest from £50 and buy from a 5% deposit, with capital at risk, returns not guaranteed and the full high risk warning. The New Zealand App Store page (version 9.4, 8 December) matches, gives FRN 822039 and makes no profitability claim. Its older version notes still say Amana Flex is live. Play rating is about 4 from 28 reviews; the App Store has too few ratings to show one.",
+   "action": "Good sign the £500 copy is being replaced. On a phone, open the US English Google Play listing and the Indian App Store listing to confirm they now show this copy, then close yesterday's two store risks. Ask SJ whether the Amana Flex line in old version notes needs a correction, given Amana's current status."
+  },
+  {
+   "title": "Islamic Finance News item on the Bayuti waiting list",
+   "source": "Islamic Finance News",
+   "date": "2024-12-05",
+   "url": "https://www.islamicfinancenews.com/bayuti-opens-waiting-list.html",
+   "sentiment": "neutral",
+   "summary": "An older trade press news item, newly found, reports that Bayuti opened its waiting list and describes it as a UK Shariah compliant property investment platform for investors and property owners. The full article is for subscribers only; the visible text has no figures or product claims.",
+   "action": "No fix needed. Can go on the press page alongside the IFN Investor feature once someone with access checks the full text is not out of date."
+  }
+ ]
+}
