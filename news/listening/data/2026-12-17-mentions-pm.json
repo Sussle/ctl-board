@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-17",
+ "kind": "mentions",
+ "note": "Evening scan. Searched Bayuti, CrowdtoLive®, Elite Capital and Management Services, ECMS, Amana, Wakala, Namyia and Taddart by Bayuti, store listings, Trustpilot, news, forums and halal and fractional property conversations. One new risk: a broker's public help page about CrowdtoLive® with old figures. No new news, Trustpilot reviews, forum or Reddit posts naming us showed up; the readable Trustpilot copy is still an older stored copy with September as the latest review. The UK App Store page still shows version 9.3 with the £50 copy and full risk warning, so no change. Open risks unchanged: the certifier register still shows Bayuti Home as expired and the main Bayuti certificate ending 23 December. A YouTube guide on Bayuti could not be opened (YouTube blocked the fetch), so it was not checked. CrowdtoLive® and ECMS searches otherwise return unrelated firms.",
+ "items": [
+  {
+   "title": "Broker help page on CrowdtoLive® carries old minimums, target yields and fees",
+   "source": "Halal Options (Google Sites help centre)",
+   "date": "undated, content looks like 2021",
+   "url": "https://sites.google.com/halaloptions.com/crowdtolive/help-centre",
+   "sentiment": "risk",
+   "summary": "A public help centre page hosted under the halaloptions.com Google Sites space, which now shows up in search for halal home co ownership, explains CrowdtoLive® as a product of Elite Capital and Management Services (FRN 822039). It gives figures that do not match today's offer: a 5% deposit with a £10,000 minimum, share purchases from £5,000, a £40,000 minimum for investors, a target 5% to 6% net rental yield plus a share of gains, a 3% fee on funds invested, a 1% admin fee and a 2% management fee. It also says there is no Shariah board or official sign off, refers to the Covid stamp duty holiday and uses 2020 house price data. It does not mention Bayuti and writes CrowdtoLive® without the ®.",
+   "action": "Ask Anouar to contact Halal Options today and request the page is taken down or replaced with a link to bayuti.com, since it states yields and minimums we no longer offer and contradicts our Islamic Finance Advisory certification. Ask SJ whether a public page with a target yield and no current risk warning needs logging as an out of date financial promotion. Check whether any of our own old help pages or links still point to it."
+  }
+ ]
+}
