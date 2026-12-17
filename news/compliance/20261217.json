@@ -1,0 +1,217 @@
+{
+ "day": "20261217",
+ "posts": {
+  "li1": {
+   "verdict": "hold",
+   "issues": [
+    "Bank Rate bracket still open; announcement is at noon. Pick the right option and check it against the Bank of England summary (bank source is an index page, not yet verifiable) before posting.",
+    "Other figures verified: 2.3m fixes ending 2027 vs 1.8m in 2026 (UK Finance 14 Dec); 2 year fix 5.97% (Moneyfacts 3 Dec)."
+   ],
+   "suggested": ""
+  },
+  "li2": {
+   "verdict": "fix",
+   "issues": [
+    "'Most renters are not asking for a cheaper mortgage' overstates the Barclays figure: 49% is not most.",
+    "'the people paying the most' is loose: Barclays measures share of income (36% vs 29%), not amount paid.",
+    "Figures otherwise verified (Barclays via MPA 26 Nov; ONS £1,415)."
+   ],
+   "suggested": "Replace 'Read that again. Most renters are not asking for a cheaper mortgage. They are asking for a door.' with 'Read that again. Nearly half of renters are not asking for a cheaper mortgage. They are asking for a door.' and 'So the people paying the most are the ones locked out of owning.' with 'So the people paying the biggest share of their income are the ones locked out of owning.'"
+  },
+  "li3": {
+   "verdict": "pass",
+   "issues": [
+    "L&C figures (63%, 40%, just over half, 28%) verified. Affectionate framing, no group mocked."
+   ],
+   "suggested": ""
+  },
+  "li4": {
+   "verdict": "pass",
+   "issues": [
+    "Barclays 49%/15% verified. Poll options fair and include an owner option."
+   ],
+   "suggested": ""
+  },
+  "fb1": {
+   "verdict": "pass",
+   "issues": [
+    "ONS £1,415, 3.6%, London £2,351 and Barclays 49% verified. Debt advice signpost is good Consumer Duty practice. Bayuti Score description is a product claim: p:1 sign off."
+   ],
+   "suggested": ""
+  },
+  "fb2": {
+   "verdict": "hold",
+   "issues": [
+    "Bank Rate bracket still open; announcement is at noon. Pick the right option and check it against the Bank of England summary (bank source is an index page, not yet verifiable) before posting.",
+    "Moneyfacts 5.97% and UK Finance 2.3m verified; explainer otherwise fair."
+   ],
+   "suggested": ""
+  },
+  "fb3": {
+   "verdict": "fix",
+   "issues": [
+    "Group post must come from a named team member; '[your name]' placeholder still in copy.",
+    "Barclays figures verified; poll options fair."
+   ],
+   "suggested": "Replace '[your name]' with the real first name of the team member who posts it, e.g. 'Hi all, I am Sara and I work at Bayuti'."
+  },
+  "fb4": {
+   "verdict": "fix",
+   "issues": [
+    "'Pre registration opened in December' is not supported: the source (MSE, Oct) only says you can pre register from December.",
+    "'charges 1.5%' is vague: the source describes interest of 1.5% from year 6 and 3% from year 7 onwards.",
+    "Other details verified: 2.5% deposit, 20% equity loan, new build, England, participating developers and lenders, applications from Feb 2027. Balanced on borrowing more."
+   ],
+   "suggested": "Replace '4. The equity loan is interest free for 5 years, then charges 1.5% in year 6 and 3% from year 7.' with '4. The equity loan is interest free for 5 years. Interest is then 1.5% in year 6 and 3% from year 7 onwards.' and '5. Pre registration opened in December. Applications from February 2027.' with '5. You can pre register your interest from December. Applications open from February 2027.'"
+  },
+  "ig1": {
+   "verdict": "pass",
+   "issues": [
+    "All Hamptons regional figures (London £2,398 +2.8%, SE £1,527 +3.8%, NW £1,079 +4.1%, NE £895, GB £1,433) verified via ITV; NW is the fastest of the 11 regions listed. 14.2% forecast verified (The Negotiator)."
+   ],
+   "suggested": ""
+  },
+  "ig2": {
+   "verdict": "pass",
+   "issues": [
+    "L&C 63%/40% verified. Generic self mocking meme, no real person implied."
+   ],
+   "suggested": ""
+  },
+  "ig3": {
+   "verdict": "pass",
+   "issues": [
+    "Barclays 49%, 15%, 57% verified. Quiz answer correct and options fair."
+   ],
+   "suggested": ""
+  },
+  "ig4": {
+   "verdict": "pass",
+   "issues": [
+    "Rightmove £10,479, 2.9%, £353,791, largest monthly fall since 2012 and 'bigger than usual December drop' verified; ONS rent verified. 'Christmas sale' is light framing, not a crash claim."
+   ],
+   "suggested": ""
+  },
+  "tt1": {
+   "verdict": "pass",
+   "issues": [
+    "ONS £1,415, Hamptons 14.2% and 26% fewer homes to rent than Oct 2016 verified. Hot take framed as opinion."
+   ],
+   "suggested": ""
+  },
+  "tt2": {
+   "verdict": "hold",
+   "issues": [
+    "Bank Rate bracket still open; announcement is at noon. Pick the right option and check it against the Bank of England summary (bank source is an index page, not yet verifiable) before posting.",
+    "UK Finance and Moneyfacts figures verified."
+   ],
+   "suggested": ""
+  },
+  "tt3": {
+   "verdict": "fix",
+   "issues": [
+    "Opening line says 'house prices dropped £10,479'; Rightmove measures asking prices, not house prices.",
+    "Other figures verified."
+   ],
+   "suggested": "Replace 'POV: house prices dropped £10,479 and you still cannot buy' with 'POV: asking prices dropped £10,479 and you still cannot buy'."
+  },
+  "tt4": {
+   "verdict": "pass",
+   "issues": [
+    "UK Finance 2.3m and 1.8m, Moneyfacts 5.97% verified. Supportive, no fear framing."
+   ],
+   "suggested": ""
+  },
+  "ctl1": {
+   "verdict": "pass",
+   "issues": [
+    "ONS £1,415 and Barclays 36% and 42% verified. Empathetic tone. p:1 sign off."
+   ],
+   "suggested": ""
+  },
+  "ctl2": {
+   "verdict": "pass",
+   "issues": [
+    "No figures. Product claims (joint purchase, rent on unowned share, no interest, Shariah compliant) consistent with other approved wording; investors mentioned only as co funders. p:1 sign off must confirm."
+   ],
+   "suggested": ""
+  },
+  "ctl3": {
+   "verdict": "pass",
+   "issues": [
+    "No figures. Sign off must confirm each app step is live as described (p:1)."
+   ],
+   "suggested": ""
+  },
+  "ctl4": {
+   "verdict": "fix",
+   "issues": [
+    "'the rent you pay is on a home you are buying, one share at a time' implies rent buys the home; per the product description rent is paid on the share you do not own and shares are bought separately.",
+    "The four cities are an availability claim: sign off must confirm (p:1)."
+   ],
+   "suggested": "Replace 'The difference: the rent you pay is on a home you are buying, one share at a time.' with 'The difference: you pay rent only on the share you do not own yet, and you buy more of the home over time, one share at a time.'"
+  },
+  "cli1": {
+   "verdict": "fix",
+   "issues": [
+    "Your First Home is described in the present tense ('lets buyers') although it only opens to applications in February 2027, and omits that it is England and new build only; make the comparison like for like.",
+    "Barclays figures verified; investors mentioned only as co funders; p:1 sign off."
+   ],
+   "suggested": "Replace 'The new Your First Home scheme lets buyers put down 2.5%, with a 20% government equity loan on top of the mortgage (MoneySavingExpert).' with 'The new Your First Home scheme, open to applications from February 2027, will let first time buyers in England put down 2.5% on a new build, with a 20% government equity loan on top of the mortgage (MoneySavingExpert).'"
+  },
+  "cli2": {
+   "verdict": "fix",
+   "issues": [
+    "Comparison implies CrowdtoLive® housing costs do not change ('If your housing cost did not depend on a deal ending'); rent on the unowned share can still change, so say so to keep the comparison fair.",
+    "UK Finance 2.3m, 1.8m and arrears 83,300 (+1%) and Moneyfacts 5.97% verified."
+   ],
+   "suggested": "Replace 'You pay rent on the share of the home you do not own yet, and buy more when you are ready.' with 'You pay rent on the share of the home you do not own yet, and buy more when you are ready. That rent can still change over time.' Sign off to confirm how rent is reviewed."
+  },
+  "cli3": {
+   "verdict": "fix",
+   "issues": [
+    "'changes what that monthly payment does' and 'if rent built something' imply rent builds ownership; under CrowdtoLive® rent is paid on the unowned share and shares are bought separately.",
+    "Barclays 36%, 29%, 19% verified. Zoopla 'average rents to exceed £1,400 a month next year' matches source wording (it appears to be the new let measure, distinct from ONS £1,415)."
+   ],
+   "suggested": "Replace 'CrowdtoLive® changes what that monthly payment does.' with 'CrowdtoLive® offers a different route.' and 'What would change for your team if rent built something?' with 'What would change for your team if renting was not the only way in?'"
+  },
+  "cli4": {
+   "verdict": "pass",
+   "issues": [
+    "Barclays 57% verified. Poll options fair."
+   ],
+   "suggested": ""
+  },
+  "cfb1": {
+   "verdict": "pass",
+   "issues": [
+    "Barclays 49% verified. Plain English explainer consistent with approved product wording. p:1 sign off."
+   ],
+   "suggested": ""
+  },
+  "cfb2": {
+   "verdict": "pass",
+   "issues": [
+    "L&C (just over half, 63%, 40%, 31%, 28%) and ONS 29% vs 25% verified. Reassuring tone."
+   ],
+   "suggested": ""
+  },
+  "cfb3": {
+   "verdict": "hold",
+   "issues": [
+    "Bank Rate bracket still open; announcement is at noon. Pick the right option and check it against the Bank of England summary (bank source is an index page, not yet verifiable) before posting.",
+    "Moneyfacts 5.97% verified. CrowdtoLive® line 'no mortgage rate to watch' is fair but sign off should confirm rent review terms (p:1)."
+   ],
+   "suggested": ""
+  },
+  "cfb4": {
+   "verdict": "fix",
+   "issues": [
+    "Group post must come from a named team member; '[your name]' placeholder still in copy.",
+    "L&C figure verified."
+   ],
+   "suggested": "Replace '[your name]' with the real first name of the team member who posts it, e.g. 'Hi all, I am Sara and I work at Bayuti on CrowdtoLive®'."
+  }
+ },
+ "summary": "28 posts reviewed; every figure checked against its source (the bank index page cannot be fetched and the decision is not out yet). 15 pass, 9 fix (li2, fb3, fb4, tt3, ctl4, cli1, cli2, cli3, cfb4), 4 hold (li1, fb2, tt2, cfb3: Bank Rate bracket until noon). Main issues: 49% called 'most', house vs asking prices, Your First Home timing and pre registration, rent implied to build ownership, unfilled [your name] placeholders. Mechanical checker: 0 errors. No investment invitations, no Amana or Wakala, dashes and ® clean. First line check only; p:1 posts still go to Anouar then SJ."
+}
