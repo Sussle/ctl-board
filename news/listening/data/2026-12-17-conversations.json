@@ -1,0 +1,156 @@
+{
+ "date": "2026-12-17",
+ "kind": "conversations",
+ "note": "Covered the last 7 days of UK news and forum talk on renting, deposits, first time buyers, mortgage rates (Bank of England decides at noon today) and halal home finance, plus older Mumsnet and halal finance threads marked evergreen. No fresh Shariah investing conversations or Reddit threads surfaced in search results; Reddit pages are not read directly. Check the rate decision after noon before using the rate idea.",
+ "items": [
+  {
+   "title": "Rate day: homeowners brace for a second rise in a row",
+   "source": "Property Industry Eye",
+   "date": "2026-12-17",
+   "url": "https://propertyindustryeye.com/interest-rates-today-housing-market-braces-for-potential-rate-hike/",
+   "theme": "Mortgage rates",
+   "summary": "The Bank of England decides at noon today whether to lift Bank Rate from 4% to 4.25%. Economists are split: some expect a rise, others say softer November inflation (3.6%) strengthens the case to hold. Moneyfacts expects average new mortgage rates to stay close to 6% for much of 2027.",
+   "angle": "Whatever the Bank decides at noon, the people who owe are the ones holding their breath."
+  },
+  {
+   "title": "Renters say rising rents are pushing ownership further away",
+   "source": "The Guardian, via AOL",
+   "date": "2026-12-08",
+   "url": "https://www.aol.co.uk/articles/hard-accept-uk-tenants-despair-060051000.html",
+   "theme": "Renting",
+   "summary": "Tenants described rent rises eating the money they hoped to save for a deposit, feeling stuck with no way out, and regret at still renting later in life. Hamptons forecasts new let rents up 14.2% between 2026 and 2029, and rental stock in October was 26% below a decade earlier.",
+   "angle": "Rent is the deposit you never get back."
+  },
+  {
+   "title": "Rents up in 8 of 11 regions as affordability worsens",
+   "source": "Letting Agent Today (Propertymark data)",
+   "date": "2026-12-11",
+   "url": "https://www.lettingagenttoday.co.uk/breaking-news/2026/12/rents-set-to-rise-again-as-affordability-worsens/",
+   "theme": "Renting",
+   "summary": "Propertymark data shows rents rose in 8 of 11 UK regions between October and November, with affordability worse year on year in 9. The salary needed for an average rental ranges from £32,190 in Scotland to £67,590 in London.",
+   "angle": "It is not just London any more: the squeeze has gone regional."
+  },
+  {
+   "title": "2.3 million fixed deals end in 2027",
+   "source": "Mortgage Introducer (UK Finance forecast)",
+   "date": "2026-12-09",
+   "url": "https://www.mpamag.com/uk/mortgage-types/residential/remortgaging-set-to-surge-as-millions-of-fixed-deals-mature-in-2027-uk-finance/600443",
+   "theme": "Mortgage rates",
+   "summary": "UK Finance expects about 2.3 million fixed rate deals to mature in 2027, with arrears up 1% to 83,300 and possessions up 5% to 7,900, while house purchase lending falls 5%.",
+   "angle": "Millions of households are about to find out what their debt really costs."
+  },
+  {
+   "title": "Lenders keep trimming some fixes while new ranges launch",
+   "source": "Mortgage Introducer",
+   "date": "2026-12-11",
+   "url": "https://www.mpamag.com/uk/news/general/uk-mortgage-rates-and-product-changes-week-ending-11-december-2026/600871",
+   "theme": "Mortgage rates",
+   "summary": "In the week to 11 December several lenders made small cuts, mostly to five year buy to let fixes, and two lenders raised their maximum loan to value, to 85% and 90%. Many residential fixes listed still sit above 5%.",
+   "angle": "Small cuts make headlines; the monthly bill barely moves."
+  },
+  {
+   "title": "What is going viral in home content this week: contrarian one liners",
+   "source": "Volume (TikTok and Instagram trend tracker)",
+   "date": "2026-12-16",
+   "url": "https://tryvolume.app/working/home-and-real-estate",
+   "theme": "Social trends",
+   "summary": "Across 727 home and property posts, the formats beating usual views were showing the result first, numbered episodes, and a single contrarian take as on screen text. Renting and buying hooks included a POV about an agent's flattering flat description. Data is mostly US, not UK specific.",
+   "angle": "A bold one line take on screen beats a polished explainer."
+  },
+  {
+   "title": "Young adults stay at home longer to save a deposit",
+   "source": "Mortgage Solutions (L&C Mortgages survey, ONS)",
+   "date": "2026-11-24",
+   "url": "https://www.mortgagesolutions.co.uk/mortgage-news/2026/11/24/housing-costs-keep-young-adults-living-with-parents-longer-than-planned/",
+   "theme": "First time buyers",
+   "summary": "Just over half of young adults living with parents say they are staying to save for a deposit. 63% expected to leave by 24 but only 40% have or expect to. ONS puts 29% of 20 to 34 year olds living with parents in 2025, up from 25% in 2015.",
+   "angle": "The Bank of Mum and Dad has become the Hotel of Mum and Dad."
+  },
+  {
+   "title": "Renters say the deposit, not the monthly payment, is the wall",
+   "source": "Mortgage Soup (Barclays research)",
+   "date": "2026-11-26",
+   "url": "https://mortgagesoup.co.uk/first-time-buyers-favour-houses-as-renters-struggle-to-build-deposits/",
+   "theme": "Deposit",
+   "summary": "Barclays found 49% of private renters name the deposit as their main obstacle, against 15% who point to monthly payments, and 57% say buying would be impossible without family help or an inheritance.",
+   "angle": "People can afford the monthly cost. They cannot get through the front door."
+  },
+  {
+   "title": "Forum users doubt the new 2.5% deposit scheme",
+   "source": "Mumsnet property",
+   "date": "evergreen",
+   "url": "https://www.mumsnet.com/talk/property/5582716-new-first-time-buyer-scheme-to-be-confirmed-at-budget",
+   "theme": "First time buyers",
+   "summary": "Discussion of the Your First Home scheme (2.5% deposit plus a 20% government equity loan on new builds) was mostly sceptical: posters worried it helps developers, pushes prices up, adds a second loan, and does not fix salary multiples.",
+   "angle": "A smaller deposit still means a bigger debt."
+  },
+  {
+   "title": "Why Islamic home finance is still not mainstream",
+   "source": "The Halal Times",
+   "date": "evergreen",
+   "url": "https://www.halaltimes.com/why-islamic-mortgages-still-struggle-for-mainstream-adoption-in-the-uk-and-whats-changing-in-2026/",
+   "theme": "Halal finance",
+   "summary": "The piece blames pricing, low awareness and myths, such as the belief that home purchase plan buyers skip stamp duty (they do not), and notes most buyers hear about home purchase plans by word of mouth.",
+   "angle": "Myth busting is the content people are searching for."
+  }
+ ],
+ "ideas": [
+  {
+   "account": "Bayuti",
+   "channel": "LinkedIn",
+   "hook": "Noon today, millions of people find out what their debt costs.",
+   "story": "Use the Bank of England decision (Bank Rate 4%, possible rise to 4.25%) and UK Finance's 2.3 million fixed deals ending in 2027. Commentary: the system's only lever moves the cost of owing; Bayuti's answer is to own together and owe no one. Update the copy with the actual decision after noon. Ask: when does your fix end?",
+   "from": [
+    "https://propertyindustryeye.com/interest-rates-today-housing-market-braces-for-potential-rate-hike/",
+    "https://www.mpamag.com/uk/mortgage-types/residential/remortgaging-set-to-surge-as-millions-of-fixed-deals-mature-in-2027-uk-finance/600443"
+   ]
+  },
+  {
+   "account": "Bayuti",
+   "channel": "TikTok",
+   "hook": "Hot take: your rent is the deposit you never get back.",
+   "story": "Contrarian one liner on screen (the format working this week), then three beats: Hamptons forecasts new let rents up 14.2% by 2029, rental stock 26% below a decade ago, renters say the rise eats their savings. Close on: A home you own, without owing anyone.",
+   "from": [
+    "https://tryvolume.app/working/home-and-real-estate",
+    "https://www.aol.co.uk/articles/hard-accept-uk-tenants-despair-060051000.html"
+   ]
+  },
+  {
+   "account": "Bayuti",
+   "channel": "Instagram",
+   "hook": "How much you need to earn just to rent, region by region",
+   "story": "Swipeable carousel from Propertymark data: rents up in 8 of 11 regions, affordability worse in 9, salary needed from £32,190 in Scotland to £67,590 in London. Last slide: the trap is paying someone else's home off; save the post and share with a housemate.",
+   "from": [
+    "https://www.lettingagenttoday.co.uk/breaking-news/2026/12/rents-set-to-rise-again-as-affordability-worsens/"
+   ]
+  },
+  {
+   "account": "CrowdtoLive®",
+   "channel": "LinkedIn",
+   "hook": "49% of renters say the deposit is the wall. So why do we keep offering bigger loans?",
+   "story": "Barclays found the deposit, not the monthly payment, is the main obstacle, and forum users doubt the 2.5% deposit scheme because it adds a second loan. Explain how co owning a home through CrowdtoLive® approaches the deposit problem differently. Ask: what stopped you buying? Product description needs sign off: Anouar, then SJ.",
+   "from": [
+    "https://mortgagesoup.co.uk/first-time-buyers-favour-houses-as-renters-struggle-to-build-deposits/",
+    "https://www.mumsnet.com/talk/property/5582716-new-first-time-buyer-scheme-to-be-confirmed-at-budget"
+   ]
+  },
+  {
+   "account": "CrowdtoLive®",
+   "channel": "Facebook",
+   "hook": "Still living at home to save a deposit? You are far from alone.",
+   "story": "Group conversation starter from a named team member who says they work at Bayuti: L&C found just over half of young adults at home are there to save, and ONS puts 29% of 20 to 34 year olds with parents. Invite people to share how long they have been saving and what they want to know about co owning. Any line on how CrowdtoLive® works needs sign off: Anouar, then SJ.",
+   "from": [
+    "https://www.mortgagesolutions.co.uk/mortgage-news/2026/11/24/housing-costs-keep-young-adults-living-with-parents-longer-than-planned/"
+   ]
+  },
+  {
+   "account": "CrowdtoLive®",
+   "channel": "Instagram",
+   "hook": "Halal home finance myths, busted",
+   "story": "Chapter style slides: myth (you skip stamp duty: no, it is always payable), myth (it is a niche fallback), the real reason people hesitate (they only hear about it by word of mouth). End by pointing to how CrowdtoLive® lets people co own a home. Product claims need sign off: Anouar, then SJ.",
+   "from": [
+    "https://www.halaltimes.com/why-islamic-mortgages-still-struggle-for-mainstream-adoption-in-the-uk-and-whats-changing-in-2026/"
+   ]
+  }
+ ]
+}
