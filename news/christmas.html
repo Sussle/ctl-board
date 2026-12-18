@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bayuti Christmas week</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm planner for the break
+   IDEA: an advent strip of eight days, each a door to its board
+   PICTURE: eight day tiles with approval progress bars
+   COLOUR and TYPE: Bayuti navy #000F96, green #00A569; Manrope
+   LAYOUT: header band, day grid, one big export action */
+:root{color-scheme:light dark;--bg:light-dark(#F0F1FA,#070B33);--card:light-dark(#fff,#0E1450);--ink:light-dark(#1A1A2E,#EEF0FF);--mute:light-dark(#555a75,#AEB3D8);--line:light-dark(#dcdff0,#232B78);--navy:#000F96;--green:#00A569}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2{line-height:1.1;text-wrap:balance;margin:0}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--navy);color:#fff;background-image:radial-gradient(900px 300px at 85% -10%,rgba(61,107,255,.55),transparent 70%)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.tabs a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:12px;border:1px solid rgba(255,255,255,.28);color:#fff;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}.tabs a[aria-current=page]{background:#00A569;border-color:#00A569}
+.top h1{font-size:clamp(30px,4.5vw,46px);font-weight:800}.sub{color:#C9D2FF;max-width:72ch;margin:10px 0 0}
+.big{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.big button{min-height:48px;padding:0 22px;border-radius:14px;border:0;background:#00A569;color:#fff;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 0 18px rgba(92,240,176,.45)}
+.big button.sec{background:transparent;border:1px solid rgba(255,255,255,.45);box-shadow:none}
+.big select{min-height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;padding:0 12px}.big select option{color:#1A1A2E}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
+.day:hover{border-color:var(--green)}
+.day .dt{font-size:28px;font-weight:800;color:light-dark(#000F96,#9FB4FF);line-height:1}
+.day .th{font-weight:800}
+.bar{height:10px;border-radius:99px;background:light-dark(#E6E8F5,#1A2270);overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+.cnt{font-size:14px;color:var(--mute);font-weight:600}
+.note{color:var(--mute);font-size:14px;max-width:85ch}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;background:#000F96;color:#fff;font-weight:700;padding:12px 18px;border-radius:12px;max-width:90vw}
+.how{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-top:20px}.how ol{margin:8px 0 0;padding-left:20px}
+</style>
+<header class="band top"><div class="wrap">
+  <nav class="tabs" aria-label="Boards"><a href="./">Today's board</a><a href="christmas.html" aria-current="page">Christmas week</a><a href="listening/">Listening</a><a href="linkedin/">LinkedIn library</a></nav>
+  <h1>Christmas week, ready in advance: 8 days, 96 posts</h1>
+  <p class="sub">Monday 21 to Monday 28 December, 2 posts per channel for Bayuti and CrowdtoLive® on LinkedIn, Facebook and Instagram. Anouar and SJ approve every day's posts on its board, then one file schedules the whole week in HubSpot before the break.</p>
+  <div class="big"><select id="which" aria-label="Which posts"><option value="sj">Only posts Approved by SJ</option><option value="all">Every post (test upload)</option></select><button type="button" id="go">Download the whole week for HubSpot</button></div>
+</div></header>
+<main class="band"><div class="wrap">
+  <div class="days" id="days"></div>
+  <div class="how"><b>How to finish before the break</b><ol>
+   <li>Anouar, then SJ, open each day below and set every post's status (Approved by Anouar, then Approved by SJ). Edit copy, images or delete posts in the board as usual.</li>
+   <li>Click <b>Download the whole week for HubSpot</b>. It uses the account names saved with the board's "Schedule in HubSpot" button.</li>
+   <li>In HubSpot, go to Marketing, Social, Schedule in bulk, upload the file, then go to Uploaded and click Schedule. Upload at least a day before 21 December: processing can take up to 24 hours.</li>
+   <li>Carousels and stories go in with their first image: add the other slides in HubSpot. Facebook group starters are left out: a named team member posts those by hand.</li>
+  </ol></div>
+  <p class="note">Posts were prepared on 18 December 2026 with figures checked on 17 and 18 December. The morning refresh does not rewrite these days; on each day it puts that day's approved board live as "Today's board".</p>
+</div></main>
+<script>
+{
+const STORE='https://script.google.com/macros/s/AKfycbwp6Wj4OUJUKb7ujMp9NoaxSN4EpbG3rJcUoOoFMO3HmbmlRGQqlToFV0IIbyo3E9m7pg/exec',COL='newsboard',SITE='https://sussle.github.io/ctl-board/news/';
+const DAYS=[['2026-12-21','Mon','The year ended on one vote'],['2026-12-22','Tue','Home for the holidays'],['2026-12-23','Wed',"The Bank of Mum and Dad's busiest week"],['2026-12-24','Thu','The January bills'],['2026-12-25','Fri','Wherever home is today'],['2026-12-26','Sat','Sales season is debt season'],['2026-12-27','Sun','One number for the new year'],['2026-12-28','Mon','2027: own together']];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let RAW={},DATA={};
+const toast=m=>{const d=document.createElement('div');d.className='toast';d.setAttribute('role','alert');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),5000)};
+const key=d=>d.replace(/-/g,'');
+function render(){document.getElementById('days').innerHTML=DAYS.map(([d,dn,th])=>{const P=(DATA[d]||{}).P||[],k=key(d);const live=P.filter(p=>!(RAW[k+'_'+p.id]||{}).del);const ok=live.filter(p=>['sj','posted'].includes((RAW[k+'_'+p.id]||{}).st)).length;const an=live.filter(p=>(RAW[k+'_'+p.id]||{}).st==='anouar').length;const dt=new Date(d+'T12:00:00');
+ return `<a class="day" href="xmas-${d}.html"><span class="cnt">${dn}</span><span class="dt">${dt.getDate()} Dec</span><span class="th">${esc(th)}</span><span class="bar" aria-hidden="true"><i style="width:${live.length?Math.round(ok/live.length*100):0}%"></i></span><span class="cnt">${ok} of ${live.length} approved by SJ${an?` · ${an} waiting for SJ`:''}</span></a>`}).join('')}
+Promise.all(DAYS.map(([d])=>fetch('days/'+key(d)+'.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{DATA[d]=j||{P:[]}}).catch(()=>{DATA[d]={P:[]}}))).then(render);
+fetch(STORE+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{RAW=(j.data&&j.data[COL])||{};render()}).catch(()=>toast('Approvals could not load. Refresh the page.'));
+const z=n=>String(n).padStart(2,'0');
+const hsDate=(d,t)=>{const x=new Date(d+'T12:00:00');return `${z(x.getMonth()+1)}/${z(x.getDate())}/${String(x.getFullYear()).slice(2)} ${t}`};
+let XL=null;const loadXL=()=>XL||(XL=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='vendor/xlsx.full.min.js';sc.onload=()=>ok(window.XLSX);sc.onerror=no;document.head.appendChild(sc)}));
+document.getElementById('go').addEventListener('click',()=>{const acc=RAW.settings_hubspot||{};const need=['li','fb','ig','cli','cfb','cig'].filter(k=>!acc[k]);if(need.length){toast('First save the HubSpot account names: open any day, click "Schedule in HubSpot", fill them in and save.');return}
+ const which=document.getElementById('which').value,rows=[];
+ DAYS.forEach(([d])=>{const k=key(d);((DATA[d]||{}).P||[]).forEach(p=>{const g=RAW[k+'_'+p.id]||{};if(g.del)return;if(/group/i.test(p.fmt||'')||/group conversation/i.test(p.h))return;if(which==='sj'&&g.st!=='sj')return;
+  const notes=[];if(p.n>1)notes.push(`Carousel or stories: add slides 2 to ${p.n} in HubSpot`);if(/poll/i.test(p.fmt||''))notes.push('Poll: make it a native LinkedIn poll');if(g.tile)notes.push('Image changed in the studio: download it from the board and attach it in HubSpot');
+  rows.push({Account:acc[p.ch==='ctl'?'cig':p.ch],Date:hsDate(d,p.t),Message:(g.c??p.c),Link:'','Photo URL':g.tile?'':`${SITE}img/d/${k}/${p.id}_1.jpg`,Campaign:'Christmas week 2026','Board post':`${d} ${p.id}`,'Board note':notes.join('. ')})})});
+ if(!rows.length){toast('No posts to export yet. Approve posts first, or choose every post.');return}
+ loadXL().then(X=>{const ws=X.utils.json_to_sheet(rows,{header:['Account','Date','Message','Link','Photo URL','Campaign','Board post','Board note']});ws['!cols']=[{wch:34},{wch:16},{wch:80},{wch:10},{wch:60},{wch:22},{wch:18},{wch:50}];const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'Posts');X.writeFile(wb,'HubSpot_social_Christmas_week_2026.xlsx');toast(`${rows.length} posts in the file. Upload it in HubSpot: Marketing, Social, Schedule in bulk.`)}).catch(()=>toast('Could not make the file. Try again.'))});
+}
+</script>
+</body>
+</html>
