@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-18",
+  "kind": "mentions",
+  "note": "Evening scan. Searched Bayuti, CrowdtoLive®, Elite Capital and Management Services, ECMS, Amana, Wakala, Namyia and Taddart by Bayuti, store listings, Trustpilot, news, forums and halal and fractional property conversations. Four new items, one needs action: an old Crowdfund Insider article on CrowdtoLive® that states a 5% annual return and misreports a fee. Trustpilot is unchanged since this morning (4.5 from 63 reviews, newest 16 December, the one star review from October still shows no reply). The UK App Store copy we can read is still version 9.3, while the Japan listing shows version 9.4 from 8 December with the current copy. The certifier register (stored copy from last night) still shows Bayuti Home as expired and the main Bayuti certificate ending 23 December, now five days away. The US English Google Play page only returned a stored copy from September showing £50, so the £500 check from 16 December is still not confirmed live. No new news, Reddit or social posts naming us showed up. Namyia, Taddart, ECMS and Elite Capital searches return unrelated firms; the FCA warning pages for Elite Capital Invest and Elite Capital Pro are about other companies, not us.",
+  "items": [
+    {
+      "title": "Crowdfund Insider article on the 2021 CrowdtoLive® raise states a 5% annual return and a 2% monthly fee",
+      "source": "Crowdfund Insider",
+      "date": "undated, about the 2021 Seedrs raise",
+      "url": "https://www.crowdfundinsider.com/?p=177583",
+      "sentiment": "risk",
+      "summary": "The article covers the CrowdtoLive® raise on Seedrs and names Elite Capital and Management Services as owner and promoter. It says the platform may generate a 5% annual return plus possible capital gain with a minimum 5% down payment from the buyer, and lists fees as 3% upfront, a 2% monthly fee and a 1% exit fee. The campaign page itself says the 2% is charged on rent collected, so the article misstates it, and the return wording is an unqualified figure that no current copy would use. It still ranks for searches on CrowdtoLive® and Elite Capital.",
+      "action": "Send Crowdfund Insider a short correction request asking them to add an editor's note that the figures date from 2021, that the 2% fee applies to rent collected, and that returns are not guaranteed, with a link to the current CrowdtoLive® page and risk warning. Check the wording with SJ before sending. Brief the sales team that these old figures still circulate."
+    },
+    {
+      "title": "Republic Europe (formerly Seedrs) page for the funded 2021 CrowdtoLive® raise is still public",
+      "source": "Republic Europe",
+      "date": "funded 16 August 2021",
+      "url": "https://europe.republic.com/crowdtolive",
+      "sentiment": "neutral",
+      "summary": "The campaign page shows the round funded at £515,447 from 396 investors, lists the three fee lines correctly (3% upfront, 2% of rent collected, 1% exit fee), carries a capital at risk warning and gives no return figures. Bayuti is not mentioned. Shareholder updates are only visible to investors.",
+      "action": "No public fix needed. If shareholder updates on Republic Europe have not mentioned the move to Bayuti, consider posting one there for existing CrowdtoLive® shareholders."
+    },
+    {
+      "title": "Islamic Finance Guru forum thread from 2021 describes CrowdtoLive® with a 10% deposit",
+      "source": "Islamic Finance Guru forum",
+      "date": "2021-05-07",
+      "url": "https://forum.islamicfinanceguru.com/t/buying-a-house-through-crowdtolive/4344",
+      "sentiment": "neutral",
+      "summary": "A first time buyer asked about buying through CrowdtoLive® and compared deposits with other halal lenders. Replies explained the model correctly in plain terms (own a share, pay rent on the rest, rent falls as you buy more). No complaints or Shariah worries. The 10% deposit figure is out of date and Bayuti is not mentioned.",
+      "action": "Low priority. The thread is closed history, so no reply. Keep it in mind as the IFG forum ranks for CrowdtoLive® searches, alongside the IFG review flagged this morning."
+    },
+    {
+      "title": "Japan App Store listing shows version 9.4 from 8 December with current copy and full risk warning",
+      "source": "Apple App Store (Japan, English)",
+      "date": "2026-12-08",
+      "url": "https://apps.apple.com/jp/app/bayuti-own-or-invest-in-homes/id6739215991?l=en-US",
+      "sentiment": "neutral",
+      "summary": "Listed as Bayuti: Own or Invest in Homes by Elite Capital and Management Services. Says invest from £50, home buying from a 5% deposit, England only for home buying, returns not guaranteed, FCA FRN 822039, and carries the full prescribed risk warning with a link. No ratings yet in that store.",
+      "action": "None. Confirm the UK listing also shows 9.4 when the store page refreshes."
+    }
+  ]
+}
