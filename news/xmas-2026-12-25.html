@@ -399,7 +399,7 @@ function hsExport(){
   ${ACCT_KEYS.map(k=>`<label>${BR[C[k][3]][0]} ${C[k][0]}<input data-acc="${k}" value="${esc(cfg[k]||'')}" placeholder="${BR[C[k][3]][0].replace('®','')} - ${k==='li'||k==='cli'?'LinkedIn Company Page':k==='fb'||k==='cfb'?'Facebook Page':'Instagram'}"></label>`).join('')}
   </fieldset>
   <label>Which posts<select id="hs_which"><option value="sj">Only posts Approved by SJ (${nApproved})</option><option value="all">Every post on today's board (for a test or a draft upload)</option></select></label>
-  <p class="hint">Left out on purpose: Facebook group conversation starters (a named team member posts those by hand in each group). Carousels and stories go in with their first image; add the other slides in HubSpot before you schedule. Polls go in as text; turn them into a native poll on LinkedIn.</p>
+  <p class="hint">Carousels and stories go in with their first image; add the other slides in HubSpot before you schedule. Polls go in as text; turn them into a native poll on LinkedIn.</p>
  </div><div class="stacts"><button type="button" class="sec" id="hs_close">Close</button><button type="button" class="sec" id="hs_save">Save account names</button><button type="button" class="nv" id="hs_go">Download the HubSpot file</button></div></div>`;
  document.body.appendChild(w);
  const accs=()=>{const o={};w.querySelectorAll('[data-acc]').forEach(i=>o[i.dataset.acc]=i.value.trim());return o};

@@ -273,20 +273,6 @@ Here is what you can do before it lands.
 
 We are here for you. Ask anything below and our team will reply.`,
 tiles:[T('Ofgem','Energy bills up <u>26%</u>.','Typical bill £1,723 to £2,166 a year from 1 January.','We are here to help.','','m','1218_fb2.jpg')]},
-{id:'fb3',cc:["fix", "Replace [your name] with the real first name of the team member posting before it goes out."],ch:'fb',d:'Fri',t:'21:00',h:'Group conversation starter',fmt:'Post in home buying groups, from a named team member',p:0,src:['sav'],
-c:`Hi all, I am [your name] and I work at Bayuti, so take that into account. No links, no pitch, a genuine question.
-
-Savills found 53% of first time buyers had financial help from family. 64% used their own savings too.
-
-If you have bought, or are trying to:
-
-A) Family helped with my deposit
-B) I did it on my own savings
-C) A mix of both
-D) Still trying, no family help available
-
-No judgement either way. I will pull together what this group says and share it back here.`,
-tiles:[T('Let us talk','Did family <u>help</u>?','53% of first time buyers got family help. (Savills)','Own together. Owe no one.','','m','1218_fb3.jpg')]},
 {id:'fb4',cc:["pass", "Every Your First Home detail matches GOV.UK; downsides covered."],ch:'fb',d:'Sat',t:'09:00',h:'Your First Home: the facts before pre registration opens',fmt:'Text post with image',p:0,src:['gov'],
 c:`Your First Home, the new government scheme for first time buyers in England, opens for pre registration by the end of December. Here are the facts, plainly (GOV.UK).
 
@@ -485,21 +471,7 @@ Renting: landlords with mortgages feel rate changes too.
 Co owning with CrowdtoLive®: no interest is charged, so there is no mortgage rate to watch. You pay rent on the share you do not own yet, and that rent can change over time.
 
 Questions? Ask below and we will answer.`,
-tiles:[T('January','What changes, <u>plainly</u>.','Energy, mortgages, renting and co owning.','Know the facts, then decide.','l','m','1218_tt4.jpg')]},
-{id:'cfb4',cc:["fix", "Replace [your name] with the real first name of the team member posting before it goes out."],ch:'cfb',d:'Sat',t:'11:45',h:'Group conversation starter',fmt:'Post in home buying groups, from a named team member',p:0,src:['sav'],
-c:`Hi all, I am [your name] and I work at Bayuti on CrowdtoLive®, so take that into account. No links, I am genuinely curious.
-
-Savills found 53% of first time buyers had help from family. So for everyone else: what is your plan?
-
-A) Keep saving and buy alone
-B) Wait for family help
-C) Use a government scheme
-D) Co own a home with others
-
-And if you picked D, what would you want to know first?
-
-I will share what this group says back here next week.`,
-tiles:[T('CrowdtoLive®','No family help? What is the <u>plan</u>?','Tell us your route in.','Join the conversation.','','m','1218_tt2.jpg')]}
+tiles:[T('January','What changes, <u>plainly</u>.','Energy, mortgages, renting and co owning.','Know the facts, then decide.','l','m','1218_tt4.jpg')]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const IMGDIR='img/';
@@ -675,7 +647,7 @@ function hsExport(){
   ${ACCT_KEYS.map(k=>`<label>${BR[C[k][3]][0]} ${C[k][0]}<input data-acc="${k}" value="${esc(cfg[k]||'')}" placeholder="${BR[C[k][3]][0].replace('®','')} - ${k==='li'||k==='cli'?'LinkedIn Company Page':k==='fb'||k==='cfb'?'Facebook Page':'Instagram'}"></label>`).join('')}
   </fieldset>
   <label>Which posts<select id="hs_which"><option value="sj">Only posts Approved by SJ (${nApproved})</option><option value="all">Every post on today's board (for a test or a draft upload)</option></select></label>
-  <p class="hint">Left out on purpose: Facebook group conversation starters (a named team member posts those by hand in each group). Carousels and stories go in with their first image; add the other slides in HubSpot before you schedule. Polls go in as text; turn them into a native poll on LinkedIn.</p>
+  <p class="hint">Carousels and stories go in with their first image; add the other slides in HubSpot before you schedule. Polls go in as text; turn them into a native poll on LinkedIn.</p>
  </div><div class="stacts"><button type="button" class="sec" id="hs_close">Close</button><button type="button" class="sec" id="hs_save">Save account names</button><button type="button" class="nv" id="hs_go">Download the HubSpot file</button></div></div>`;
  document.body.appendChild(w);
  const accs=()=>{const o={};w.querySelectorAll('[data-acc]').forEach(i=>o[i.dataset.acc]=i.value.trim());return o};
