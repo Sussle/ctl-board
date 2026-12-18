@@ -34,7 +34,16 @@ for f in pngs:
     im.resize((1080,1920 if h/w>1.5 else 1350),Image.LANCZOS).save(f)
 with zipfile.ZipFile(os.path.join(ROOT,'img','all_visuals.zip'),'w') as z:
     for f in pngs: z.write(f,os.path.basename(f))
-import json as _j
+import json as _j, shutil as _sh
+_day=None
+try:
+    import re as _re
+    _day=_re.search(r"DAY='(\d{8})'",open(os.path.join(ROOT,'index.html')).read()).group(1)
+except Exception: pass
+if _day:
+    _dd=os.path.join(ROOT,'img','d',_day);os.makedirs(_dd,exist_ok=True)
+    for f in pngs:
+        if os.path.basename(f).endswith('_1.png'): Image.open(f).convert('RGB').save(os.path.join(_dd,os.path.basename(f)[:-4]+'.jpg'),quality=88)
 ph=os.path.join(ROOT,'img','photos');os.makedirs(ph,exist_ok=True)
 _j.dump(sorted(f for f in os.listdir(ph) if f.lower().endswith(('.jpg','.jpeg','.png','.webp'))),open(os.path.join(ph,'index.json'),'w'))
 print(len(pngs),'visuals exported')

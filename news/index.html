@@ -46,7 +46,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.tabs a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:12px;border:1px solid rgba(255,255,255,.28);color:#fff;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}.tabs a[aria-current=page]{background:#00A569;border-color:#00A569}.tabs a:not([aria-current]):hover{background:rgba(255,255,255,.12)}
 </style>
 <header class="band top"><div class="wrap hdr">
-  <div class="topacts"><button type="button" id="addpost">+ Add a post</button><button type="button" id="openstudio" class="sec">Open edit studio</button></div>
+  <div class="topacts"><button type="button" id="addpost">+ Add a post</button><button type="button" id="hsexport" class="sec">Schedule in HubSpot</button><button type="button" id="openstudio" class="sec">Open edit studio</button></div>
   <nav class="tabs" aria-label="Boards"><a href="./" aria-current="page">Today: Fri 18 Dec</a><a href="archive/2026-12-17/">Previous: Thu 17 Dec</a><a href="listening/">Listening</a><a href="linkedin/">LinkedIn library</a></nav>
   <h1>Today's news board: 24 posts, two accounts, one cycle</h1>
   <p class="sub">The Bank of England held rates at 4% yesterday by a single vote, 5 to 4. Next come energy bills up 26% from 1 January, a typical standard variable rate of 7.34%, and 2.3 million fixed deals ending in 2027. And 53% of first time buyers needed family money to buy at all. When your home turns on one vote or one family, the system is the problem. Bayuti calls it out on LinkedIn, Facebook and Instagram. CrowdtoLive® tells the other story: the product you did not know you wanted, and now it exists.</p>
@@ -568,13 +568,14 @@ function render(){
 }
 const stamp=()=>{const d=new Date();return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
 function toast(m){const d=document.createElement('div');d.className='toast';d.setAttribute('role','alert');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}
-function pull(){if(document.querySelector('.studio')||editing||Object.keys(drafts).length||document.activeElement?.dataset?.note)return Promise.resolve();return fetch(STORE+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.ok)return;const all=(j.data&&j.data[COL])||{},pre=DAY+'_';RAW=all;const im=(j.data&&j.data.newsimg)||{};IMG={};Object.keys(im).forEach(k=>{if(im[k]&&im[k].d)IMG[k]=im[k].d});ST.posts={};Object.keys(all).forEach(k=>{if(k.indexOf(pre)===0)ST.posts[k.slice(pre.length)]=all[k]});loaded=true;render()}).catch(()=>{})}
+function pull(){if(document.querySelector('.studio')||editing||Object.keys(drafts).length||document.activeElement?.dataset?.note)return Promise.resolve();return fetch(STORE+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.ok)return;const all=(j.data&&j.data[COL])||{},pre=DAY+'_';RAW=all;if(all.settings_hubspot)RAW.settings_hubspot=all.settings_hubspot;const im=(j.data&&j.data.newsimg)||{};IMG={};Object.keys(im).forEach(k=>{if(im[k]&&im[k].d)IMG[k]=im[k].d});ST.posts={};Object.keys(all).forEach(k=>{if(k.indexOf(pre)===0)ST.posts[k.slice(pre.length)]=all[k]});loaded=true;render()}).catch(()=>{})}
 function save(id,data,day){return fetch(STORE,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'set',col:COL,id:(day||DAY)+'_'+id,data,me:me(),key:key()})}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.message||j.error||'save failed');toast('Saved for everyone')}).catch(e=>{toast('Not saved: '+e.message+'. Check your connection and try again.');pull()})}
 function ask(){const w=document.createElement('div');w.className='who';const people=['Fofee','Anouar','SJ','Darcy','Alex','Pankaj','Louise'];w.innerHTML=`<div class="whoc" role="dialog" aria-modal="true" aria-labelledby="whoh"><h2 id="whoh">Who are you?</h2><p>So everyone can see who approved or changed a post. Asked once on this device.</p><div class="whog">${people.map(p=>`<button type="button" data-n="${p}">${p}</button>`).join('')}</div><form><label for="whoo">Someone else</label><input id="whoo" maxlength="30" placeholder="Your first name"><button>Go</button></form></div>`;document.body.appendChild(w);const pick=n=>{n=(n||'').trim();if(!n)return;try{localStorage.setItem('ctl-me',n)}catch(e){}w.remove();render();if(pending){const[a,b]=pending;pending=null;upd(a,b)}};w.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)pick(b.dataset.n)});w.querySelector('form').addEventListener('submit',e=>{e.preventDefault();pick(w.querySelector('input').value)})}
 const upd=(id,o)=>{if(!me()){pending=[id,o];ask();return}ST.posts[id]=Object.assign({},gs(id),o,{at:stamp(),by:me()});render();save(id,ST.posts[id])};
 document.addEventListener('click',e=>{
  if(e.target.id==='whoami'){ask();return}
  if(e.target.id==='addpost'){studio(null);return}
+ if(e.target.id==='hsexport'){hsExport();return}
  if(e.target.id==='openstudio'){studio(live()[0]?live()[0].id:null);return}
  const sb=e.target.closest('[data-studio]');if(sb){studio(sb.dataset.studio);return}
  const dl=e.target.closest('[data-del]');if(dl){delAsk=dl.dataset.del;render();return}
@@ -654,6 +655,38 @@ function studio(id){
    else go(S0.up||'')}});
  w.addEventListener('keydown',e=>{if(e.key==='Escape'){w.remove();render()}});
  setTimeout(()=>$('s_c').focus(),50);
+}
+const SITE='https://sussle.github.io/ctl-board/news/';
+const NET={li:'LinkedIn',fb:'Facebook',ig:'Instagram',cli:'LinkedIn',cfb:'Facebook',cig:'Instagram',ctl:'Instagram'};
+const ACCT_KEYS=['li','fb','ig','cli','cfb','cig'];
+const cycleDate=d=>{const y=+DAY.slice(0,4),m=+DAY.slice(4,6)-1,dd=+DAY.slice(6,8);const x=new Date(y,m,dd);if(DAYS.indexOf(d)>0)x.setDate(x.getDate()+1);return x};
+const hsDate=(d,t)=>{const x=cycleDate(d),z=n=>String(n).padStart(2,'0');return `${z(x.getMonth()+1)}/${z(x.getDate())}/${String(x.getFullYear()).slice(2)} ${t}`};
+let XL=null;const loadXL=()=>XL||(XL=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='vendor/xlsx.full.min.js';sc.onload=()=>ok(window.XLSX);sc.onerror=no;document.head.appendChild(sc)}));
+function hsExport(){
+ const cfg=Object.assign({},(RAW['settings_hubspot']||{}));const L=live();
+ const w=document.createElement('div');w.className='studio';
+ const rows=L.map(p=>{const st=gs(p.id).st||'draft';const grp=/group/i.test(p.fmt||'');return {p,st,grp}});
+ const nApproved=rows.filter(r=>r.st==='sj'&&!r.grp).length;
+ w.innerHTML=`<div class="stc" role="dialog" aria-modal="true" aria-labelledby="hsh" style="grid-template-columns:minmax(0,1fr)"><div class="stf">
+  <h2 id="hsh">Schedule today's posts in HubSpot</h2>
+  <p class="hint">This makes the Excel file HubSpot's "Schedule in bulk" takes: one row per post, with the right account, date and time, the post text and its image link. Upload it in HubSpot (Marketing, Social, Schedule in bulk) and HubSpot publishes every post at its time.</p>
+  <fieldset><legend>Your HubSpot account names (once, saved for the team)</legend><span class="hint">Type each account exactly as HubSpot shows it in Marketing, Social, written as Account Name - Account Type. Copy them from the Account dropdown in HubSpot's Excel template.</span>
+  ${ACCT_KEYS.map(k=>`<label>${BR[C[k][3]][0]} ${C[k][0]}<input data-acc="${k}" value="${esc(cfg[k]||'')}" placeholder="${BR[C[k][3]][0].replace('®','')} - ${k==='li'||k==='cli'?'LinkedIn Company Page':k==='fb'||k==='cfb'?'Facebook Page':'Instagram'}"></label>`).join('')}
+  </fieldset>
+  <label>Which posts<select id="hs_which"><option value="sj">Only posts Approved by SJ (${nApproved})</option><option value="all">Every post on today's board (for a test or a draft upload)</option></select></label>
+  <p class="hint">Left out on purpose: Facebook group conversation starters (a named team member posts those by hand in each group). Carousels and stories go in with their first image; add the other slides in HubSpot before you schedule. Polls go in as text; turn them into a native poll on LinkedIn.</p>
+ </div><div class="stacts"><button type="button" class="sec" id="hs_close">Close</button><button type="button" class="sec" id="hs_save">Save account names</button><button type="button" class="nv" id="hs_go">Download the HubSpot file</button></div></div>`;
+ document.body.appendChild(w);
+ const accs=()=>{const o={};w.querySelectorAll('[data-acc]').forEach(i=>o[i.dataset.acc]=i.value.trim());return o};
+ const saveAcc=()=>{const o=accs();RAW['settings_hubspot']=o;return fetch(STORE,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'set',col:COL,id:'settings_hubspot',data:o,me:me(),key:key()})}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.message||j.error||'');toast('Account names saved for the team')}).catch(e=>toast('Account names not saved: '+e.message))};
+ w.addEventListener('click',e=>{if(e.target.id==='hs_close'||e.target===w){w.remove();return}
+  if(e.target.id==='hs_save'){saveAcc();return}
+  if(e.target.id==='hs_go'){const a=accs();const miss=ACCT_KEYS.filter(k=>!a[k]&&rows.some(r=>r.p.ch===k||(k==='cig'&&r.p.ch==='ctl')));if(miss.length){toast('Fill in the HubSpot account names first');return}
+   const which=w.querySelector('#hs_which').value;const sel=rows.filter(r=>!r.grp&&(which==='all'||r.st==='sj'));if(!sel.length){toast('No posts to export yet. Approve posts first, or choose every post.');return}
+   const out=sel.map(({p})=>{const g=gs(p.id),t0=p.tiles&&p.tiles[0];const n=(p.tiles||[]).length;const custom=p.isNew||(t0&&t0.live);
+    const notes=[];if(n>1)notes.push(`Carousel: add slides 2 to ${n} in HubSpot`);if(/poll/i.test(p.fmt||''))notes.push('Poll: make it a native LinkedIn poll');if(custom)notes.push('Image made in the studio: attach it in HubSpot');if(p.p&&(gs(p.id).st||'draft')!=='sj')notes.push('Not yet approved by SJ: do not schedule');
+    return {Account:a[p.ch==='ctl'?'cig':p.ch],Date:hsDate(p.d,p.t),Message:(g.c??p.c),Link:'','Photo URL':(t0&&!custom)?`${SITE}img/d/${DAY}/${p.id}_1.jpg`:'',Campaign:`News board ${DAY}`,'Board post':p.id,'Board note':notes.join('. ')}});
+   saveAcc();loadXL().then(X=>{const ws=X.utils.json_to_sheet(out,{header:['Account','Date','Message','Link','Photo URL','Campaign','Board post','Board note']});ws['!cols']=[{wch:34},{wch:16},{wch:80},{wch:10},{wch:60},{wch:24},{wch:10},{wch:50}];const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'Posts');X.writeFile(wb,`HubSpot_social_${DAY}.xlsx`);toast(`${out.length} posts in the file. Upload it in HubSpot: Marketing, Social, Schedule in bulk.`)}).catch(()=>toast('Could not make the file. Try again.'))}});
 }
 render();pull().then(()=>{if(!me())ask()});setInterval(()=>{if(!document.hidden)pull()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});

@@ -36,3 +36,7 @@ LinkedIn library tab
 - Keep the "Listening" tab in the board's top tabs.
 
 - NO TikTok and NO video, on any day (decided 18 Dec 2026: the team cannot make fast videos). Never write TikTok posts, reels, video scripts, skits, green screens or talking heads. Every post is text, a single image, a carousel, or Instagram stories made of still images. Never use ch 'tt'.
+
+- CHRISTMAS WEEK (cycles starting 21, 22, 23, 24, 25, 26, 27 and 28 December 2026): fewer posts. 2 posts per channel instead of 4, so 12 posts a day: Bayuti li1 li2, fb1 fb2, ig1 ig2; CrowdtoLive® cli1 cli2, cfb1 cfb2, and a 2 chapter Instagram story ctl1 ctl2 (ch 'cig'). Use a midday slot (12:00 to 13:30) and an evening slot (18:00 to 20:30) on the cycle's first day. Lighter, warm, seasonal tone that fits a halal audience (no alcohol imagery), still news led where there is news. Back to 4 per channel from the cycle starting 29 December 2026. Update the header pill text and headline count to match.
+- When clearing old images before exporting, delete only the PNGs directly inside news/img/. NEVER delete news/img/d/ (dated JPEGs that HubSpot fetches for scheduled posts) or news/img/photos/.
+- The "Schedule in HubSpot" button builds HubSpot's bulk scheduling Excel file from approved posts. It needs each post's main image at news/img/d/<DAY>/<id>_1.jpg, which export_visuals.py writes. Keep the button, vendor/xlsx.full.min.js and the export step.
