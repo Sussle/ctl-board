@@ -185,13 +185,13 @@ const br=p=>(C[p.ch]||C.ctl)[3];
 const acct=p=>`<div class="acct" style="--bc:${BR[br(p)][1]}">Post on <b>${BR[br(p)][0]}</b> ${(C[p.ch]||C.ctl)[0]}</div>`;
 const fit=p=>f==='all'||f===br(p)||p.ch===f;
 const S={bank:['MoneyWeek, Bank of England decision, 17 Dec','https://moneyweek.com/economy/news/live/bank-of-england-interest-rates'],wm:['Moneyfacts via What Mortgage, 17 Dec','https://www.whatmortgage.co.uk/home-buying/news-home-buying/interest-rates-held-at-4-advice-for-mortgage-borrowers/'],ofg:['Ofgem energy price cap, 25 Nov','https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027'],ukf:['UK Finance mortgage forecast, 14 Dec','https://www.ukfinance.org.uk/news-and-insight/press-release/uk-finance-predicts-two-speed-mortgage-market-continue-in-2027'],sav:['Savills, family support for first time buyers, 8 Jun','https://www.savills.co.uk/insight-and-opinion/savills-news/391499/first-time-buyers-receive-%C2%A311.0-billion-in-financial-support-from-families'],tpo:['The Private Office survey via Financial Reporter, 10 Aug','https://www.financialreporter.co.uk/80-say-homeownership-is-becoming-increasingly-dependent-on-family-wealth.html'],nw:['Nationwide House Price Index, November','https://www.nationwide.co.uk/media/hpi/reports/annual-house-price-growth-stalls-in-november'],boe:['Bank of England figures via Mortgage Solutions, 30 Nov','https://www.mortgagesolutions.co.uk/mortgage-news/2026/11/30/mortgage-approvals-rise-in-october-but-gross-lending-takes-a-hit-boe/'],ons:['ONS private rents via Mortgage Solutions, 16 Dec','https://www.mortgagesolutions.co.uk/buy-to-let-mortgages/2026/12/16/uk-rental-growth-softens-to-3-6-in-november/'],bar:['Barclays via Mortgage Professional Adviser, 26 Nov','https://www.mpamag.com/uk/mortgage-types/first-time-buyer/first-time-buyers-skip-starter-flats-as-gen-z-eyes-forever-home/598942'],lc:['L&C Mortgages and ONS via Mortgage Solutions, 24 Nov','https://www.mortgagesolutions.co.uk/mortgage-news/2026/11/24/housing-costs-keep-young-adults-living-with-parents-longer-than-planned/'],gov:['GOV.UK, Your First Home','https://www.gov.uk/government/publications/your-first-home/your-first-home']};
-const H=[['5 to 4','The Bank of England vote to hold Bank Rate at 4% on 17 December. Four of the nine wanted a rise to 4.25%.','bank'],['7.34%','Typical standard variable rate. Moving to a 2 year fix saves about £219 a month on average.','wm'],['26%','Rise in the energy price cap from 1 January. A typical bill goes from £1,723 to £2,166 a year.','ofg'],['2.3m','Fixed rate mortgage deals ending in 2027, up from about 1.8 million this year.','ukf'],['53%','Of first time buyers got financial help from family. £11.0bn in total, inheritance included.','sav'],['80%','Of people over 45 say owning a home depends more and more on family wealth.','tpo'],['0.0%','Annual house price growth in November, the weakest since January 2024. Average price £273,104.','nw'],['4.7%','Average rate on newly drawn mortgages in October, up from 4.63%.','boe']];
+const H=[['5 to 4','The Bank of England vote to hold Bank Rate at 4% on 17 December. Four of the nine wanted a rise to 4.25%.','bank'],['7.34%','Typical standard variable rate. A 2 year fix could save about £219 a month on a typical mortgage.','wm'],['26%','Rise in the energy price cap from 1 January. A typical bill goes from £1,723 to £2,166 a year.','ofg'],['2.3m','Fixed rate mortgage deals ending in 2027, up from about 1.8 million this year.','ukf'],['53%','Of first time buyers got financial help from family. £11.0bn in total, inheritance included.','sav'],['80%','Of people over 45 say owning a home depends more and more on family wealth.','tpo'],['0.0%','Annual house price growth in November, the weakest since January 2024. Average price £273,104.','nw'],['4.7%','Average rate on newly drawn mortgages in October, up from 4.63%.','boe']];
 const T=(k,b,l,f,c='',m='',img='')=>({k,b,l,f,c:img?c+' ph':c,m,img});
 const P=[
-{id:'li1',ch:'li',d:'Fri',t:'12:15',h:'One vote. That was the margin.',fmt:'Text post with one image',p:0,src:['bank','ukf','wm'],
+{id:'li1',cc:["hold", "Fixed: tracker wording, not every mortgage. 2.3m (UK Finance): Source page was blocked for today's AI check; the same figure passed yesterday's review. Open the source link and confirm it before posting."],ch:'li',d:'Fri',t:'12:15',h:'One vote. That was the margin.',fmt:'Text post with one image',p:0,src:['bank','ukf','wm'],
 c:`Yesterday the Bank of England held Bank Rate at 4%. The vote was 5 to 4. Four members wanted a rise to 4.25% (MoneyWeek).
 
-So for millions of people who owe, the monthly bill was settled by one vote in a room they will never enter.
+So for everyone on a tracker mortgage, the monthly bill came down to one vote in a room they will never enter.
 
 2.3 million fixed rate deals end in 2027 (UK Finance). The typical standard variable rate is 7.34% (Moneyfacts). The next decision is on 4 February.
 
@@ -203,7 +203,7 @@ If your housing cost could turn on one vote, what would you change first?
 
 #BankOfEngland #InterestRates #Mortgages #UKHousing #Proptech`,
 tiles:[T('Bank of England, 17 Dec','Held by one <u>vote</u>.','5 to 4 to keep Bank Rate at 4%. Four wanted 4.25%.','A home you own, without owing anyone.','','m','1218_li1.jpg')]},
-{id:'li2',ch:'li',d:'Fri',t:'17:30',h:'The Bank of Mum and Dad is the real central bank',fmt:'Text post with one image',p:0,src:['sav','tpo'],
+{id:'li2',cc:["pass", "Savills and The Private Office figures verified; does not blame parents."],ch:'li',d:'Fri',t:'17:30',h:'The Bank of Mum and Dad is the real central bank',fmt:'Text post with one image',p:0,src:['sav','tpo'],
 c:`Forget Threadneedle Street for a second. The bank that really decides who buys a home in Britain is the Bank of Mum and Dad.
 
 53% of first time buyers got financial help from family. Families put in £11.0 billion, inheritance included (Savills).
@@ -218,7 +218,7 @@ Should your family's bank balance decide whether you own a home?
 
 #BankOfMumAndDad #FirstTimeBuyers #WealthGap #UKHousing`,
 tiles:[T('Savills','The real central bank is Mum and <u>Dad</u>.','53% of first time buyers got family help. (Savills)','A home you own, without owing anyone.','','m','1218_li2.jpg')]},
-{id:'li3',ch:'li',d:'Sat',t:'08:00',h:'Prices went nowhere. The door still did not open.',fmt:'Text post with one image',p:0,src:['nw','bar'],
+{id:'li3',cc:["hold", "Nationwide verified. Barclays 49% and 15%: Source page was blocked for today's AI check; the same figure passed yesterday's review. Open the source link and confirm it before posting."],ch:'li',d:'Sat',t:'08:00',h:'Prices went nowhere. The door still did not open.',fmt:'Text post with one image',p:0,src:['nw','bar'],
 c:`House prices went nowhere this year. Nationwide says annual growth was 0.0% in November, the weakest since January 2024. The average home: £273,104.
 
 Nationwide also says prices compared with incomes are at their lowest level since the end of 2013.
@@ -233,7 +233,7 @@ What would actually get you through the door: lower prices, lower rates, or no d
 
 #HousePrices #FirstTimeBuyers #UKHousing #Proptech`,
 tiles:[T('Nationwide, November','Prices <u>flat</u>. Door still shut.','Annual growth 0.0%, the weakest since January 2024.','A home you own, without owing anyone.','','m','1218_li3.jpg')]},
-{id:'li4',ch:'li',d:'Sat',t:'11:00',h:'Poll: what will hit your January hardest?',fmt:'Poll',p:0,src:['ofg','wm'],
+{id:'li4',cc:["pass", "Ofgem and Moneyfacts figures verified; fair poll."],ch:'li',d:'Sat',t:'11:00',h:'Poll: what will hit your January hardest?',fmt:'Poll',p:0,src:['ofg','wm'],
 c:`Energy bills rise 26% from 1 January: a typical bill goes from £1,723 to £2,166 a year (Ofgem). The typical standard variable mortgage rate is 7.34% (Moneyfacts).
 
 So, honestly:
@@ -248,19 +248,19 @@ We built Bayuti so that your home stops being a debt. A home you own, without ow
 
 #CostOfLiving #EnergyBills #UKHousing #Proptech`,
 tiles:[T('Poll','What hits your January <u>hardest</u>?','Energy, mortgage or rent, Christmas, or something else?','Vote on LinkedIn.','','m','1218_fb2.jpg')]},
-{id:'fb1',ch:'fb',d:'Fri',t:'13:00',h:'Rates held at 4%: what it means for you',fmt:'Text post with explainer image',p:0,src:['bank','wm'],
+{id:'fb1',cc:["fix", "Fixed: £219 now described as a Moneyfacts estimate for a typical mortgage, not an average."],ch:'fb',d:'Fri',t:'13:00',h:'Rates held at 4%: what it means for you',fmt:'Text post with explainer image',p:0,src:['bank','wm'],
 c:`The Bank of England kept Bank Rate at 4% yesterday. It was close: 5 votes to 4 (MoneyWeek). Here is what it means for you, plainly.
 
 On a tracker: Bank Rate did not move, so your payment should not change because of this decision.
 On a fix: nothing changes until your deal ends. Find your end date.
-On your lender's standard variable rate: the typical rate is 7.34%. Moving to a 2 year fix saves about £219 a month on average (Moneyfacts).
+On your lender's standard variable rate: the typical rate is 7.34%. Moneyfacts estimates that moving from the typical standard variable rate to a 2 year fix could save someone on a typical mortgage about £219 a month.
 Renting: landlords with mortgages feel rate changes too.
 
 The next decision is on 4 February. You do not have to work this out alone. Drop your question below and our team will answer.
 
 Get the app: bayuti.com/download`,
 tiles:[T('Plain English','Held at 4%. What it means for <u>you</u>.','Tracker, fix, standard variable rate or renting.','Questions? Ask us below.','','m','1218_fb1.jpg')]},
-{id:'fb2',ch:'fb',d:'Fri',t:'19:30',h:'Energy bills up 26% in January: five things to do now',fmt:'Text post with checklist image',p:0,src:['ofg'],
+{id:'fb2',cc:["pass", "Ofgem figures verified; points to free debt advice."],ch:'fb',d:'Fri',t:'19:30',h:'Energy bills up 26% in January: five things to do now',fmt:'Text post with checklist image',p:0,src:['ofg'],
 c:`From 1 January the energy price cap rises 26%. A typical household bill goes from £1,723 to £2,166 a year (Ofgem).
 
 Here is what you can do before it lands.
@@ -273,7 +273,7 @@ Here is what you can do before it lands.
 
 We are here for you. Ask anything below and our team will reply.`,
 tiles:[T('Ofgem','Energy bills up <u>26%</u>.','Typical bill £1,723 to £2,166 a year from 1 January.','We are here to help.','','m','1218_fb2.jpg')]},
-{id:'fb3',ch:'fb',d:'Fri',t:'21:00',h:'Group conversation starter',fmt:'Post in home buying groups, from a named team member',p:0,src:['sav'],
+{id:'fb3',cc:["fix", "Replace [your name] with the real first name of the team member posting before it goes out."],ch:'fb',d:'Fri',t:'21:00',h:'Group conversation starter',fmt:'Post in home buying groups, from a named team member',p:0,src:['sav'],
 c:`Hi all, I am [your name] and I work at Bayuti, so take that into account. No links, no pitch, a genuine question.
 
 Savills found 53% of first time buyers had financial help from family. 64% used their own savings too.
@@ -287,7 +287,7 @@ D) Still trying, no family help available
 
 No judgement either way. I will pull together what this group says and share it back here.`,
 tiles:[T('Let us talk','Did family <u>help</u>?','53% of first time buyers got family help. (Savills)','Own together. Owe no one.','','m','1218_fb3.jpg')]},
-{id:'fb4',ch:'fb',d:'Sat',t:'09:00',h:'Your First Home: the facts before pre registration opens',fmt:'Text post with image',p:0,src:['gov'],
+{id:'fb4',cc:["pass", "Every Your First Home detail matches GOV.UK; downsides covered."],ch:'fb',d:'Sat',t:'09:00',h:'Your First Home: the facts before pre registration opens',fmt:'Text post with image',p:0,src:['gov'],
 c:`Your First Home, the new government scheme for first time buyers in England, opens for pre registration by the end of December. Here are the facts, plainly (GOV.UK).
 
 1. Deposit from 2.5% of the price.
@@ -301,7 +301,7 @@ A smaller deposit helps you through the door. It also means owing two lenders in
 
 Questions? Ask below and our team will help you understand your options.`,
 tiles:[T('Your First Home','2.5% deposit. Two <u>loans</u>.','Mortgage plus a 20% government equity loan. New builds in England.','Know the facts first.','','m','1218_fb4.jpg')]},
-{id:'ig1',ch:'ig',d:'Fri',t:'12:30',h:'Saved by one vote: your January, explained',fmt:'Carousel, 6 slides, 4:5',p:0,src:['bank','wm','ofg','ukf'],
+{id:'ig1',cc:["hold", "Fixed: £219 wording on tile 3. 2.3m (UK Finance): Source page was blocked for today's AI check; the same figure passed yesterday's review. Open the source link and confirm it before posting."],ch:'ig',d:'Fri',t:'12:30',h:'Saved by one vote: your January, explained',fmt:'Carousel, 6 slides, 4:5',p:0,src:['bank','wm','ofg','ukf'],
 c:`The Bank of England held rates by one vote. Here is what that means for your January. Swipe.
 
 1. Bank Rate stays at 4%. The vote was 5 to 4 (MoneyWeek).
@@ -313,8 +313,8 @@ c:`The Bank of England held rates by one vote. Here is what that means for your 
 Save this and send it to whoever does the bills in your house.
 
 #BankOfEngland #MoneyTips #UKHousing #FirstTimeBuyer #HalalFinance`,
-tiles:[T('Swipe','Saved by one <u>vote</u>.','What this week means for your January.','1 of 6','','m','1218_ig1.jpg'),T('The vote','5 to 4','To hold Bank Rate at 4%. Four wanted 4.25%. (MoneyWeek)','2 of 6','l'),T('Standard variable rate','7.34%','The typical SVR. A 2 year fix saves about £219 a month on average. (Moneyfacts)','3 of 6'),T('Energy, from 1 January','26%','Typical bill £1,723 to £2,166 a year. (Ofgem)','4 of 6','l'),T('Coming in 2027','2.3m','Fixed rate deals ending. (UK Finance)','5 of 6'),T('There is another way','Own together. Owe no one.','A home you own, without owing anyone.','6 of 6','g','m')]},
-{id:'ig2',ch:'ig',d:'Fri',t:'18:30',h:'Me when the vote came in at 5 to 4',fmt:'Single image meme, 4:5',p:0,src:['bank','wm'],
+tiles:[T('Swipe','Saved by one <u>vote</u>.','What this week means for your January.','1 of 6','','m','1218_ig1.jpg'),T('The vote','5 to 4','To hold Bank Rate at 4%. Four wanted 4.25%. (MoneyWeek)','2 of 6','l'),T('Standard variable rate','7.34%','The typical SVR. A 2 year fix could save about £219 a month on a typical mortgage. (Moneyfacts)','3 of 6'),T('Energy, from 1 January','26%','Typical bill £1,723 to £2,166 a year. (Ofgem)','4 of 6','l'),T('Coming in 2027','2.3m','Fixed rate deals ending. (UK Finance)','5 of 6'),T('There is another way','Own together. Owe no one.','A home you own, without owing anyone.','6 of 6','g','m')]},
+{id:'ig2',cc:["pass", "Vote figures verified; generic meme, no real person implied."],ch:'ig',d:'Fri',t:'18:30',h:'Me when the vote came in at 5 to 4',fmt:'Single image meme, 4:5',p:0,src:['bank','wm'],
 c:`Me with a tracker mortgage watching the Bank of England vote 5 to 4 to hold rates: 😮‍💨
 
 Four of the nine wanted a rise to 4.25% (MoneyWeek). Next decision: 4 February.
@@ -323,13 +323,13 @@ Tag the friend who refreshed the news at 12:01. Or skip the suspense entirely. O
 
 #BankOfEngland #MoneyMemes #Mortgage #UKHousing`,
 tiles:[T('5 to 4','Me when the vote came in at 5 to <u>4</u>.','Bank Rate held at 4%. Four wanted a rise. (MoneyWeek)','Own together. Owe no one.','','m','1218_ig2.jpg')]},
-{id:'ig3',ch:'ig',d:'Fri',t:'21:30',h:'Stories: poll, quiz, reveal, link',fmt:'4 stories, 9:16, with stickers',p:0,src:['sav'],
+{id:'ig3',cc:["pass", "Savills figures verified; fair quiz."],ch:'ig',d:'Fri',t:'21:30',h:'Stories: poll, quiz, reveal, link',fmt:'4 stories, 9:16, with stickers',p:0,src:['sav'],
 c:`Story 1, poll sticker: "Did family help you buy, or will they need to?" Yes / No
 Story 2, quiz sticker: "What share of first time buyers got financial help from family?" 21% / 37% / 53% (correct)
 Story 3, reveal: "53%. Families put in £11.0 billion, inheritance included. (Savills)"
 Story 4, link sticker: "No family bank? Start with your Bayuti Score" to bayuti.com/download`,
 tiles:[T('Quick poll','Did family <u>help</u>?','Yes  /  No','1 of 4','s','m','1218_ig3.jpg'),T('Quiz','What share of first time buyers got family help?','21%  /  37%  /  53%','2 of 4','s l','m'),T('The answer','53%','£11.0 billion from families, inheritance included. (Savills)','3 of 4','s'),T('Your move','No family bank? Start here.','Get your Bayuti Score. Link below.','4 of 4','s g','m')]},
-{id:'ig4',ch:'ig',d:'Sat',t:'08:30',h:'Your January money check, in five slides',fmt:'Carousel, 5 slides, 4:5',p:0,src:['ofg','wm','ukf','ons'],
+{id:'ig4',cc:["hold", "Ofgem and Moneyfacts verified. 2.3m (UK Finance) and £1,415 (ONS): Source page was blocked for today's AI check; the same figure passed yesterday's review. Open the source link and confirm it before posting."],ch:'ig',d:'Sat',t:'08:30',h:'Your January money check, in five slides',fmt:'Carousel, 5 slides, 4:5',p:0,src:['ofg','wm','ukf','ons'],
 c:`Your January money check. Swipe before the bills land.
 
 1. Energy: the price cap rises 26% on 1 January. Typical bill £2,166 a year (Ofgem).
@@ -340,15 +340,15 @@ c:`Your January money check. Swipe before the bills land.
 
 #MoneyTips #January #UKHousing #FirstTimeBuyer #HalalFinance`,
 tiles:[T('Swipe','Your January money <u>check</u>','Energy, mortgage, fixes and rent in one swipe.','1 of 5','','m','1218_fb1.jpg'),T('Energy','£2,166','Typical yearly bill from 1 January, up 26%. (Ofgem)','2 of 5','l'),T('Standard variable rate','7.34%','The typical SVR. Check if you are on it. (Moneyfacts)','3 of 5'),T('Renting','£1,415','Average UK rent a month. (ONS)','4 of 5','l'),T('Or skip the debt','Own together. Owe no one.','Bayuti. Link in bio.','5 of 5','g','m')]},
-{id:'tt1',ch:'tt',d:'Fri',t:'13:30',h:'Hot take: your mortgage was decided by one vote',fmt:'Contrarian one liner, 15 seconds',p:0,src:['bank','ukf'],
-c:`ON SCREEN (0s): "Hot take: your mortgage was decided by one vote yesterday."
+{id:'tt1',cc:["hold", "Fixed: tracker wording. 2.3m (UK Finance): Source page was blocked for today's AI check; the same figure passed yesterday's review. Open the source link and confirm it before posting."],ch:'tt',d:'Fri',t:'13:30',h:'Hot take: Bank Rate came down to one vote',fmt:'Contrarian one liner, 15 seconds',p:0,src:['bank','ukf'],
+c:`ON SCREEN (0s): "Hot take: if you are on a tracker, your mortgage came down to one vote yesterday."
 SHOT: sitting on the bed in a rented room, deadpan to camera.
 VOICEOVER (3s): "The Bank of England held rates at 4%. The vote was 5 to 4."
 VOICEOVER (6s): "Four people wanted a rise. And 2.3 million fixed deals end next year, says UK Finance."
 VOICEOVER (11s): "So we built a way to own a home that does not hang on a vote. A home you own, without owing anyone."
 CAPTION: One vote. Millions of bills. #bankofengland #mortgage #moneytok #ukhousing`,
-tiles:[T('Hot take','Your mortgage, decided by one <u>vote</u>.','5 to 4 to hold Bank Rate at 4%. (MoneyWeek)','A home you own, without owing anyone.','s','m','1218_tt1.jpg')]},
-{id:'tt2',ch:'tt',d:'Fri',t:'16:30',h:'No rich parents? This one is for you.',fmt:'Talking head, 20 seconds',p:0,src:['sav','lc'],
+tiles:[T('Hot take','Bank Rate, decided by one <u>vote</u>.','5 to 4 to hold Bank Rate at 4%. (MoneyWeek)','A home you own, without owing anyone.','s','m','1218_tt1.jpg')]},
+{id:'tt2',cc:["hold", "Savills verified. L&C 63% and 40%: Source page was blocked for today's AI check; the same figure passed yesterday's review. Open the source link and confirm it before posting."],ch:'tt',d:'Fri',t:'16:30',h:'No rich parents? This one is for you.',fmt:'Talking head, 20 seconds',p:0,src:['sav','lc'],
 c:`HOOK (0s): "53% of first time buyers had help from family. This is for everyone else."
 ON SCREEN (2s): "53% got family help (Savills)"
 POINT (4s): "Families put £11.0 billion into first homes, inheritance included. That is Savills, not me."
@@ -356,7 +356,7 @@ TURN (10s): "And 63% of young adults planned to move out by 24. Only 40% have, o
 CTA (15s): "No family bank? There is another way to own. Own together. Owe no one. Follow."
 CAPTION: Filmed from my childhood bedroom, obviously #bankofmumanddad #firsttimebuyer #moneytok #ukhousing`,
 tiles:[T('No family bank?','This one is for <u>you</u>.','53% of first time buyers got family help. (Savills)','Own together. Owe no one.','s','m','1218_tt2.jpg')]},
-{id:'tt3',ch:'tt',d:'Fri',t:'19:30',h:'POV: prices went nowhere and you still cannot buy',fmt:'Skit, 15 seconds, trending audio',p:0,src:['nw','bar'],
+{id:'tt3',cc:["hold", "Nationwide verified. Barclays 49%: Source page was blocked for today's AI check; the same figure passed yesterday's review. Open the source link and confirm it before posting."],ch:'tt',d:'Fri',t:'19:30',h:'POV: prices went nowhere and you still cannot buy',fmt:'Skit, 15 seconds, trending audio',p:0,src:['nw','bar'],
 c:`ON SCREEN (0s): "POV: house prices went nowhere all year and you still cannot buy"
 SHOT: a couple at the window of a rented flat, looking at the houses opposite. Slow turn to camera. Shrug.
 ON SCREEN (5s): "Annual house price growth: 0.0% (Nationwide, November)"
@@ -364,7 +364,7 @@ VOICEOVER (8s): "Prices stood still. But 49% of renters say the deposit is the w
 VOICEOVER (12s): "So we built a way in without more debt. Own together. Owe no one."
 CAPTION: The view is free, the house is not #househunting #firsttimebuyer #ukhousing #moneytok`,
 tiles:[T('POV','Prices <u>flat</u>. Still looking.','Annual growth 0.0% in November. (Nationwide)','Own together. Owe no one.','s','m','1218_tt3.jpg')]},
-{id:'tt4',ch:'tt',d:'Sat',t:'07:30',h:'Three numbers to know before January',fmt:'Green screen over the figures, 20 seconds',p:0,src:['ofg','wm'],
+{id:'tt4',cc:["pass", "All figures verified; calm tone."],ch:'tt',d:'Sat',t:'07:30',h:'Three numbers to know before January',fmt:'Green screen over the figures, 20 seconds',p:0,src:['ofg','wm'],
 c:`HOOK (0s): "Three numbers to know before January. 20 seconds."
 ON SCREEN (2s): "26%. 7.34%. 4 February."
 POINT (4s): "26%: the energy price cap rise on 1 January, says Ofgem. A typical bill goes to £2,166 a year."
@@ -373,7 +373,7 @@ POINT (13s): "4 February: the next Bank of England rate decision."
 CTA (16s): "Want a home that does not run on interest? Follow us."
 CAPTION: Set a reminder, not a panic #january #mortgage #energybills #moneytok`,
 tiles:[T('Before January','Three <u>numbers</u> to know.','26% energy cap rise. 7.34% typical SVR. 4 February rate decision.','Own together. Owe no one.','s','m','1218_tt4.jpg')]},
-{id:'ctl1',ch:'cig',d:'Fri',t:'14:00',h:'Chapter 1: Decided in a room you will never enter',fmt:'Carousel or reel',p:1,src:['bank','sav'],
+{id:'ctl1',cc:["pass", "Figures verified; caring tone. Product story, so sign off."],ch:'cig',d:'Fri',t:'14:00',h:'Chapter 1: Decided in a room you will never enter',fmt:'Carousel or reel',p:1,src:['bank','sav'],
 c:`Chapter 1: Decided in a room you will never enter.
 
 Yesterday nine people voted on the price of borrowing for the whole country. It ended 5 to 4 to hold Bank Rate at 4% (MoneyWeek).
@@ -390,7 +390,7 @@ Chapter 2 tonight.
 
 #CrowdtoLive #FirstHome #GenerationRent`,
 tiles:[T('CrowdtoLive® story','Chapter 1: Decided in a room you will never <u>enter</u>','One vote. One family. Neither of them is you.','Chapter 2 tonight','','m','1218_ctl1.jpg')]},
-{id:'ctl2',ch:'cig',d:'Fri',t:'20:00',h:'Chapter 2: Own it together',fmt:'Reel with simple animated diagram',p:1,src:[],
+{id:'ctl2',cc:["pass", "Product wording balanced and says rent can change. Sign off."],ch:'cig',d:'Fri',t:'20:00',h:'Chapter 2: Own it together',fmt:'Reel with simple animated diagram',p:1,src:[],
 c:`Chapter 2: Own it together.
 
 CrowdtoLive® by Bayuti. The home is bought jointly: part by you, part by investors.
@@ -403,7 +403,7 @@ Chapter 3 tomorrow morning.
 
 #CrowdtoLive #HalalHome #IslamicFinance`,
 tiles:[T('CrowdtoLive® story','Chapter 2: Own it <u>together</u>','Buy jointly. Live in it. Own more over time. No interest.','Chapter 3 tomorrow','','m','1218_ctl2.jpg')]},
-{id:'ctl3',ch:'cig',d:'Sat',t:'08:15',h:'Chapter 3: One app, start to finish',fmt:'Screen recording of the app with captions',p:1,src:[],
+{id:'ctl3',cc:["fix", "Fixed: now says rent on the share you do not own can still change. Sign off must confirm each app step is live."],ch:'cig',d:'Sat',t:'08:15',h:'Chapter 3: One app, start to finish',fmt:'Screen recording of the app with captions',p:1,src:[],
 c:`Chapter 3: One app, start to finish.
 
 Your story runs in one place:
@@ -411,7 +411,7 @@ Step 1. Your Bayuti Score. How ready you are to buy in your city, from your real
 Step 2. Homes you can actually afford, filtered to you.
 Step 3. Co own it with CrowdtoLive®.
 
-No waiting on a family gift. No interest rate to watch on 4 February.
+No waiting on a family gift. No mortgage rate to watch on 4 February. The rent on the share you do not own yet can still change over time.
 
 The product you did not know you wanted. Now it exists.
 
@@ -419,7 +419,7 @@ Chapter 4 at lunch.
 
 #CrowdtoLive #HomeBuying #Proptech`,
 tiles:[T('CrowdtoLive® story','Chapter 3: One <u>app</u>','1 Your Bayuti Score  2 Homes you can afford  3 Co own it','Chapter 4 at lunch','','m','1218_ctl3.jpg')]},
-{id:'ctl4',ch:'cig',d:'Sat',t:'11:30',h:'Chapter 4: Your own front door',fmt:'Single image plus link',p:1,src:[],
+{id:'ctl4',cc:["pass", "Sign off must confirm the four cities."],ch:'cig',d:'Sat',t:'11:30',h:'Chapter 4: Your own front door',fmt:'Single image plus link',p:1,src:[],
 c:`Chapter 4: Your own front door.
 
 You do not have to wait for a family gift, a rate cut or a lucky vote. CrowdtoLive® by Bayuti is a full process in one app: know where you stand, find a home that fits, and co own it.
@@ -430,12 +430,12 @@ Looking in Manchester, Bradford, Birmingham or London? Start with your Bayuti Sc
 
 #CrowdtoLive #Manchester #Bradford #Birmingham #London`,
 tiles:[T('CrowdtoLive®','Your own front <u>door</u>.','Know where you stand. Find a home that fits. Co own it.','bayuti.com/download','','m','1218_ctl4.jpg')]},
-{id:'cli1',ch:'cli',d:'Fri',t:'12:45',h:'One vote should not decide your home',fmt:'Text post with one image',p:1,src:['bank','wm'],
+{id:'cli1',cc:["fix", "Fixed: says it takes the mortgage rate out of the picture, not the vote. Figures verified."],ch:'cli',d:'Fri',t:'12:45',h:'One vote should not decide your home',fmt:'Text post with one image',p:1,src:['bank','wm'],
 c:`Yesterday the Bank of England held Bank Rate at 4% by 5 votes to 4 (MoneyWeek). The next decision is on 4 February.
 
 For a homebuyer, that is the real problem: the biggest cost in your life can move on a single vote. The typical standard variable rate is already 7.34% (Moneyfacts).
 
-CrowdtoLive® takes the vote out of the picture. The home is bought jointly, part by you and part by investors. You live in it, pay rent only on the share you do not own yet, and buy more over time, aiming for full ownership. No interest is charged, so there is no mortgage rate to reprice. The rent can still change over time. Shariah compliant.
+CrowdtoLive® takes the mortgage rate out of the picture. The home is bought jointly, part by you and part by investors. You live in it, pay rent only on the share you do not own yet, and buy more over time, aiming for full ownership. No interest is charged, so there is no mortgage rate to reprice. The rent can still change over time. Shariah compliant.
 
 The product you did not know you wanted. Now it exists.
 
@@ -443,7 +443,7 @@ How much of your team's money stress comes down to a rate nobody in the room con
 
 #CrowdtoLive #HomeOwnership #InterestRates #Proptech`,
 tiles:[T('CrowdtoLive®','One vote should not decide your <u>home</u>.','Bank Rate held at 4%, 5 to 4. (MoneyWeek)','A home you own, without owing anyone.','','m','1218_li1.jpg')]},
-{id:'cli2',ch:'cli',d:'Fri',t:'18:00',h:'Family money is the new deposit',fmt:'Text post with one image',p:1,src:['sav','tpo'],
+{id:'cli2',cc:["pass", "Savills and The Private Office figures verified; product description consistent."],ch:'cli',d:'Fri',t:'18:00',h:'Family money is the new deposit',fmt:'Text post with one image',p:1,src:['sav','tpo'],
 c:`53% of first time buyers got financial help from family, £11.0 billion in total with inheritance (Savills). 80% of people over 45 say owning a home depends more and more on family wealth (The Private Office survey).
 
 That leaves a hard question for everyone whose family cannot help: what is the route in?
@@ -454,7 +454,7 @@ Should owning a home depend on who your parents are?
 
 #CrowdtoLive #FirstTimeBuyers #WealthGap #Proptech`,
 tiles:[T('CrowdtoLive®','Family money is the new <u>deposit</u>.','53% of first time buyers got family help. (Savills)','A home you own, without owing anyone.','','m','1218_li2.jpg')]},
-{id:'cli3',ch:'cli',d:'Sat',t:'08:30',h:'Prices flat, borrowing up, buyers still outside',fmt:'Text post',p:1,src:['nw','boe'],
+{id:'cli3',cc:["pass", "Nationwide and Bank of England figures verified."],ch:'cli',d:'Sat',t:'08:30',h:'Prices flat, borrowing up, buyers still outside',fmt:'Text post',p:1,src:['nw','boe'],
 c:`House prices: flat, 0.0% annual growth in November (Nationwide). Mortgage rates: the average rate on newly drawn mortgages rose to 4.7% in October, from 4.63% (Bank of England).
 
 Prices stand still, the cost of borrowing creeps up, and the first time buyer is still on the outside.
@@ -465,7 +465,7 @@ What would change for your team if buying did not depend on borrowing?
 
 #CrowdtoLive #HousePrices #HomeOwnership #Proptech`,
 tiles:[T('CrowdtoLive®','Prices flat. Borrowing <u>up</u>.','0.0% price growth (Nationwide). 4.7% on new mortgages (Bank of England).','A home you own, without owing anyone.','l','m','1218_li3.jpg')]},
-{id:'cli4',ch:'cli',d:'Sat',t:'11:15',h:'Poll: does owning a home now depend on family money?',fmt:'Poll',p:0,src:['tpo'],
+{id:'cli4',cc:["pass", "The Private Office 80% verified; fair poll."],ch:'cli',d:'Sat',t:'11:15',h:'Poll: does owning a home now depend on family money?',fmt:'Poll',p:0,src:['tpo'],
 c:`80% of people over 45 say owning a home depends more and more on family wealth (The Private Office survey).
 
 Do you agree?
@@ -480,7 +480,7 @@ We built CrowdtoLive® around the answers people give us. Tell us yours.
 
 #CrowdtoLive #FirstTimeBuyers #UKHousing`,
 tiles:[T('CrowdtoLive® poll','Does it depend on family <u>money</u>?','80% of over 45s say more and more. (The Private Office)','Vote on LinkedIn.','','m','1218_fb3.jpg')]},
-{id:'cfb1',ch:'cfb',d:'Fri',t:'13:30',h:'Rates held: how CrowdtoLive® works when rates move',fmt:'Text post with explainer image',p:1,src:['bank'],
+{id:'cfb1',cc:["pass", "Figures verified; says rent can still change. Sign off."],ch:'cfb',d:'Fri',t:'13:30',h:'Rates held: how CrowdtoLive® works when rates move',fmt:'Text post with explainer image',p:1,src:['bank'],
 c:`The Bank of England held Bank Rate at 4% yesterday, by 5 votes to 4 (MoneyWeek). People ask us what rate changes mean for CrowdtoLive®. Here it is in plain English.
 
 1. The home is bought jointly: part by you, part by investors.
@@ -494,14 +494,14 @@ We are here for you. Ask us anything below, no question is too basic.
 
 Get the app: bayuti.com/download`,
 tiles:[T('CrowdtoLive®, in plain English','When rates <u>move</u>','1 Buy together  2 Live in it  3 No interest  4 Own more over time','bayuti.com/download','','m','1218_ctl3.jpg')]},
-{id:'cfb2',ch:'cfb',d:'Fri',t:'20:30',h:'Family help with a deposit: the facts',fmt:'Text post with checklist image',p:0,src:['sav'],
+{id:'cfb2',cc:["fix", "Fixed: age comparison now matches Savills (63% aged 20 to 24, 44% aged 45 and over)."],ch:'cfb',d:'Fri',t:'20:30',h:'Family help with a deposit: the facts',fmt:'Text post with checklist image',p:0,src:['sav'],
 c:`Wondering if everyone else is getting help from family? Here are the facts (Savills).
 
 1. 53% of first time buyers had financial help from family.
 2. 32% got an outright gift. 16% got a loan.
 3. 14% used inherited money.
 4. 64% used their own savings too, on average £24,261.
-5. Younger buyers get help most often: 63% of those aged 20 to 24.
+5. Younger buyers are more likely to get help: 63% of those aged 20 to 24, against 44% of those aged 45 and over.
 
 So if your family cannot help, you are not failing. You are in a very big group, and there are other routes.
 
@@ -509,7 +509,7 @@ The first step is knowing your own numbers. Your Bayuti Score gives you a starti
 
 We are here for you: bayuti.com/download`,
 tiles:[T('The facts','Is everyone getting <u>help</u>?','53% of first time buyers had family help. (Savills)','A home you own, without owing anyone.','','m','1218_ig3.jpg')]},
-{id:'cfb3',ch:'cfb',d:'Sat',t:'09:30',h:'What changes in January, and where co owning fits',fmt:'Text post with image',p:1,src:['ofg','wm','bank'],
+{id:'cfb3',cc:["pass", "Figures verified; says rent can still change."],ch:'cfb',d:'Sat',t:'09:30',h:'What changes in January, and where co owning fits',fmt:'Text post with image',p:1,src:['ofg','wm','bank'],
 c:`January brings a few changes. Here they are, plainly.
 
 Energy: the price cap rises 26% on 1 January. A typical bill goes from £1,723 to £2,166 a year (Ofgem).
@@ -519,7 +519,7 @@ Co owning with CrowdtoLive®: no interest is charged, so there is no mortgage ra
 
 Questions? Ask below and we will answer.`,
 tiles:[T('January','What changes, <u>plainly</u>.','Energy, mortgages, renting and co owning.','Know the facts, then decide.','l','m','1218_tt4.jpg')]},
-{id:'cfb4',ch:'cfb',d:'Sat',t:'11:45',h:'Group conversation starter',fmt:'Post in home buying groups, from a named team member',p:0,src:['sav'],
+{id:'cfb4',cc:["fix", "Replace [your name] with the real first name of the team member posting before it goes out."],ch:'cfb',d:'Sat',t:'11:45',h:'Group conversation starter',fmt:'Post in home buying groups, from a named team member',p:0,src:['sav'],
 c:`Hi all, I am [your name] and I work at Bayuti on CrowdtoLive®, so take that into account. No links, I am genuinely curious.
 
 Savills found 53% of first time buyers had help from family. So for everyone else: what is your plan?

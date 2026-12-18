@@ -1,0 +1,218 @@
+{
+ "day": "20261218",
+ "posts": {
+  "li1": {
+   "verdict": "hold",
+   "issues": [
+    "Source fetch was blocked for the reviewer today (UK Finance); figure(s) '2.3 million fixed rate deals end in 2027' could not be checked. Release once someone opens the link and confirms, or remove the figure.",
+    "'for millions of people who owe, the monthly bill was settled by one vote' overstates: the hold changes nothing for fixed rate borrowers; only trackers follow Bank Rate directly.",
+    "Verified: 4%, 5 to 4, four wanted 4.25%, next decision 4 February (MoneyWeek); SVR 7.34% (Moneyfacts via What Mortgage)."
+   ],
+   "suggested": "Replace 'So for millions of people who owe, the monthly bill was settled by one vote in a room they will never enter.' with 'So for everyone on a tracker mortgage, the monthly bill came down to one vote in a room they will never enter.'"
+  },
+  "li2": {
+   "verdict": "pass",
+   "issues": [
+    "Savills 53%, £11.0bn incl. inheritance and TPO 80% of 2,126 adults aged 45 and over verified. Framing explicitly does not blame parents or older people."
+   ],
+   "suggested": ""
+  },
+  "li3": {
+   "verdict": "hold",
+   "issues": [
+    "Source fetch was blocked for the reviewer today (Barclays via MPA); figure(s) 49% and 15% could not be checked. Release once someone opens the link and confirms, or remove the figure.",
+    "Nationwide 0.0%, weakest since January 2024, £273,104 and 'prices relative to incomes lowest since Q4 2013' verified."
+   ],
+   "suggested": ""
+  },
+  "li4": {
+   "verdict": "pass",
+   "issues": [
+    "Ofgem 26%, £1,723 to £2,166 (annualised, typical dual fuel direct debit) and Moneyfacts 7.34% verified. Poll options fair. Strictly it is the price cap, not every bill, that rises 26%; acceptable as the typical bill rises by that amount."
+   ],
+   "suggested": ""
+  },
+  "fb1": {
+   "verdict": "fix",
+   "issues": [
+    "'saves about £219 a month on average' misstates the source: Moneyfacts says moving from the SVR to a 2 year fix saved someone on a typical mortgage £219 a month. It is an illustration, not an average, and should not read as a promise.",
+    "Other figures verified (MoneyWeek, Moneyfacts). Team answering mortgage questions must not stray into advice."
+   ],
+   "suggested": "Replace 'Moving to a 2 year fix saves about £219 a month on average (Moneyfacts).' with 'Moneyfacts estimates that moving from the typical standard variable rate to a 2 year fix could save someone on a typical mortgage about £219 a month.'"
+  },
+  "fb2": {
+   "verdict": "pass",
+   "issues": [
+    "Ofgem figures verified (25 Nov release; £2,166 is annualised if sustained). Practical checklist with debt advice signpost: good Consumer Duty practice."
+   ],
+   "suggested": ""
+  },
+  "fb3": {
+   "verdict": "fix",
+   "issues": [
+    "Group post must come from a named team member; '[your name]' placeholder still in copy.",
+    "Savills 53% and 64% verified; poll options fair."
+   ],
+   "suggested": "Replace '[your name]' with the real first name of the team member who posts it, e.g. 'Hi all, I am Sara and I work at Bayuti'."
+  },
+  "fb4": {
+   "verdict": "pass",
+   "issues": [
+    "Every GOV.UK detail verified: 2.5%, 20% equity loan, 0% years 1 to 5, 1.5% year 6, 3% from year 7, interest does not reduce the loan, new build England within local cap, £110k/£140k, pre registration by end Dec 2026, applications Feb 2027, sales Apr 2027, repayment mortgage. Balanced."
+   ],
+   "suggested": ""
+  },
+  "ig1": {
+   "verdict": "hold",
+   "issues": [
+    "Source fetch was blocked for the reviewer today (UK Finance); figure(s) slide 5 '2.3m' could not be checked. Release once someone opens the link and confirms, or remove the figure.",
+    "Slide 3 tile '2 year fix saves about £219 a month on average' misstates Moneyfacts (typical mortgage illustration, not average).",
+    "Vote, 4%, 4.25%, 7.34%, Ofgem 26% and £1,723 to £2,166 verified."
+   ],
+   "suggested": "Tile 3: replace 'The typical SVR. A 2 year fix saves about £219 a month on average. (Moneyfacts)' with 'The typical SVR. A 2 year fix could save about £219 a month on a typical mortgage. (Moneyfacts)'. Apply the same change to the 7.34% hook in H."
+  },
+  "ig2": {
+   "verdict": "pass",
+   "issues": [
+    "MoneyWeek vote and 4 February verified. Generic meme, no real person implied."
+   ],
+   "suggested": ""
+  },
+  "ig3": {
+   "verdict": "pass",
+   "issues": [
+    "Savills 53% and £11.0bn incl. inheritance verified. Quiz answer correct, distractors fair."
+   ],
+   "suggested": ""
+  },
+  "ig4": {
+   "verdict": "hold",
+   "issues": [
+    "Source fetch was blocked for the reviewer today (UK Finance; ONS via Mortgage Solutions); figure(s) '2.3 million' and '£1,415' could not be checked. Release once someone opens the link and confirms, or remove the figure.",
+    "Ofgem 26%, £2,166 and Moneyfacts 7.34% verified."
+   ],
+   "suggested": ""
+  },
+  "tt1": {
+   "verdict": "hold",
+   "issues": [
+    "Source fetch was blocked for the reviewer today (UK Finance); figure(s) '2.3 million fixed deals' could not be checked. Release once someone opens the link and confirms, or remove the figure.",
+    "'your mortgage was decided by one vote' overstates: the hold changed nothing for fixed rate borrowers.",
+    "Vote and 4% verified (MoneyWeek)."
+   ],
+   "suggested": "Replace ON SCREEN 'Hot take: your mortgage was decided by one vote yesterday.' with 'Hot take: if you are on a tracker, your mortgage came down to one vote yesterday.' and tile 'Your mortgage, decided by one <u>vote</u>.' with 'Bank Rate, decided by one <u>vote</u>.'"
+  },
+  "tt2": {
+   "verdict": "hold",
+   "issues": [
+    "Source fetch was blocked for the reviewer today (L&C via Mortgage Solutions); figure(s) 63% and 40% could not be checked. Release once someone opens the link and confirms, or remove the figure.",
+    "Savills 53% and £11.0bn verified. Tone fine, no group mocked."
+   ],
+   "suggested": ""
+  },
+  "tt3": {
+   "verdict": "hold",
+   "issues": [
+    "Source fetch was blocked for the reviewer today (Barclays via MPA); figure(s) 49% could not be checked. Release once someone opens the link and confirms, or remove the figure.",
+    "Nationwide 0.0% verified."
+   ],
+   "suggested": ""
+  },
+  "tt4": {
+   "verdict": "pass",
+   "issues": [
+    "Ofgem 26%, £2,166, Moneyfacts 7.34%, 4 February verified. 'Set a reminder, not a panic' is good Consumer Duty tone. 'Does not run on interest' is a claim about Bayuti's own model only."
+   ],
+   "suggested": ""
+  },
+  "ctl1": {
+   "verdict": "pass",
+   "issues": [
+    "5 to 4, 4% (MoneyWeek) and Savills 53% verified. Empathetic, no pressure. p:1 sign off."
+   ],
+   "suggested": ""
+  },
+  "ctl2": {
+   "verdict": "pass",
+   "issues": [
+    "No figures. Product description consistent with approved wording, includes 'rent can still change'; investors mentioned only as co funders. p:1 sign off to confirm."
+   ],
+   "suggested": ""
+  },
+  "ctl3": {
+   "verdict": "fix",
+   "issues": [
+    "'No interest rate to watch on 4 February' lacks the balance used in ctl2, cli1, cfb1 and cfb3: the rent on the unowned share can still change.",
+    "Bayuti Score description is a product claim: p:1 sign off to confirm it works as described."
+   ],
+   "suggested": "Replace 'No interest rate to watch on 4 February.' with 'No mortgage rate to watch on 4 February. The rent on the share you do not own yet can still change over time.'"
+  },
+  "ctl4": {
+   "verdict": "pass",
+   "issues": [
+    "Yesterday's rent wording fixed correctly. Four cities and 'full process in one app' are availability claims: p:1 sign off must confirm."
+   ],
+   "suggested": ""
+  },
+  "cli1": {
+   "verdict": "fix",
+   "issues": [
+    "'CrowdtoLive® takes the vote out of the picture' is an absolute claim; rent can still change and the post itself says so.",
+    "MoneyWeek and Moneyfacts figures verified; investors only as co funders."
+   ],
+   "suggested": "Replace 'CrowdtoLive® takes the vote out of the picture.' with 'CrowdtoLive® takes the mortgage rate out of the picture.'"
+  },
+  "cli2": {
+   "verdict": "pass",
+   "issues": [
+    "Savills 53%, £11.0bn and TPO 80% (adults 45 and over) verified. Product description consistent. p:1 sign off."
+   ],
+   "suggested": ""
+  },
+  "cli3": {
+   "verdict": "pass",
+   "issues": [
+    "Nationwide 0.0% and 4.7% from 4.63% (average rate on newly drawn mortgages, BoE via Mortgage Solutions) verified."
+   ],
+   "suggested": ""
+  },
+  "cli4": {
+   "verdict": "pass",
+   "issues": [
+    "TPO 80% of over 45s verified. Poll fair; 'built around the answers people give us' is soft brand puffery, sign off may prefer to drop it."
+   ],
+   "suggested": ""
+  },
+  "cfb1": {
+   "verdict": "pass",
+   "issues": [
+    "MoneyWeek figures verified. Balanced on rent changing. p:1 sign off."
+   ],
+   "suggested": ""
+  },
+  "cfb2": {
+   "verdict": "fix",
+   "issues": [
+    "'Younger buyers get help most often' is not shown by the source, which gives 63% for ages 20 to 24 and 44% for 45 and over but no full age ranking.",
+    "Savills 53%, 32%, 16%, 14%, 64%, £24,261 verified. Reassuring tone."
+   ],
+   "suggested": "Replace '5. Younger buyers get help most often: 63% of those aged 20 to 24.' with '5. Younger buyers are more likely to get help: 63% of those aged 20 to 24, against 44% of those aged 45 and over.'"
+  },
+  "cfb3": {
+   "verdict": "pass",
+   "issues": [
+    "Ofgem, MoneyWeek and Moneyfacts figures verified. Co owning line balanced on rent changing. p:1 sign off."
+   ],
+   "suggested": ""
+  },
+  "cfb4": {
+   "verdict": "fix",
+   "issues": [
+    "Group post must come from a named team member; '[your name]' placeholder still in copy.",
+    "Savills 53% verified; options fair, include a government scheme."
+   ],
+   "suggested": "Replace '[your name]' with the real first name of the team member who posts it, e.g. 'Hi all, I am Sara and I work at Bayuti on CrowdtoLive®'."
+  }
+ },
+ "summary": "28 posts reviewed. 15 pass, 6 fix (fb1, fb3, ctl3, cli1, cfb2, cfb4), 7 hold (li1, li3, ig1, ig4, tt1, tt2, tt3). All 7 holds are procedural: the reviewer's fetches of UK Finance, ONS via Mortgage Solutions, Barclays via MPA and L&C via Mortgage Solutions were blocked, so 2.3m, £1,415, 49%/15% and 63%/40% are unverified today (also the 2.3m hook in H); release once confirmed. Verified: MoneyWeek, Moneyfacts via What Mortgage, Ofgem, Savills, TPO, Nationwide, BoE via Mortgage Solutions, GOV.UK. Main wording issues: '£219 on average' (Moneyfacts says typical mortgage illustration; also in H and ig1), 'your mortgage decided by one vote' overstatement, missing rent balance in ctl3, absolute claim in cli1, unsupported 'most often' in cfb2, [your name] placeholders. Mechanical checker: 0 errors. No investment invitations, no Amana or Wakala, standard line and ® clean. First line check only; p:1 posts still go to Anouar then SJ."
+}
