@@ -5355,6 +5355,15 @@ function doorsHTML(){
    <div class="az-door app"><p class="az-k">Door 2</p><b>The app</b><p>They search the App Store, scan a QR, or come back from a LinkedIn post days later. Goal: “Download the app”, then box 1.</p><a href="#" data-goto="az-E">Go to step E ↓</a></div></div>`;
 }
 
+
+/* Manchester ads: final images built from the Figma news board photos */
+(function(){
+  const A = k => ({sq:'assets/ads/mcr-'+k+'-sq.jpg', feed:'assets/ads/mcr-'+k+'-feed.jpg', story:'assets/ads/mcr-'+k+'-story.jpg'});
+  const set = (id, keys) => { const b = findBlock(id); if(!b || !b.ad || !b.ad.variants) return; b.ad.variants.forEach((v,i)=>{ if(keys[i]) v.img = A(keys[i]); }); };
+  set('MCR-META', ['meta-a','meta-b','meta-c','meta-d']);
+  const m = findBlock('MCR-META'); if(m && m.ad && m.ad.variants && m.ad.variants[3]) m.ad.variants[3].img.cards = [1,2,3,4].map(n=>'assets/ads/mcr-meta-d-card-'+n+'.jpg');
+  set('MCR-RT', ['rt-1','rt-2','rt-3','rt-4','rt-5']);
+})();
 /* ---------- ads shown right next to their box on the map ---------- */
 function adStrip(b){
   const src = srcOf(b), sb = findBlock(src); if(!sb || sb.nudgeMsg) return '';
