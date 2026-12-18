@@ -47,11 +47,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 </style>
 <header class="band top"><div class="wrap hdr">
   <div class="topacts"><button type="button" id="addpost">+ Add a post</button><button type="button" id="openstudio" class="sec">Open edit studio</button></div>
-  <nav class="tabs" aria-label="Boards"><a href="./" aria-current="page">Today: Thu 17 Dec</a><a href="archive/2026-12-16/">Previous: Wed 16 Dec</a><a href="listening/">Listening</a><a href="linkedin/">LinkedIn library</a></nav>
+  <nav class="tabs" aria-label="Boards"><a href="./" aria-current="page">Today: Fri 18 Dec</a><a href="archive/2026-12-17/">Previous: Thu 17 Dec</a><a href="listening/">Listening</a><a href="linkedin/">LinkedIn library</a></nav>
   <h1>Today's news board: 28 posts, two accounts, one cycle</h1>
-  <p class="sub">49% of renters say the deposit, not the monthly payment, is what stops them buying. They already pay £1,415 a month on average, rents are forecast to rise 14.2% by 2029, and 2.3 million fixed deals end next year while the Bank of England decides on rates today. Rent is the deposit you never get back. Bayuti calls it out on LinkedIn, Facebook, Instagram and TikTok. CrowdtoLive® tells the other story: the product you did not know you wanted, and now it exists.</p>
+  <p class="sub">The Bank of England held rates at 4% yesterday by a single vote, 5 to 4. Next come energy bills up 26% from 1 January, a typical standard variable rate of 7.34%, and 2.3 million fixed deals ending in 2027. And 53% of first time buyers needed family money to buy at all. When your home turns on one vote or one family, the system is the problem. Bayuti calls it out on LinkedIn, Facebook, Instagram and TikTok. CrowdtoLive® tells the other story: the product you did not know you wanted, and now it exists.</p>
   <div class="meta">
-    <span class="pill">Cycle <b>Thu 17 Dec 12:00</b> to <b>Fri 18 Dec 11:59</b></span>
+    <span class="pill">Cycle <b>Fri 18 Dec 12:00</b> to <b>Sat 19 Dec 11:59</b></span>
     <span class="pill">Bayuti: 4 posts each on LinkedIn, Facebook, Instagram, TikTok · CrowdtoLive®: 4 each on LinkedIn, Facebook, Instagram</span>
     <button class="pill" id="whoami" style="cursor:pointer;color:#fff"></button>
     <a class="pill" href="img/all_visuals.zip" download="Bayuti_visuals.zip" style="color:#fff;text-decoration:none">Download all visuals</a>
@@ -74,8 +74,8 @@ h2{font-size:clamp(24px,3vw,32px);font-weight:800}
 .note{color:var(--mute);font-size:14px;margin:6px 0 0;max-width:80ch}
 </style>
 <section class="band"><div class="wrap">
-  <h2>The story: rent is the deposit you never get back</h2>
-  <p class="note">Checked on 17 December 2026. The Bank of England announces its rate decision at noon today, after this board went live: li1, fb2, tt2 and cfb3 have a [rise / hold] choice in square brackets. Pick the right line from the Bank’s announcement, delete the other, then post. Every other post works either way.</p>
+  <h2>The story: one vote between you and a rate rise</h2>
+  <p class="note">Checked on 18 December 2026. The Bank of England held Bank Rate at 4% on 17 December by 5 votes to 4; the next decision is on 4 February 2027. Every figure links to its source on its card.</p>
   <div class="hooks" id="hooks"></div>
 </div></section>
 
@@ -184,228 +184,226 @@ const BR={b:['Bayuti','#000F96'],c:['CrowdtoLive®','#00A569']};
 const br=p=>(C[p.ch]||C.ctl)[3];
 const acct=p=>`<div class="acct" style="--bc:${BR[br(p)][1]}">Post on <b>${BR[br(p)][0]}</b> ${(C[p.ch]||C.ctl)[0]}</div>`;
 const fit=p=>f==='all'||f===br(p)||p.ch===f;
-const S={ukf:['UK Finance mortgage forecast, 14 Dec','https://www.ukfinance.org.uk/news-and-insight/press-release/uk-finance-predicts-two-speed-mortgage-market-continue-in-2027'],bar:['Barclays via Mortgage Professional Adviser, 26 Nov','https://www.mpamag.com/uk/mortgage-types/first-time-buyer/first-time-buyers-skip-starter-flats-as-gen-z-eyes-forever-home/598942'],ons:['ONS private rents via Mortgage Solutions, 16 Dec','https://www.mortgagesolutions.co.uk/buy-to-let-mortgages/2026/12/16/uk-rental-growth-softens-to-3-6-in-november/'],ham:['Hamptons forecast via The Negotiator, 23 Nov','https://thenegotiator.co.uk/news/rental-market/rents-are-growing-at-twice-the-rate-of-house-prices-hamptons/'],rm:['Rightmove and Hamptons via ITV News, 14 Dec','https://www.itv.com/news/2026-12-13/christmas-bargains-for-home-buyers-as-average-asking-price-slides-by-10000'],ms:['Morningstar Bank of England preview, Dec','https://global.morningstar.com/en-gb/economy/will-bank-england-raise-interest-rates-425-this-week'],mf:['Moneyfacts, 3 Dec','https://moneyfactscompare.co.uk/news/mortgages/ominous-outlook-for-mortgage-market/'],lc:['L&C Mortgages and ONS via Mortgage Solutions, 24 Nov','https://www.mortgagesolutions.co.uk/mortgage-news/2026/11/24/housing-costs-keep-young-adults-living-with-parents-longer-than-planned/'],yfh:['MoneySavingExpert, Your First Home, Oct','https://moneysavingexpert.com/news/2026/10/your-first-home-budget-2026/'],zp:['Zoopla via Mortgage Solutions, 11 Dec','https://www.mortgagesolutions.co.uk/buy-to-let-mortgages/2026/12/11/uk-monthly-rents-set-to-pass-1400-in-2027/'],bank:['Bank of England: today’s Monetary Policy Summary (check at noon)','https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes']};
-const H=[['49%','Of private renters say the deposit is their main obstacle to buying. Only 15% say the monthly payment.','bar'],['57%','Of private renters say buying would be impossible without family help or an inheritance.','bar'],['£1,415','Average UK private rent in November, up 3.6% in a year. London: £2,351.','ons'],['14.2%','Hamptons forecast for new let rents from 2026 to 2029. House prices: 7.2%.','ham'],['26%','Fewer homes to rent in October than in October 2016. In London, 39% fewer.','ham'],['2.3m','Fixed rate mortgage deals ending in 2027, up from about 1.8 million this year.','ukf'],['£10,479','Fall in the average asking price in December, down 2.9% to £353,791. The biggest monthly fall since 2012.','rm'],['36%','Of income goes on housing for private renters, against 29% for people with a mortgage.','bar']];
+const S={bank:['MoneyWeek, Bank of England decision, 17 Dec','https://moneyweek.com/economy/news/live/bank-of-england-interest-rates'],wm:['Moneyfacts via What Mortgage, 17 Dec','https://www.whatmortgage.co.uk/home-buying/news-home-buying/interest-rates-held-at-4-advice-for-mortgage-borrowers/'],ofg:['Ofgem energy price cap, 25 Nov','https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027'],ukf:['UK Finance mortgage forecast, 14 Dec','https://www.ukfinance.org.uk/news-and-insight/press-release/uk-finance-predicts-two-speed-mortgage-market-continue-in-2027'],sav:['Savills, family support for first time buyers, 8 Jun','https://www.savills.co.uk/insight-and-opinion/savills-news/391499/first-time-buyers-receive-%C2%A311.0-billion-in-financial-support-from-families'],tpo:['The Private Office survey via Financial Reporter, 10 Aug','https://www.financialreporter.co.uk/80-say-homeownership-is-becoming-increasingly-dependent-on-family-wealth.html'],nw:['Nationwide House Price Index, November','https://www.nationwide.co.uk/media/hpi/reports/annual-house-price-growth-stalls-in-november'],boe:['Bank of England figures via Mortgage Solutions, 30 Nov','https://www.mortgagesolutions.co.uk/mortgage-news/2026/11/30/mortgage-approvals-rise-in-october-but-gross-lending-takes-a-hit-boe/'],ons:['ONS private rents via Mortgage Solutions, 16 Dec','https://www.mortgagesolutions.co.uk/buy-to-let-mortgages/2026/12/16/uk-rental-growth-softens-to-3-6-in-november/'],bar:['Barclays via Mortgage Professional Adviser, 26 Nov','https://www.mpamag.com/uk/mortgage-types/first-time-buyer/first-time-buyers-skip-starter-flats-as-gen-z-eyes-forever-home/598942'],lc:['L&C Mortgages and ONS via Mortgage Solutions, 24 Nov','https://www.mortgagesolutions.co.uk/mortgage-news/2026/11/24/housing-costs-keep-young-adults-living-with-parents-longer-than-planned/'],gov:['GOV.UK, Your First Home','https://www.gov.uk/government/publications/your-first-home/your-first-home']};
+const H=[['5 to 4','The Bank of England vote to hold Bank Rate at 4% on 17 December. Four of the nine wanted a rise to 4.25%.','bank'],['7.34%','Typical standard variable rate. Moving to a 2 year fix saves about £219 a month on average.','wm'],['26%','Rise in the energy price cap from 1 January. A typical bill goes from £1,723 to £2,166 a year.','ofg'],['2.3m','Fixed rate mortgage deals ending in 2027, up from about 1.8 million this year.','ukf'],['53%','Of first time buyers got financial help from family. £11.0bn in total, inheritance included.','sav'],['80%','Of people over 45 say owning a home depends more and more on family wealth.','tpo'],['0.0%','Annual house price growth in November, the weakest since January 2024. Average price £273,104.','nw'],['4.7%','Average rate on newly drawn mortgages in October, up from 4.63%.','boe']];
 const T=(k,b,l,f,c='',m='',img='')=>({k,b,l,f,c:img?c+' ph':c,m,img});
 const P=[
-{id:'li1',cc:['hold', 'AI review: Bank Rate bracket open. Pick the line after the noon announcement and check it against the Bank of England summary. Other figures verified.'],ch:'li',d:'Thu',t:'12:15',h:'Rate day. 2.3 million fixes are watching.',fmt:'Text post with one image',p:0,src:['bank','ms','ukf','mf'],
-c:`Today the Bank of England [raised Bank Rate from 4% to 4.25% / held Bank Rate at 4%].
+{id:'li1',ch:'li',d:'Fri',t:'12:15',h:'One vote. That was the margin.',fmt:'Text post with one image',p:0,src:['bank','ukf','wm'],
+c:`Yesterday the Bank of England held Bank Rate at 4%. The vote was 5 to 4. Four members wanted a rise to 4.25% (MoneyWeek).
 
-Pick your headline. For people who owe, it is the same story either way.
+So for millions of people who owe, the monthly bill was settled by one vote in a room they will never enter.
 
-2.3 million fixed rate deals end in 2027, up from about 1.8 million this year (UK Finance). The average 2 year fix is already 5.97% (Moneyfacts).
+2.3 million fixed rate deals end in 2027 (UK Finance). The typical standard variable rate is 7.34% (Moneyfacts). The next decision is on 4 February.
 
-The system has one big lever, and all it does is change the price of owing.
-
-We think the question is bigger than the rate. Why does owning a home have to run on debt at all?
+We do not think the answer is a better guess about the next vote. We think it is a home that does not run on debt.
 
 Own together. Owe no one.
 
-When does your fix end? Tell me in the comments.
+If your housing cost could turn on one vote, what would you change first?
 
 #BankOfEngland #InterestRates #Mortgages #UKHousing #Proptech`,
-tiles:[T('Bank of England, today','2.3 million fixes are <u>watching</u>.','Fixed deals ending in 2027. (UK Finance)','A home you own, without owing anyone.','','m','1217_li1.jpg')]},
-{id:'li2',cc:['fix','Fixed: nearly half for 49%, and biggest share of their income, to match what Barclays measured.'],ch:'li',d:'Thu',t:'17:30',h:'Renters can pay. They cannot get in.',fmt:'Text post with one image',p:0,src:['bar','ons'],
-c:`49% of private renters say the deposit is their main obstacle to buying. Only 15% say the monthly payment (Barclays).
+tiles:[T('Bank of England, 17 Dec','Held by one <u>vote</u>.','5 to 4 to keep Bank Rate at 4%. Four wanted 4.25%.','A home you own, without owing anyone.','','m','1218_li1.jpg')]},
+{id:'li2',ch:'li',d:'Fri',t:'17:30',h:'The Bank of Mum and Dad is the real central bank',fmt:'Text post with one image',p:0,src:['sav','tpo'],
+c:`Forget Threadneedle Street for a second. The bank that really decides who buys a home in Britain is the Bank of Mum and Dad.
 
-Read that again. Nearly half of renters are not asking for a cheaper mortgage. They are asking for a door.
+53% of first time buyers got financial help from family. Families put in £11.0 billion, inheritance included (Savills).
 
-Meanwhile they spend 36% of their income on housing, against 29% for people with a mortgage (Barclays). The average UK rent hit £1,415 in November (ONS).
+80% of people over 45 say owning a home is becoming more and more dependent on family wealth (The Private Office survey).
 
-So the people paying the biggest share of their income are the ones locked out of owning.
+This is not a dig at generous parents. It is a description of a system where family money can matter as much as your own pay.
 
-The usual answer is a bigger loan. We built a different one. Own together. Owe no one.
+The usual fix is a bigger loan. We built a different one. Own together. Owe no one.
 
-Should a deposit decide who gets to own a home?
+Should your family's bank balance decide whether you own a home?
 
-#GenerationRent #FirstTimeBuyers #UKHousing #Proptech`,
-tiles:[T('Barclays','Renters can pay. They cannot get <u>in</u>.','49% say the deposit is the wall. 15% say the monthly payment.','A home you own, without owing anyone.','','m','1217_fb4.jpg')]},
-{id:'li3',cc:['pass', 'All four L&C figures verified; affectionate tone, mocks no one.'],ch:'li',d:'Fri',t:'08:00',h:'The Bank of Mum and Dad is now the Hotel of Mum and Dad',fmt:'Text post with one image',p:0,src:['lc'],
-c:`63% of young adults expected to leave home by 24. Only 40% have, or expect to (L&C Mortgages).
+#BankOfMumAndDad #FirstTimeBuyers #WealthGap #UKHousing`,
+tiles:[T('Savills','The real central bank is Mum and <u>Dad</u>.','53% of first time buyers got family help. (Savills)','A home you own, without owing anyone.','','m','1218_li2.jpg')]},
+{id:'li3',ch:'li',d:'Sat',t:'08:00',h:'Prices went nowhere. The door still did not open.',fmt:'Text post with one image',p:0,src:['nw','bar'],
+c:`House prices went nowhere this year. Nationwide says annual growth was 0.0% in November, the weakest since January 2024. The average home: £273,104.
 
-Just over half of those still at home say they are staying to save a deposit.
+Nationwide also says prices compared with incomes are at their lowest level since the end of 2013.
 
-And 28% of parents would like to help with a first home but do not expect to afford it.
+So why does buying still feel out of reach? Because the price was never the only wall. 49% of private renters say the deposit is their main obstacle. Only 15% say the monthly payment (Barclays).
 
-The Bank of Mum and Dad is running low on funds. So it has quietly become the Hotel of Mum and Dad.
-
-Nobody failed here. Not the parents, not the kids. The front door just moved.
+Flat prices do not save a deposit for you.
 
 Own together. Owe no one.
 
-How old were you when you moved out for good?
+What would actually get you through the door: lower prices, lower rates, or no deposit wall?
 
-#LivingAtHome #FirstTimeBuyers #UKHousing #GenerationRent`,
-tiles:[T('L&C Mortgages','The Hotel of Mum and <u>Dad</u>.','63% planned to leave by 24. Only 40% have or expect to.','A home you own, without owing anyone.','','m','1217_li3.jpg')]},
-{id:'li4',cc:['pass', 'Barclays 49% and 15% verified; fair poll.'],ch:'li',d:'Fri',t:'11:00',h:'Poll: what is really stopping you buying?',fmt:'Poll',p:0,src:['bar'],
-c:`49% of private renters say the deposit is their main obstacle. 15% say the monthly payment (Barclays).
+#HousePrices #FirstTimeBuyers #UKHousing #Proptech`,
+tiles:[T('Nationwide, November','Prices <u>flat</u>. Door still shut.','Annual growth 0.0%, the weakest since January 2024.','A home you own, without owing anyone.','','m','1218_li3.jpg')]},
+{id:'li4',ch:'li',d:'Sat',t:'11:00',h:'Poll: what will hit your January hardest?',fmt:'Poll',p:0,src:['ofg','wm'],
+c:`Energy bills rise 26% from 1 January: a typical bill goes from £1,723 to £2,166 a year (Ofgem). The typical standard variable mortgage rate is 7.34% (Moneyfacts).
 
-Let us test that with my network.
+So, honestly:
 
-POLL: What is really stopping you buying?
-The deposit
-The monthly payment
-Getting approved
-Nothing, I own already
+POLL: What will hit your January budget hardest?
+Energy bills
+Mortgage or rent
+Christmas spending
+Something else
 
-We built Bayuti for the first answer. A home you own, without owing anyone.
+We built Bayuti so that your home stops being a debt. A home you own, without owing anyone.
 
-#FirstTimeBuyers #UKHousing #Proptech`,
-tiles:[T('Poll','What is really <u>stopping</u> you?','Deposit, monthly payment, approval, or nothing?','Vote on LinkedIn.','','m','1217_fb3.jpg')]},
-{id:'fb1',cc:['pass', 'ONS and Barclays figures verified; points to debt advice. Bayuti Score claim needs sign off.'],ch:'fb',d:'Thu',t:'13:00',h:'Rent up again? Five things to do this week',fmt:'Text post with checklist image',p:1,src:['ons','bar'],
-c:`The average UK private rent reached £1,415 a month in November, up 3.6% in a year, and £2,351 in London (ONS).
+#CostOfLiving #EnergyBills #UKHousing #Proptech`,
+tiles:[T('Poll','What hits your January <u>hardest</u>?','Energy, mortgage or rent, Christmas, or something else?','Vote on LinkedIn.','','m','1218_fb2.jpg')]},
+{id:'fb1',ch:'fb',d:'Fri',t:'13:00',h:'Rates held at 4%: what it means for you',fmt:'Text post with explainer image',p:0,src:['bank','wm'],
+c:`The Bank of England kept Bank Rate at 4% yesterday. It was close: 5 votes to 4 (MoneyWeek). Here is what it means for you, plainly.
 
-If yours is going up, here is what to do.
-
-1. Read any rent increase notice carefully, including the date it starts.
-2. Work out the new monthly total and where it fits with January bills.
-3. If you are struggling, talk to a free debt advice charity early.
-4. Keep paying on time if you can. Missed payments can cause bigger problems later.
-5. Check where you stand on buying. 49% of renters say the deposit is the wall, not the monthly cost (Barclays). Your Bayuti Score in the app shows how ready you are to buy in your city, from your real deposit, income and local prices.
-
-We are here for you. Ask anything below and our team will reply.
-
-Get the app: bayuti.com/download`,
-tiles:[T('ONS, 16 Dec','Rent up <u>again</u>?','Average UK rent £1,415 in November, up 3.6% in a year.','bayuti.com/download','','m','1217_ctl1.jpg')]},
-{id:'fb2',cc:['hold', 'Bank Rate bracket open: pick the line after noon. Other figures verified.'],ch:'fb',d:'Thu',t:'19:30',h:'Today’s Bank decision, in plain English',fmt:'Text post with explainer image',p:0,src:['bank','mf','ukf'],
-c:`Today the Bank of England [raised Bank Rate from 4% to 4.25% / held Bank Rate at 4%]. Here is what it means for you, plainly.
-
-On a tracker: your payment usually moves with Bank Rate.
-On a fix: nothing changes until your deal ends. Know your end date. 2.3 million fixed deals end in 2027 (UK Finance).
-Shopping for a fix: the average 2 year fix was 5.97% at the start of December (Moneyfacts).
+On a tracker: Bank Rate did not move, so your payment should not change because of this decision.
+On a fix: nothing changes until your deal ends. Find your end date.
+On your lender's standard variable rate: the typical rate is 7.34%. Moving to a 2 year fix saves about £219 a month on average (Moneyfacts).
 Renting: landlords with mortgages feel rate changes too.
 
-You do not have to work this out alone. Drop your question below and our team will answer.`,
-tiles:[T('Plain English','What today means for <u>you</u>.','Tracker, fix, or renting. Know your deal and your end date.','Questions? Ask us below.','','m','1217_li1.jpg')]},
-{id:'fb3',cc:['fix', 'Replace [your name] with the real first name of the team member posting before it goes out.'],ch:'fb',d:'Thu',t:'21:00',h:'Group conversation starter',fmt:'Post in home buying groups, from a named team member',p:0,src:['bar'],
+The next decision is on 4 February. You do not have to work this out alone. Drop your question below and our team will answer.
+
+Get the app: bayuti.com/download`,
+tiles:[T('Plain English','Held at 4%. What it means for <u>you</u>.','Tracker, fix, standard variable rate or renting.','Questions? Ask us below.','','m','1218_fb1.jpg')]},
+{id:'fb2',ch:'fb',d:'Fri',t:'19:30',h:'Energy bills up 26% in January: five things to do now',fmt:'Text post with checklist image',p:0,src:['ofg'],
+c:`From 1 January the energy price cap rises 26%. A typical household bill goes from £1,723 to £2,166 a year (Ofgem).
+
+Here is what you can do before it lands.
+
+1. Take a meter reading on 1 January and keep a photo of it.
+2. Check your direct debit amount and when it changes.
+3. Look at whether a fixed energy deal is available and right for you.
+4. If you are already behind on bills, talk to your supplier and a free debt advice charity early.
+5. Write down your total housing and energy cost for January, so nothing surprises you.
+
+We are here for you. Ask anything below and our team will reply.`,
+tiles:[T('Ofgem','Energy bills up <u>26%</u>.','Typical bill £1,723 to £2,166 a year from 1 January.','We are here to help.','','m','1218_fb2.jpg')]},
+{id:'fb3',ch:'fb',d:'Fri',t:'21:00',h:'Group conversation starter',fmt:'Post in home buying groups, from a named team member',p:0,src:['sav'],
 c:`Hi all, I am [your name] and I work at Bayuti, so take that into account. No links, no pitch, a genuine question.
 
-Barclays found 49% of private renters say the deposit is the main thing stopping them buying. Only 15% said the monthly payment.
+Savills found 53% of first time buyers had financial help from family. 64% used their own savings too.
 
-Does that match your experience?
+If you have bought, or are trying to:
 
-A) The deposit is my biggest hurdle
-B) The monthly payment worries me more
-C) Getting a mortgage approved is the issue
-D) Something else (tell us below)
+A) Family helped with my deposit
+B) I did it on my own savings
+C) A mix of both
+D) Still trying, no family help available
 
-I will pull together what this group says and share it back here.`,
-tiles:[T('Let us talk','What is your biggest <u>hurdle</u>?','Deposit, monthly cost, or approval? Tell us below.','Own together. Owe no one.','','m','1217_fb3.jpg')]},
-{id:'fb4',cc:['fix', 'Fixed: pre registration \'from December\', and the equity loan wording now says interest. Scheme details verified.'],ch:'fb',d:'Fri',t:'09:00',h:'Your First Home: the 2.5% deposit scheme, explained',fmt:'Text post with image',p:0,src:['yfh'],
-c:`You may have heard about Your First Home, the new government scheme in England. Here are the facts, plainly (MoneySavingExpert).
+No judgement either way. I will pull together what this group says and share it back here.`,
+tiles:[T('Let us talk','Did family <u>help</u>?','53% of first time buyers got family help. (Savills)','Own together. Owe no one.','','m','1218_fb3.jpg')]},
+{id:'fb4',ch:'fb',d:'Sat',t:'09:00',h:'Your First Home: the facts before pre registration opens',fmt:'Text post with image',p:0,src:['gov'],
+c:`Your First Home, the new government scheme for first time buyers in England, opens for pre registration by the end of December. Here are the facts, plainly (GOV.UK).
 
 1. Deposit from 2.5% of the price.
-2. A government equity loan of 20% of the price.
-3. New build homes only, from participating developers and lenders.
-4. The equity loan is interest free for 5 years. Interest is then 1.5% in year 6 and 3% from year 7 onwards.
-5. You can pre register your interest from December. Applications open from February 2027.
+2. A government equity loan worth 20% of the price, on top of a repayment mortgage.
+3. The equity loan is interest free for years 1 to 5. Interest is 1.5% in year 6 and 3% from year 7. Paying the interest does not reduce the loan.
+4. New build homes in England only, within a local price cap.
+5. Household income up to £110,000, or £140,000 in London.
+6. First applications in February 2027. First sales in April 2027.
 
-A smaller deposit helps you through the door. It also means borrowing more, from two lenders instead of one. Read the details before you decide.
+A smaller deposit helps you through the door. It also means owing two lenders instead of one. Read the full rules before you decide.
 
 Questions? Ask below and our team will help you understand your options.`,
-tiles:[T('Your First Home','2.5% deposit. Two <u>loans</u>.','Mortgage plus a 20% government equity loan. New builds only.','Know the facts first.','','m','1217_tt3.jpg')]},
-{id:'ig1',cc:['pass', 'Hamptons regional rents verified via ITV; North West is the fastest rise listed.'],ch:'ig',d:'Thu',t:'12:30',h:'What a new rental costs, region by region',fmt:'Carousel, 6 slides, 4:5',p:0,src:['rm','ham'],
-c:`What a new rental costs, region by region. Swipe and find yours.
+tiles:[T('Your First Home','2.5% deposit. Two <u>loans</u>.','Mortgage plus a 20% government equity loan. New builds in England.','Know the facts first.','','m','1218_fb4.jpg')]},
+{id:'ig1',ch:'ig',d:'Fri',t:'12:30',h:'Saved by one vote: your January, explained',fmt:'Carousel, 6 slides, 4:5',p:0,src:['bank','wm','ofg','ukf'],
+c:`The Bank of England held rates by one vote. Here is what that means for your January. Swipe.
 
-London £2,398. South East £1,527. North West £1,079, up 4.1% in a year. North East £895. Average new let across Great Britain: £1,433 (Hamptons, November).
+1. Bank Rate stays at 4%. The vote was 5 to 4 (MoneyWeek).
+2. Typical standard variable rate: 7.34% (Moneyfacts).
+3. Energy price cap up 26% from 1 January (Ofgem).
+4. 2.3 million fixed deals end in 2027 (UK Finance).
+5. There is another way to own a home. Own together. Owe no one.
 
-And Hamptons expects new let rents to rise 14.2% between 2026 and 2029.
+Save this and send it to whoever does the bills in your house.
 
-Rent is the deposit you never get back. There is another way to own a home. Own together. Owe no one.
+#BankOfEngland #MoneyTips #UKHousing #FirstTimeBuyer #HalalFinance`,
+tiles:[T('Swipe','Saved by one <u>vote</u>.','What this week means for your January.','1 of 6','','m','1218_ig1.jpg'),T('The vote','5 to 4','To hold Bank Rate at 4%. Four wanted 4.25%. (MoneyWeek)','2 of 6','l'),T('Standard variable rate','7.34%','The typical SVR. A 2 year fix saves about £219 a month on average. (Moneyfacts)','3 of 6'),T('Energy, from 1 January','26%','Typical bill £1,723 to £2,166 a year. (Ofgem)','4 of 6','l'),T('Coming in 2027','2.3m','Fixed rate deals ending. (UK Finance)','5 of 6'),T('There is another way','Own together. Owe no one.','A home you own, without owing anyone.','6 of 6','g','m')]},
+{id:'ig2',ch:'ig',d:'Fri',t:'18:30',h:'Me when the vote came in at 5 to 4',fmt:'Single image meme, 4:5',p:0,src:['bank','wm'],
+c:`Me with a tracker mortgage watching the Bank of England vote 5 to 4 to hold rates: 😮‍💨
 
-Save this and send it to your housemate.
+Four of the nine wanted a rise to 4.25% (MoneyWeek). Next decision: 4 February.
 
-#Renting #GenerationRent #UKHousing #FirstTimeBuyer #HalalFinance`,
-tiles:[T('Swipe','Rent, <u>region</u> by region','What a new let costs a month. (Hamptons, Nov)','1 of 6','','m','1217_ig1.jpg'),T('London','£2,398','A month for a new let. Up 2.8% in a year.','2 of 6','l'),T('South East','£1,527','A month. Up 3.8% in a year.','3 of 6'),T('North West','£1,079','A month. Up 4.1%, the fastest rise.','4 of 6','l'),T('Coming next','14.2%','Forecast rise in new let rents, 2026 to 2029. (Hamptons)','5 of 6'),T('There is another way','Own together. Owe no one.','Rent is the deposit you never get back.','6 of 6','g','m')]},
-{id:'ig2',cc:['pass', 'L&C 63% and 40% verified; generic self mocking meme.'],ch:'ig',d:'Thu',t:'18:30',h:'Planned to move out at 24. Still here.',fmt:'Single image meme, 4:5',p:0,src:['lc'],
-c:`Me at 18: I will be out by 24.
-Me at 27, typing this under my netball trophies: 🏆
+Tag the friend who refreshed the news at 12:01. Or skip the suspense entirely. Own together. Owe no one.
 
-You are not alone. 63% of young adults expected to leave home by 24. Only 40% have, or expect to (L&C Mortgages).
-
-Tag the friend whose rent is paid in washing up. Own together. Owe no one.
-
-#LivingAtHome #GenerationRent #MoneyMemes #UKHousing`,
-tiles:[T('Me at 27','Out by 24, they <u>said</u>.','63% planned to leave by 24. Only 40% have or expect to. (L&C)','Own together. Owe no one.','','m','1217_ig2.jpg')]},
-{id:'ig3',cc:['pass', 'Barclays 49, 15 and 57% verified; fair quiz.'],ch:'ig',d:'Thu',t:'21:30',h:'Stories: poll, quiz, reveal, link',fmt:'4 stories, 9:16, with stickers',p:0,src:['bar'],
-c:`Story 1, poll sticker: "What is stopping you buying?" The deposit / The monthly cost
-Story 2, quiz sticker: "What share of renters say the deposit is their main obstacle?" 15% / 30% / 49% (correct)
-Story 3, reveal: "49%. Only 15% say the monthly payment. And 57% say buying is impossible without family help or an inheritance. (Barclays)"
+#BankOfEngland #MoneyMemes #Mortgage #UKHousing`,
+tiles:[T('5 to 4','Me when the vote came in at 5 to <u>4</u>.','Bank Rate held at 4%. Four wanted a rise. (MoneyWeek)','Own together. Owe no one.','','m','1218_ig2.jpg')]},
+{id:'ig3',ch:'ig',d:'Fri',t:'21:30',h:'Stories: poll, quiz, reveal, link',fmt:'4 stories, 9:16, with stickers',p:0,src:['sav'],
+c:`Story 1, poll sticker: "Did family help you buy, or will they need to?" Yes / No
+Story 2, quiz sticker: "What share of first time buyers got financial help from family?" 21% / 37% / 53% (correct)
+Story 3, reveal: "53%. Families put in £11.0 billion, inheritance included. (Savills)"
 Story 4, link sticker: "No family bank? Start with your Bayuti Score" to bayuti.com/download`,
-tiles:[T('Quick poll','What is <u>stopping</u> you?','The deposit  /  The monthly cost','1 of 4','s','m','1217_ig3.jpg'),T('Quiz','What share of renters say the deposit is the main obstacle?','15%  /  30%  /  49%','2 of 4','s l','m'),T('The answer','49%','Only 15% say the monthly payment. (Barclays)','3 of 4','s'),T('Your move','No family bank? Start here.','Get your Bayuti Score. Link below.','4 of 4','s g','m')]},
-{id:'ig4',cc:['pass', 'Rightmove figures and biggest fall since 2012 verified; not framed as a crash.'],ch:'ig',d:'Fri',t:'08:30',h:'The housing market’s Christmas sale, explained',fmt:'Carousel, 5 slides, 4:5',p:0,src:['rm','ons','ham'],
-c:`The housing market’s Christmas sale, explained. Swipe.
+tiles:[T('Quick poll','Did family <u>help</u>?','Yes  /  No','1 of 4','s','m','1218_ig3.jpg'),T('Quiz','What share of first time buyers got family help?','21%  /  37%  /  53%','2 of 4','s l','m'),T('The answer','53%','£11.0 billion from families, inheritance included. (Savills)','3 of 4','s'),T('Your move','No family bank? Start here.','Get your Bayuti Score. Link below.','4 of 4','s g','m')]},
+{id:'ig4',ch:'ig',d:'Sat',t:'08:30',h:'Your January money check, in five slides',fmt:'Carousel, 5 slides, 4:5',p:0,src:['ofg','wm','ukf','ons'],
+c:`Your January money check. Swipe before the bills land.
 
-1. Asking prices fell £10,479 in December, down 2.9% to £353,791. The biggest monthly drop since 2012 (Rightmove).
-2. December dips are normal. This one was bigger than usual.
-3. Rents did not get the memo: the average UK rent is £1,415, up 3.6% in a year (ONS).
-4. So the price tag moves a little. The deposit wall stays.
+1. Energy: the price cap rises 26% on 1 January. Typical bill £2,166 a year (Ofgem).
+2. Mortgage: on your lender's standard variable rate? The typical one is 7.34% (Moneyfacts).
+3. Fix ending? 2.3 million deals end in 2027. Know your date (UK Finance).
+4. Renting: the average UK rent is £1,415 a month (ONS).
+5. Or step off the debt treadmill. Own together. Owe no one. That is Bayuti. Link in bio.
 
-Or skip the debt entirely. Own together. Owe no one. That is Bayuti. Link in bio.
-
-#HousePrices #FirstTimeBuyer #MoneyTips #UKHousing #HalalFinance`,
-tiles:[T('Swipe','The market’s Christmas <u>sale</u>','Asking prices, rents and the wall nobody moved.','1 of 5','','m','1217_tt3.jpg'),T('Rightmove, Dec','£10,479','Fall in the average asking price. Down 2.9% to £353,791.','2 of 5','l'),T('Biggest since','2012','The largest monthly fall in asking prices since 2012. (Rightmove)','3 of 5'),T('Meanwhile, rent','£1,415','Average UK rent in November, up 3.6%. (ONS)','4 of 5','l'),T('Or skip the debt','Own together. Owe no one.','Bayuti. Link in bio.','5 of 5','g','m')]},
-{id:'tt1',cc:['pass', 'ONS, Hamptons 14.2% and 26% verified; hot take reads as opinion.'],ch:'tt',d:'Thu',t:'13:30',h:'Hot take: rent is the deposit you never get back',fmt:'Contrarian one liner, 15 seconds',p:0,src:['ham','ons'],
-c:`ON SCREEN (0s): "Hot take: your rent is the deposit you never get back."
-SHOT: sitting on the bed in a rented room, phone in hand, deadpan to camera.
-VOICEOVER (3s): "Average UK rent: £1,415 a month, says the ONS."
-VOICEOVER (6s): "Hamptons expects new let rents to rise 14.2% by 2029. And there are 26% fewer homes to rent than ten years ago."
-VOICEOVER (11s): "So we built a way to own that is not more debt. A home you own, without owing anyone."
-CAPTION: Prove me wrong #generationrent #renting #ukhousing #moneytok`,
-tiles:[T('Hot take','Rent is the deposit you never get <u>back</u>.','£1,415 a month on average. (ONS)','A home you own, without owing anyone.','s','m','1217_tt1.jpg')]},
-{id:'tt2',cc:['hold', 'Bank Rate bracket open: pick the line after noon, then film. Other figures verified.'],ch:'tt',d:'Thu',t:'16:30',h:'The Bank just decided. Here is what changes for you.',fmt:'Talking head, 20 seconds',p:0,src:['bank','mf','ukf'],
-c:`HOOK (0s): "The Bank of England just made a decision about your money. 20 seconds."
-ON SCREEN (2s): "[UP to 4.25% / HELD at 4%]"
-POINT (4s): "Today Bank Rate [went up to 4.25% / stayed at 4%]. Tracker? Your payment usually follows. Fix? Nothing changes until your deal ends."
-TURN (11s): "2.3 million fixed deals end in 2027, says UK Finance. The average 2 year fix is already 5.97%, says Moneyfacts."
-CTA (16s): "Or own a home without owing anyone. Follow."
-CAPTION: Your mortgage had a meeting today #bankofengland #mortgage #moneytok #ukhousing`,
-tiles:[T('In 20 seconds','The Bank just <u>decided</u>.','Tracker, fix, and the 2.3 million deals ending in 2027.','Own together. Owe no one.','s','m','1217_tt2.jpg')]},
-{id:'tt3',cc:['fix', 'Fixed: says asking prices, which is what Rightmove measures.'],ch:'tt',d:'Thu',t:'19:30',h:'POV: asking prices fell £10k and you still cannot buy',fmt:'Skit, 15 seconds, trending audio',p:0,src:['rm','bar'],
-c:`ON SCREEN (0s): "POV: asking prices dropped £10,479 and you still cannot buy"
-SHOT: a couple in an empty living room, looking around hopefully, then at each other. Shrug.
-ON SCREEN (5s): "Asking prices down 2.9% in December. Biggest monthly fall since 2012 (Rightmove)"
-VOICEOVER (8s): "Nice. But 49% of renters say the deposit is the wall, says Barclays. A small discount does not move the wall."
+#MoneyTips #January #UKHousing #FirstTimeBuyer #HalalFinance`,
+tiles:[T('Swipe','Your January money <u>check</u>','Energy, mortgage, fixes and rent in one swipe.','1 of 5','','m','1218_fb1.jpg'),T('Energy','£2,166','Typical yearly bill from 1 January, up 26%. (Ofgem)','2 of 5','l'),T('Standard variable rate','7.34%','The typical SVR. Check if you are on it. (Moneyfacts)','3 of 5'),T('Renting','£1,415','Average UK rent a month. (ONS)','4 of 5','l'),T('Or skip the debt','Own together. Owe no one.','Bayuti. Link in bio.','5 of 5','g','m')]},
+{id:'tt1',ch:'tt',d:'Fri',t:'13:30',h:'Hot take: your mortgage was decided by one vote',fmt:'Contrarian one liner, 15 seconds',p:0,src:['bank','ukf'],
+c:`ON SCREEN (0s): "Hot take: your mortgage was decided by one vote yesterday."
+SHOT: sitting on the bed in a rented room, deadpan to camera.
+VOICEOVER (3s): "The Bank of England held rates at 4%. The vote was 5 to 4."
+VOICEOVER (6s): "Four people wanted a rise. And 2.3 million fixed deals end next year, says UK Finance."
+VOICEOVER (11s): "So we built a way to own a home that does not hang on a vote. A home you own, without owing anyone."
+CAPTION: One vote. Millions of bills. #bankofengland #mortgage #moneytok #ukhousing`,
+tiles:[T('Hot take','Your mortgage, decided by one <u>vote</u>.','5 to 4 to hold Bank Rate at 4%. (MoneyWeek)','A home you own, without owing anyone.','s','m','1218_tt1.jpg')]},
+{id:'tt2',ch:'tt',d:'Fri',t:'16:30',h:'No rich parents? This one is for you.',fmt:'Talking head, 20 seconds',p:0,src:['sav','lc'],
+c:`HOOK (0s): "53% of first time buyers had help from family. This is for everyone else."
+ON SCREEN (2s): "53% got family help (Savills)"
+POINT (4s): "Families put £11.0 billion into first homes, inheritance included. That is Savills, not me."
+TURN (10s): "And 63% of young adults planned to move out by 24. Only 40% have, or expect to, says L&C."
+CTA (15s): "No family bank? There is another way to own. Own together. Owe no one. Follow."
+CAPTION: Filmed from my childhood bedroom, obviously #bankofmumanddad #firsttimebuyer #moneytok #ukhousing`,
+tiles:[T('No family bank?','This one is for <u>you</u>.','53% of first time buyers got family help. (Savills)','Own together. Owe no one.','s','m','1218_tt2.jpg')]},
+{id:'tt3',ch:'tt',d:'Fri',t:'19:30',h:'POV: prices went nowhere and you still cannot buy',fmt:'Skit, 15 seconds, trending audio',p:0,src:['nw','bar'],
+c:`ON SCREEN (0s): "POV: house prices went nowhere all year and you still cannot buy"
+SHOT: a couple at the window of a rented flat, looking at the houses opposite. Slow turn to camera. Shrug.
+ON SCREEN (5s): "Annual house price growth: 0.0% (Nationwide, November)"
+VOICEOVER (8s): "Prices stood still. But 49% of renters say the deposit is the wall, says Barclays. Standing still does not move the wall."
 VOICEOVER (12s): "So we built a way in without more debt. Own together. Owe no one."
-CAPTION: The sale nobody can get into #househunting #firsttimebuyer #ukhousing #moneytok`,
-tiles:[T('POV','Asking prices fell £10k. Still <u>locked</u> out.','Asking prices down 2.9% in December. (Rightmove)','Own together. Owe no one.','s','m','1217_tt3.jpg')]},
-{id:'tt4',cc:['pass', 'UK Finance and Moneyfacts figures verified; supportive, no fear tactics.'],ch:'tt',d:'Fri',t:'07:30',h:'Is your fix ending in 2027? You are one of 2.3 million',fmt:'Green screen over the UK Finance figures, 20 seconds',p:0,src:['ukf','mf'],
-c:`HOOK (0s): "If your fix ends next year, you have 2.3 million friends."
-ON SCREEN (2s): "2.3 million fixed deals end in 2027"
-POINT (4s): "That is UK Finance's forecast, up from about 1.8 million this year. The average 2 year fix was 5.97% at the start of December, says Moneyfacts."
-TURN (11s): "Step one: find your end date. Step two: start looking early, so there are no surprises."
+CAPTION: The view is free, the house is not #househunting #firsttimebuyer #ukhousing #moneytok`,
+tiles:[T('POV','Prices <u>flat</u>. Still looking.','Annual growth 0.0% in November. (Nationwide)','Own together. Owe no one.','s','m','1218_tt3.jpg')]},
+{id:'tt4',ch:'tt',d:'Sat',t:'07:30',h:'Three numbers to know before January',fmt:'Green screen over the figures, 20 seconds',p:0,src:['ofg','wm'],
+c:`HOOK (0s): "Three numbers to know before January. 20 seconds."
+ON SCREEN (2s): "26%. 7.34%. 4 February."
+POINT (4s): "26%: the energy price cap rise on 1 January, says Ofgem. A typical bill goes to £2,166 a year."
+POINT (9s): "7.34%: the typical standard variable mortgage rate, says Moneyfacts. On it? Look at your options."
+POINT (13s): "4 February: the next Bank of England rate decision."
 CTA (16s): "Want a home that does not run on interest? Follow us."
-CAPTION: Set a reminder, not a panic #mortgage #remortgage #moneytok #ukhousing`,
-tiles:[T('2027','2.3 million fixes <u>ending</u>.','Find your end date. Start early. (UK Finance)','Own together. Owe no one.','s','m','1217_ig3.jpg')]},
-{id:'ctl1',cc:['pass', 'ONS £1,415 and Barclays 36% and 42% verified. Product story, so sign off.'],ch:'cig',d:'Thu',t:'14:00',h:'Chapter 1: The deposit you never get back',fmt:'Carousel or reel',p:1,src:['ons','bar'],
-c:`Chapter 1: The deposit you never get back.
+CAPTION: Set a reminder, not a panic #january #mortgage #energybills #moneytok`,
+tiles:[T('Before January','Three <u>numbers</u> to know.','26% energy cap rise. 7.34% typical SVR. 4 February rate decision.','Own together. Owe no one.','s','m','1218_tt4.jpg')]},
+{id:'ctl1',ch:'cig',d:'Fri',t:'14:00',h:'Chapter 1: Decided in a room you will never enter',fmt:'Carousel or reel',p:1,src:['bank','sav'],
+c:`Chapter 1: Decided in a room you will never enter.
 
-The average UK rent is £1,415 a month (ONS). Renters spend 36% of their income on housing, and 42% say rent is holding back their saving (Barclays).
+Yesterday nine people voted on the price of borrowing for the whole country. It ended 5 to 4 to hold Bank Rate at 4% (MoneyWeek).
 
-You pay every month, on time. And at the end of the year you own exactly none of it.
+And if you want to buy, the other big decider is family: 53% of first time buyers got financial help from theirs (Savills).
 
-You were never bad with money. The system just keeps the front door locked.
+One vote. One family. Neither of them is you.
+
+You were never bad with money. The system just keeps the key somewhere else.
 
 Tonight, a different way through it.
 
 Chapter 2 tonight.
 
 #CrowdtoLive #FirstHome #GenerationRent`,
-tiles:[T('CrowdtoLive® story','Chapter 1: The deposit you never get <u>back</u>','£1,415 a month on average. Owned at the end: nothing.','Chapter 2 tonight','','m','1217_ctl1.jpg')]},
-{id:'ctl2',cc:['pass', 'Product wording matches the agreed description; investors only as co funders. Sign off.'],ch:'cig',d:'Thu',t:'20:00',h:'Chapter 2: Own it together',fmt:'Reel with simple animated diagram',p:1,src:[],
+tiles:[T('CrowdtoLive® story','Chapter 1: Decided in a room you will never <u>enter</u>','One vote. One family. Neither of them is you.','Chapter 2 tonight','','m','1218_ctl1.jpg')]},
+{id:'ctl2',ch:'cig',d:'Fri',t:'20:00',h:'Chapter 2: Own it together',fmt:'Reel with simple animated diagram',p:1,src:[],
 c:`Chapter 2: Own it together.
 
 CrowdtoLive® by Bayuti. The home is bought jointly: part by you, part by investors.
 
 You live in it. You pay rent only on the share you do not own yet. You buy more of it over time, aiming for full ownership.
 
-You put in your own share, so there is no family deposit to wait for. No interest to a lender. Shariah compliant. A home you own, without owing anyone.
+No family deposit to wait for. No interest to a lender, so no Bank Rate vote reprices a loan for you. The rent on the share you do not own can still change over time. Shariah compliant. A home you own, without owing anyone.
 
 Chapter 3 tomorrow morning.
 
 #CrowdtoLive #HalalHome #IslamicFinance`,
-tiles:[T('CrowdtoLive® story','Chapter 2: Own it <u>together</u>','Buy jointly. Live in it. Own more over time. No interest.','Chapter 3 tomorrow','','m','1217_ctl2.jpg')]},
-{id:'ctl3',cc:['pass', 'No figures. Sign off must confirm each app step is live.'],ch:'cig',d:'Fri',t:'08:15',h:'Chapter 3: One app, start to finish',fmt:'Screen recording of the app with captions',p:1,src:[],
+tiles:[T('CrowdtoLive® story','Chapter 2: Own it <u>together</u>','Buy jointly. Live in it. Own more over time. No interest.','Chapter 3 tomorrow','','m','1218_ctl2.jpg')]},
+{id:'ctl3',ch:'cig',d:'Sat',t:'08:15',h:'Chapter 3: One app, start to finish',fmt:'Screen recording of the app with captions',p:1,src:[],
 c:`Chapter 3: One app, start to finish.
 
 Your story runs in one place:
@@ -413,132 +411,132 @@ Step 1. Your Bayuti Score. How ready you are to buy in your city, from your real
 Step 2. Homes you can actually afford, filtered to you.
 Step 3. Co own it with CrowdtoLive®.
 
-No family deposit to wait for. No interest to watch.
+No waiting on a family gift. No interest rate to watch on 4 February.
 
 The product you did not know you wanted. Now it exists.
 
 Chapter 4 at lunch.
 
 #CrowdtoLive #HomeBuying #Proptech`,
-tiles:[T('CrowdtoLive® story','Chapter 3: One <u>app</u>','1 Your Bayuti Score  2 Homes you can afford  3 Co own it','Chapter 4 at lunch','','m','1217_ctl3.jpg')]},
-{id:'ctl4',cc:['fix', 'Fixed: no longer implies rent buys the home. Sign off must confirm the four cities.'],ch:'cig',d:'Fri',t:'11:30',h:'Chapter 4: Your own front door',fmt:'Single image plus link',p:1,src:[],
+tiles:[T('CrowdtoLive® story','Chapter 3: One <u>app</u>','1 Your Bayuti Score  2 Homes you can afford  3 Co own it','Chapter 4 at lunch','','m','1218_ctl3.jpg')]},
+{id:'ctl4',ch:'cig',d:'Sat',t:'11:30',h:'Chapter 4: Your own front door',fmt:'Single image plus link',p:1,src:[],
 c:`Chapter 4: Your own front door.
 
-You do not have to wait for a family gift, a rate cut or a lottery win. CrowdtoLive® by Bayuti is a full process in one app: know where you stand, find a home that fits, and co own it.
+You do not have to wait for a family gift, a rate cut or a lucky vote. CrowdtoLive® by Bayuti is a full process in one app: know where you stand, find a home that fits, and co own it.
 
 The difference: you pay rent only on the share you do not own yet, and you buy more of the home over time, one share at a time.
 
 Looking in Manchester, Bradford, Birmingham or London? Start with your Bayuti Score: bayuti.com/download
 
 #CrowdtoLive #Manchester #Bradford #Birmingham #London`,
-tiles:[T('CrowdtoLive®','Your own front <u>door</u>.','Know where you stand. Find a home that fits. Co own it.','bayuti.com/download','','m','1215_ctl4.jpg')]},
-{id:'cli1',cc:['fix', 'Fixed: Your First Home described as opening February 2027, England, new builds. Figures verified.'],ch:'cli',d:'Thu',t:'12:45',h:'49% say the deposit is the wall. So why offer bigger loans?',fmt:'Text post with one image',p:1,src:['bar','yfh'],
-c:`49% of private renters say the deposit is their main obstacle to buying. Only 15% say the monthly payment (Barclays).
+tiles:[T('CrowdtoLive®','Your own front <u>door</u>.','Know where you stand. Find a home that fits. Co own it.','bayuti.com/download','','m','1218_ctl4.jpg')]},
+{id:'cli1',ch:'cli',d:'Fri',t:'12:45',h:'One vote should not decide your home',fmt:'Text post with one image',p:1,src:['bank','wm'],
+c:`Yesterday the Bank of England held Bank Rate at 4% by 5 votes to 4 (MoneyWeek). The next decision is on 4 February.
 
-The answer we keep getting is more borrowing. The new Your First Home scheme, open to applications from February 2027, will let first time buyers in England put down 2.5% on a new build, with a 20% government equity loan on top of the mortgage (MoneySavingExpert). It helps some people through the door, and it means owing two lenders instead of one.
+For a homebuyer, that is the real problem: the biggest cost in your life can move on a single vote. The typical standard variable rate is already 7.34% (Moneyfacts).
 
-CrowdtoLive® comes at the deposit problem from the other side. The home is bought jointly, part by you and part by investors. You live in it, pay rent only on the share you do not own yet, and buy more over time, aiming for full ownership. No interest. Shariah compliant.
+CrowdtoLive® takes the vote out of the picture. The home is bought jointly, part by you and part by investors. You live in it, pay rent only on the share you do not own yet, and buy more over time, aiming for full ownership. No interest is charged, so there is no mortgage rate to reprice. The rent can still change over time. Shariah compliant.
 
 The product you did not know you wanted. Now it exists.
 
-What stopped you, or your team, from buying?
+How much of your team's money stress comes down to a rate nobody in the room controls?
 
-#CrowdtoLive #HomeOwnership #FirstTimeBuyers #Proptech`,
-tiles:[T('CrowdtoLive®','The wall is the <u>deposit</u>.','49% of renters say so. Only 15% blame the monthly payment. (Barclays)','A home you own, without owing anyone.','','m','1217_fb4.jpg')]},
-{id:'cli2',cc:['fix', 'Fixed: adds that rent on the share you do not own can still change. Figures verified.'],ch:'cli',d:'Thu',t:'18:00',h:'2.3 million households are about to reprice their debt',fmt:'Text post with one image',p:1,src:['ukf','mf'],
-c:`2.3 million fixed rate deals end in 2027, up from about 1.8 million this year (UK Finance). UK Finance expects arrears to edge up 1% to 83,300.
+#CrowdtoLive #HomeOwnership #InterestRates #Proptech`,
+tiles:[T('CrowdtoLive®','One vote should not decide your <u>home</u>.','Bank Rate held at 4%, 5 to 4. (MoneyWeek)','A home you own, without owing anyone.','','m','1218_li1.jpg')]},
+{id:'cli2',ch:'cli',d:'Fri',t:'18:00',h:'Family money is the new deposit',fmt:'Text post with one image',p:1,src:['sav','tpo'],
+c:`53% of first time buyers got financial help from family, £11.0 billion in total with inheritance (Savills). 80% of people over 45 say owning a home depends more and more on family wealth (The Private Office survey).
 
-For each of those households, the end date of a deal decides the next few years of their budget. The average 2 year fix was 5.97% at the start of December (Moneyfacts).
+That leaves a hard question for everyone whose family cannot help: what is the route in?
 
-CrowdtoLive® works differently. There is no interest and no mortgage rate to reprice. You pay rent on the share of the home you do not own yet, and buy more when you are ready. That rent can still change over time.
+CrowdtoLive® is one answer. You put in your own share and the rest of the home is bought by investors. You live in it, pay rent only on the share you do not own yet, and buy more over time. No interest. No family gift needed.
 
-If your housing cost did not depend on a deal ending, what would you plan differently?
+Should owning a home depend on who your parents are?
 
-#CrowdtoLive #Mortgages #UKHousing #IslamicFinance`,
-tiles:[T('CrowdtoLive®','2.3 million deals to <u>reprice</u>.','Fixed deals ending in 2027. (UK Finance)','No interest. No rate to reprice.','l','m','1217_li1.jpg')]},
-{id:'cli3',cc:['fix', 'Fixed: no longer suggests rent builds ownership. Barclays and Zoopla verified.'],ch:'cli',d:'Fri',t:'08:30',h:'Renters pay more of their income than owners',fmt:'Text post',p:1,src:['bar','zp'],
-c:`Private renters spend 36% of their income on housing. People with a mortgage spend 29% (Barclays). 19% of renters spend over half their take home pay on rent.
+#CrowdtoLive #FirstTimeBuyers #WealthGap #Proptech`,
+tiles:[T('CrowdtoLive®','Family money is the new <u>deposit</u>.','53% of first time buyers got family help. (Savills)','A home you own, without owing anyone.','','m','1218_li2.jpg')]},
+{id:'cli3',ch:'cli',d:'Sat',t:'08:30',h:'Prices flat, borrowing up, buyers still outside',fmt:'Text post',p:1,src:['nw','boe'],
+c:`House prices: flat, 0.0% annual growth in November (Nationwide). Mortgage rates: the average rate on newly drawn mortgages rose to 4.7% in October, from 4.63% (Bank of England).
 
-And Zoopla expects average rents to pass £1,400 a month in 2027.
+Prices stand still, the cost of borrowing creeps up, and the first time buyer is still on the outside.
 
-So the group paying the biggest share is the group with nothing to show for it at the end.
+CrowdtoLive® offers a different route. You live in a home bought jointly with investors, pay rent only on the share you do not own yet, and buy more of it over time. No interest.
 
-CrowdtoLive® offers a different route. You live in a home bought jointly with investors and pay rent only on the share you do not own yet, while you buy more of it over time. No interest.
+What would change for your team if buying did not depend on borrowing?
 
-What would change for your team if renting was not the only way in?
+#CrowdtoLive #HousePrices #HomeOwnership #Proptech`,
+tiles:[T('CrowdtoLive®','Prices flat. Borrowing <u>up</u>.','0.0% price growth (Nationwide). 4.7% on new mortgages (Bank of England).','A home you own, without owing anyone.','l','m','1218_li3.jpg')]},
+{id:'cli4',ch:'cli',d:'Sat',t:'11:15',h:'Poll: does owning a home now depend on family money?',fmt:'Poll',p:0,src:['tpo'],
+c:`80% of people over 45 say owning a home depends more and more on family wealth (The Private Office survey).
 
-#CrowdtoLive #Renting #HomeOwnership #Proptech`,
-tiles:[T('CrowdtoLive®','36% vs <u>29%</u>.','Share of income on housing: renters vs mortgage holders. (Barclays)','A home you own, without owing anyone.','','m','1217_ctl1.jpg')]},
-{id:'cli4',cc:['pass', 'Barclays 57% verified; fair poll.'],ch:'cli',d:'Fri',t:'11:15',h:'Poll: could you buy without family help?',fmt:'Poll',p:0,src:['bar'],
-c:`57% of private renters say buying would be impossible without family help or an inheritance (Barclays).
+Do you agree?
 
-Honest answers only.
-
-POLL: Could you buy without family help?
-Yes, on my own
-Yes, but it would take years
-No
+POLL: Does owning a home now depend on family money?
+Yes, mostly
+Partly
+No, it is still about your own pay
 I would rather co own
 
 We built CrowdtoLive® around the answers people give us. Tell us yours.
 
 #CrowdtoLive #FirstTimeBuyers #UKHousing`,
-tiles:[T('CrowdtoLive® poll','Without family <u>help</u>?','57% of renters say buying is impossible without it. (Barclays)','Vote on LinkedIn.','','m','1217_fb3.jpg')]},
-{id:'cfb1',cc:['pass', 'Barclays 49% verified; explainer matches the agreed product description. Sign off.'],ch:'cfb',d:'Thu',t:'13:30',h:'Deposit feels impossible? Here is how CrowdtoLive® works',fmt:'Text post with explainer image',p:1,src:['bar'],
-c:`If the deposit feels like the wall, you are in good company: 49% of renters say the same (Barclays). Here is how CrowdtoLive® works, in plain English.
+tiles:[T('CrowdtoLive® poll','Does it depend on family <u>money</u>?','80% of over 45s say more and more. (The Private Office)','Vote on LinkedIn.','','m','1218_fb3.jpg')]},
+{id:'cfb1',ch:'cfb',d:'Fri',t:'13:30',h:'Rates held: how CrowdtoLive® works when rates move',fmt:'Text post with explainer image',p:1,src:['bank'],
+c:`The Bank of England held Bank Rate at 4% yesterday, by 5 votes to 4 (MoneyWeek). People ask us what rate changes mean for CrowdtoLive®. Here it is in plain English.
 
-1. Find out where you stand. Your Bayuti Score shows how ready you are to buy in your city, from your real deposit, real income and real local prices.
-2. The home is bought jointly: part by you, part by investors.
-3. You live in it and pay rent only on the share you do not own yet.
-4. You buy more of it over time, aiming for full ownership.
+1. The home is bought jointly: part by you, part by investors.
+2. You live in it and pay rent only on the share you do not own yet.
+3. No interest is charged, so a Bank Rate change does not reprice a loan for you. The rent on the share you do not own can still change over time.
+4. You buy more of the home over time, aiming for full ownership.
 
-No interest. Shariah compliant. A home you own, without owing anyone.
+Shariah compliant. A home you own, without owing anyone.
 
 We are here for you. Ask us anything below, no question is too basic.
 
 Get the app: bayuti.com/download`,
-tiles:[T('CrowdtoLive®, in plain English','How it <u>works</u>','1 Know your Score  2 Buy together  3 Live in it  4 Own more over time','bayuti.com/download','','m','1217_ctl3.jpg')]},
-{id:'cfb2',cc:['pass', 'L&C and ONS 29% vs 25% verified; reassuring tone.'],ch:'cfb',d:'Thu',t:'20:30',h:'Living at home to save a deposit: the facts',fmt:'Text post with checklist image',p:0,src:['lc'],
-c:`Still living with your parents to save a deposit? Here is what the numbers say (L&C Mortgages and ONS).
+tiles:[T('CrowdtoLive®, in plain English','When rates <u>move</u>','1 Buy together  2 Live in it  3 No interest  4 Own more over time','bayuti.com/download','','m','1218_ctl3.jpg')]},
+{id:'cfb2',ch:'cfb',d:'Fri',t:'20:30',h:'Family help with a deposit: the facts',fmt:'Text post with checklist image',p:0,src:['sav'],
+c:`Wondering if everyone else is getting help from family? Here are the facts (Savills).
 
-1. Just over half of young adults living at home say they are staying to save for a deposit.
-2. 63% expected to leave by 24. Only 40% have, or expect to.
-3. 31% of parents have already helped with a first home. 28% would like to but do not expect to afford it.
-4. 29% of 20 to 34 year olds lived with their parents in 2025, up from 25% in 2015 (ONS).
+1. 53% of first time buyers had financial help from family.
+2. 32% got an outright gift. 16% got a loan.
+3. 14% used inherited money.
+4. 64% used their own savings too, on average £24,261.
+5. Younger buyers get help most often: 63% of those aged 20 to 24.
 
-So if you are still at home, you are not behind. You are in a very big club.
+So if your family cannot help, you are not failing. You are in a very big group, and there are other routes.
 
 The first step is knowing your own numbers. Your Bayuti Score gives you a starting point in the app.
 
 We are here for you: bayuti.com/download`,
-tiles:[T('The facts','Still at <u>home</u>?','63% planned to leave by 24. Only 40% have or expect to. (L&C)','A home you own, without owing anyone.','','m','1217_li3.jpg')]},
-{id:'cfb3',cc:['hold', 'Bank Rate bracket open: pick the line after the decision. Sign off should confirm how rent is reviewed.'],ch:'cfb',d:'Fri',t:'09:30',h:'Yesterday’s Bank decision: what it means for you',fmt:'Text post with image',p:1,src:['bank','mf'],
-c:`Yesterday the Bank of England [raised Bank Rate from 4% to 4.25% / held Bank Rate at 4%].
+tiles:[T('The facts','Is everyone getting <u>help</u>?','53% of first time buyers had family help. (Savills)','A home you own, without owing anyone.','','m','1218_ig3.jpg')]},
+{id:'cfb3',ch:'cfb',d:'Sat',t:'09:30',h:'What changes in January, and where co owning fits',fmt:'Text post with image',p:1,src:['ofg','wm','bank'],
+c:`January brings a few changes. Here they are, plainly.
 
-Here is what that means, plainly.
-
-With a tracker mortgage: your payment usually moves with Bank Rate.
-With a fixed mortgage: nothing changes until your deal ends. The average 2 year fix was 5.97% at the start of December (Moneyfacts).
+Energy: the price cap rises 26% on 1 January. A typical bill goes from £1,723 to £2,166 a year (Ofgem).
+Mortgage: Bank Rate is still 4% after this week's 5 to 4 vote (MoneyWeek). The typical standard variable rate is 7.34% (Moneyfacts). If your fix is ending, check your options early.
 Renting: landlords with mortgages feel rate changes too.
-Co owning with CrowdtoLive®: no interest is charged, so there is no mortgage rate to watch. You pay rent on the share you do not own yet.
+Co owning with CrowdtoLive®: no interest is charged, so there is no mortgage rate to watch. You pay rent on the share you do not own yet, and that rent can change over time.
 
 Questions? Ask below and we will answer.`,
-tiles:[T('After the Bank','What it means for <u>you</u>.','Tracker, fix, renting, or co owning.','Know the facts, then decide.','l','m','1217_li1.jpg')]},
-{id:'cfb4',cc:['fix', 'Replace [your name] with the real first name of the team member posting before it goes out.'],ch:'cfb',d:'Fri',t:'11:45',h:'Group conversation starter',fmt:'Post in home buying groups, from a named team member',p:0,src:['lc'],
+tiles:[T('January','What changes, <u>plainly</u>.','Energy, mortgages, renting and co owning.','Know the facts, then decide.','l','m','1218_tt4.jpg')]},
+{id:'cfb4',ch:'cfb',d:'Sat',t:'11:45',h:'Group conversation starter',fmt:'Post in home buying groups, from a named team member',p:0,src:['sav'],
 c:`Hi all, I am [your name] and I work at Bayuti on CrowdtoLive®, so take that into account. No links, I am genuinely curious.
 
-L&C found just over half of young adults living with their parents are there to save a deposit.
+Savills found 53% of first time buyers had help from family. So for everyone else: what is your plan?
 
-If that is you: how long have you been saving so far, and what would help most?
+A) Keep saving and buy alone
+B) Wait for family help
+C) Use a government scheme
+D) Co own a home with others
 
-And has anyone looked at co owning a home with other people instead of buying alone? What would you want to know first?
+And if you picked D, what would you want to know first?
 
 I will share what this group says back here next week.`,
-tiles:[T('CrowdtoLive®','Saving from your old <u>bedroom</u>?','Tell us how long, and what would help.','Join the conversation.','','m','1217_ig2.jpg')]}
+tiles:[T('CrowdtoLive®','No family help? What is the <u>plan</u>?','Tell us your route in.','Join the conversation.','','m','1218_tt2.jpg')]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const VER=Date.now().toString(36).slice(0,6);
-const STORE='https://script.google.com/macros/s/AKfycbwp6Wj4OUJUKb7ujMp9NoaxSN4EpbG3rJcUoOoFMO3HmbmlRGQqlToFV0IIbyo3E9m7pg/exec',COL='newsboard',DAY='20261217',PREV_DAY='20261216',PREV_PATH='archive/2026-12-16/';
+const STORE='https://script.google.com/macros/s/AKfycbwp6Wj4OUJUKb7ujMp9NoaxSN4EpbG3rJcUoOoFMO3HmbmlRGQqlToFV0IIbyo3E9m7pg/exec',COL='newsboard',DAY='20261218',PREV_DAY='20261217',PREV_PATH='archive/2026-12-17/';
 window.__BOARD={P,DAY};
 let ST={posts:{}},ro=false,editing=null,loaded=false,pending=null;const drafts={};
 const me=()=>{try{return localStorage.getItem('ctl-me')||''}catch(e){return ''}};
@@ -553,7 +551,7 @@ function effTiles(p){const g=gs(p.id);if(!g.tile)return p.tiles||null;const t=g.
 function live(){const L=P.filter(p=>!gs(p.id).del).map(p=>Object.assign({},p,{tiles:effTiles(p),isNew:0}));Object.keys(ST.posts).forEach(id=>{const g=ST.posts[id];if(g&&g.custom&&!g.del){const q=Object.assign({id,p:0,src:[],c:'',tiles:null,fmt:'',isNew:1},g.custom);L.push(Object.assign(q,{tiles:effTiles(q)}))}});const di=d=>DAYS.indexOf(d);return L.sort((a,b)=>CH_ORDER.indexOf(a.ch)-CH_ORDER.indexOf(b.ch)||di(a.d)-di(b.d)||a.t.localeCompare(b.t))}
 const findPost=id=>live().find(p=>p.id===id)||P.find(p=>p.id===id);
 const deleted=()=>P.filter(p=>gs(p.id).del).concat(Object.keys(ST.posts).filter(id=>ST.posts[id].custom&&ST.posts[id].del).map(id=>Object.assign({id,p:0,src:[],tiles:null},ST.posts[id].custom)));
-const pos=(d,t)=>{const[h,m]=t.split(':').map(Number);let mins=h*60+m-720;if(d==='Fri')mins+=1440;return mins/1440*100};
+const pos=(d,t)=>{const[h,m]=t.split(':').map(Number);let mins=h*60+m-720;if(d==='Sat')mins+=1440;return mins/1440*100};
 const tile=(x,id,i)=>x.live||id[0]==='x'?`<span class="tlink">`+tileIn(x,id,i)+`</span>`:`<a class="tlink" href="img/${id}_${i+1}.png?v=${VER}" download="${id}_${i+1}.png" title="Download this image">`+tileIn(x,id,i)+`</a>`;
 const tileIn=(x,id,i)=>`<div class="tile ${x.c}" data-png="${id}_${i+1}"${x.up&&IMG[x.up]?` style="--ph:url(${IMG[x.up]})"`:x.img?` style="--ph:url(img/photos/${x.img})"`:''}><span class="bk"></span><div class="k">${esc(x.k)}</div><div class="bg ${x.m}">${esc(x.b).replace(/&lt;u&gt;(.*?)&lt;\/u&gt;/,"<u>$1</u>")}</div><div><div class="ln">${esc(x.l)}</div><div class="ft" style="margin-top:10px"><span>${esc(x.f)}</span></div></div></div>`;
 document.getElementById('hooks').innerHTML=H.map(h=>`<div class="hook"><b>${h[0]}</b><p>${esc(h[1])}</p><a href="${S[h[2]][1]}">${esc(S[h[2]][0])}</a></div>`).join('');
