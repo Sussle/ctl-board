@@ -7,7 +7,7 @@ Each run writes ONE JSON file into news/listening/data/ and then rebuilds data/i
 ## Conversations (daily, morning): file YYYY-MM-DD-conversations.json
 {"date":"YYYY-MM-DD","kind":"conversations","note":"one line on what was covered and anything that could not be read",
  "items":[{"title","source","date","url","theme","summary","angle"}],
- "ideas":[{"account":"Bayuti" or "CrowdtoLive®","channel":"LinkedIn|Facebook|Instagram|TikTok","hook","story","from":[urls]}]}
+ "ideas":[{"account":"Bayuti" or "CrowdtoLive®","channel":"LinkedIn|Facebook|Instagram","hook","story","from":[urls]}]}
 - What to look for: people writing about buying a home in the UK, deposits, renting, first time buyers, mortgages and rates, halal or Islamic home finance, home purchase plans, Shariah compliant investing, being priced out. Last 7 days first; evergreen threads only if very relevant and marked "evergreen".
 - Where: WebSearch across Mumsnet, MoneySavingExpert forums, The Student Room, Islamic Finance Guru, Quora, news reports of posts on X, TikTok or Instagram, and Reddit threads ONLY as they appear in search results. Reddit pages cannot be fetched (the web tools block them): never try to reach Reddit another way (no curl, mirrors, caches or browsers).
 - 6 to 12 items, 3 to 6 story ideas (mix Bayuti and CrowdtoLive®, all channels). Paraphrase everything in your own words: no quotes from posts, no usernames, nothing that identifies a private person. Ideas must follow news/DAILY.md copy and compliance rules (no dashes, CrowdtoLive® with ®, no invented figures, product claims flagged for Anouar then SJ).
@@ -20,3 +20,5 @@ Each run writes ONE JSON file into news/listening/data/ and then rebuilds data/i
 
 ## Saving
 Clone and push as news/DAILY.md says (FofeeAlly/ctl-board address, push to main). Before pushing: git pull --rebase origin main, because other runs push to the same repo.
+
+- Story ideas are for LinkedIn, Facebook and Instagram only, as text, image or carousel posts. No TikTok and no video ideas (no reels, scripts or skits).
