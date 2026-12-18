@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-18",
+  "kind": "mentions",
+  "note": "Morning scan. Searched Bayuti, CrowdtoLive®, Elite Capital and Management Services, ECMS, Amana, Wakala, Namyia and Taddart by Bayuti, store listings, Trustpilot, news, directories, forums and halal and fractional property conversations. Eight new items, five need action: two automated scam checker pages that rate bayuti.com badly, an unanswered one star Trustpilot review, a Trustpilot review that appears to come from a company account, and an outdated Islamic Finance Guru review of CrowdtoLive®. The readable Trustpilot page is now current (63 reviews, newest 16 December). The UK App Store listing is unchanged (version 9.3, £50 copy, full risk warning). No new news, forum or Reddit posts naming us showed up. The certifier register could not be rechecked in this run, so the open risk on the Bayuti Home certificate and the main certificate ending 23 December (five days away) stands. CrowdtoLive® and ECMS searches otherwise return unrelated firms.",
+  "items": [
+    {
+      "title": "ScamAdviser gives bayuti.com a trust score of 0 and says it might be a scam",
+      "source": "ScamAdviser",
+      "date": "last scanned about 5 months ago",
+      "url": "https://www.scamadviser.com/check-website/bayuti.com",
+      "sentiment": "risk",
+      "summary": "The automated check labels bayuti.com Caution Recommended with a trust score of 0. Its reasons are low visitor numbers, hosting on a shared server with other suspicious sites, and offering high risk financial services such as investments. On the plus side it notes mainly positive reviews, a valid SSL certificate and an older domain. It says the site has not been rescanned in over 30 days. This page shows up when people search whether Bayuti is legit.",
+      "action": "Ask the web team to claim bayuti.com on ScamAdviser and request a fresh scan, adding the FCA register link for Elite Capital and Management Services (FRN 822039) and the company details. Check with the web team whether bayuti.com can move off shared hosting. Make sure the site footer shows the FRN and registered company details clearly."
+    },
+    {
+      "title": "Scam Detector rates bayuti.com Doubtful, Medium Risk at 49.5 out of 100",
+      "source": "Scam Detector",
+      "date": "undated, data looks like 2024 to 2025",
+      "url": "https://www.scam-detector.com/validator/bayuti-com-review/",
+      "sentiment": "risk",
+      "summary": "Another automated checker scores bayuti.com 49.5 out of 100 and flags possible high risk activity without giving any evidence. It also points to the domain owner being hidden behind a privacy service. It notes the site is on no blacklist and has valid HTTPS. Its domain and certificate data are stale (it shows an SSL certificate ending September 2025). No user comments.",
+      "action": "Ask the web team to switch the domain registration from the privacy proxy to public company details and contact Scam Detector to request a re review with the FCA register link. Prepare a short How to check we are legitimate page (FCA register, Companies House, certification) that support can send to anyone who finds these checkers."
+    },
+    {
+      "title": "Unanswered one star Trustpilot review: customer says they got no reply",
+      "source": "Trustpilot",
+      "date": "2026-10-12",
+      "url": "https://www.trustpilot.com/review/bayuti.com",
+      "sentiment": "risk",
+      "summary": "A one star review from October says the reviewer tried to contact Bayuti and never heard back. No company reply is shown under it, two months on. It sits among the most recent reviews, so it is one of the first things a visitor reads.",
+      "action": "Ask customer support to find this customer today, resolve the contact issue, and post a short, polite public reply on Trustpilot inviting them to get in touch. Log it as a complaint if it meets the complaint definition, and check with SJ."
+    },
+    {
+      "title": "A five star Trustpilot review appears to be posted from an account using the company name",
+      "source": "Trustpilot",
+      "date": "2026-09-11",
+      "url": "https://www.trustpilot.com/review/bayuti.com",
+      "sentiment": "risk",
+      "summary": "A five star review from September praising the service as excellent from start to finish appears to come from a reviewer account named after the company rather than a customer. If a staff member wrote it, it breaks Trustpilot rules and UK consumer law on fake reviews, and it could be flagged publicly by Trustpilot.",
+      "action": "Check internally who posted it. If it came from anyone at Bayuti, ask them to delete it, or report it to Trustpilot for removal, and remind the team that staff must never review us. Tell SJ either way."
+    },
+    {
+      "title": "New five star Trustpilot review, now 4.5 from 63 reviews",
+      "source": "Trustpilot",
+      "date": "2026-12-16",
+      "url": "https://www.trustpilot.com/review/bayuti.com",
+      "sentiment": "positive",
+      "summary": "A new five star review praises a team member's patience and clear communication and says the reviewer has invested and started receiving payouts. The overall score stays at 4.5 out of 5, now from 63 reviews (62 at the first scan).",
+      "action": "Reply to thank the reviewer. Do not quote it in marketing without the reviewer's permission and SJ's check; note it talks about receiving returns, so any reuse needs the full risk warning."
+    },
+    {
+      "title": "Islamic Finance Guru review of CrowdtoLive® still shows old minimums, yields and fees",
+      "source": "Islamic Finance Guru",
+      "date": "first published 2022, last updated 2025-09-01",
+      "url": "https://www.islamicfinanceguru.com/articles/crowdtolive-review-halal-property-purchase-investment-platform",
+      "sentiment": "risk",
+      "summary": "A widely read review of CrowdtoLive® (written without the ®) gives a minimum of £100 per property in one place and £5,000 in another, says the author saw yields of up to 5.5%, and lists a 3% upfront platform fee and a 5 year holding period. It does not mention Bayuti, names no Shariah board or certification, and calls the structure completely Islamic. It now appears in search results for CrowdtoLive® alongside our own pages.",
+      "action": "Ask Anouar to contact Islamic Finance Guru and request an update: CrowdtoLive® is now part of Bayuti, the current minimum is £50, the current certification, and removal of the yield figures. Ask SJ whether a third party page showing target yields for our product needs to be logged."
+    },
+    {
+      "title": "Other Finance has a separate CrowdtoLive® directory page",
+      "source": "Other Finance",
+      "date": "checked October 2026",
+      "url": "https://otherfinance.co.uk/directory/crowdtolive",
+      "sentiment": "neutral",
+      "summary": "A second Other Finance page, this one about CrowdtoLive®, describes it correctly as a Bayuti product run by Elite Capital and Management Services, with the £50 platform minimum, homebuyer fees of 3%, 2% or 1% and client money held by Mangopay. It repeats the two points already flagged on its Bayuti page: the Wakala fee mismatch and the expired Bayuti Home certificate. It also says Namyia fees sit in a document that is not published.",
+      "action": "Include this page in the same correction request already open for the Other Finance Bayuti page, once the certificate is renewed and the Wakala fee wording is settled. Ask whether the Namyia Key Features Document can be published."
+    },
+    {
+      "title": "KHASIB Global Muslim Markets report lists Anouar as a contributor",
+      "source": "KHASIB Group",
+      "date": "2026",
+      "url": "https://www.khasibgroup.com/cultural-currency-2026",
+      "sentiment": "neutral",
+      "summary": "The Cultural Currency 2026 report on global Muslim markets lists Anouar Adham as Founder and CEO of Bayuti among its contributors, with his earlier roles. No figures about Bayuti.",
+      "action": "Share on LinkedIn from Anouar's and the Bayuti page if he is happy to, linking to the report."
+    }
+  ]
+}
