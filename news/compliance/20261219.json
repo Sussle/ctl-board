@@ -1,0 +1,182 @@
+{
+ "day": "20261219",
+ "posts": {
+  "li1": {
+   "verdict": "pass",
+   "issues": [
+    "Experian 52% of new first time buyers 65+ at mortgage end and Skipton 'more than half' on 30+ year terms verified. Witty, does not mock older people."
+   ],
+   "suggested": ""
+  },
+  "li2": {
+   "verdict": "fix",
+   "issues": [
+    "'In Britain, owning usually means owing a lender for decades' overstates: many UK owners own outright, so 'usually' is not supported.",
+    "Eurostat 47% Germany (low end of the EU range), EU 68%, Slovakia 94% (2025 data, Brussels Times) verified."
+   ],
+   "suggested": "Replace 'In Britain, \"owning\" usually means owing a lender for decades.' with 'In Britain, \"owning\" for most first time buyers starts with owing a lender for decades.'"
+  },
+  "li3": {
+   "verdict": "pass",
+   "issues": [
+    "Resolution Foundation 15%, £3,700, born 1996 to 2000, 24% of 25 to 29s at home up from 19% in 2011 verified."
+   ],
+   "suggested": ""
+  },
+  "li4": {
+   "verdict": "fix",
+   "issues": [
+    "Post goes out Sunday 20 December at 11:00; Christmas is five days away, not six.",
+    "YouGov 19% of adults in Great Britain verified. Poll options fair."
+   ],
+   "suggested": "Replace 'Six days to go. Honest answers only:' with 'Five days to go. Honest answers only:'"
+  },
+  "fb1": {
+   "verdict": "pass",
+   "issues": [
+    "Confused.com 55% and £635 verified. Practical, signposts free debt advice. Note: 'hangover' is alcohol slang; acceptable as wording, sign off may prefer 'Christmas, minus the January money headache' for the halal audience."
+   ],
+   "suggested": ""
+  },
+  "fb2": {
+   "verdict": "pass",
+   "issues": [
+    "YouGov 29% of Christmas borrowers used BNPL and 6% expect over a year to repay verified. Helpful checklist."
+   ],
+   "suggested": ""
+  },
+  "fb3": {
+   "verdict": "pass",
+   "issues": [
+    "ONS October: UK 1.1% to £273,000, North East 4.9% £168,000, London minus 3.8% £538,000, flats minus 4% £214,000 verified. Balanced."
+   ],
+   "suggested": ""
+  },
+  "fb4": {
+   "verdict": "pass",
+   "issues": [
+    "YouGov 38% of those who celebrate and 56% of parents with under 18s verified (fieldwork 26 to 27 Nov 2026). Gentle tone, debt advice signpost."
+   ],
+   "suggested": ""
+  },
+  "ig1": {
+   "verdict": "fix",
+   "issues": [
+    "£230,000 is the average first time buyer mortgage, not the cost of a first home; headline and slide 1 say 'first home', which misdescribes the figure.",
+    "£33.58 up 3.3%, supermarket prices 3.2% (Worldpanel) and £230,000 (Experian) verified. Derived 230,000 / 33.58 = 6,849.3, so 'about 6,849' is correct. H hook for £33.58 cites only wp; add exp as its source."
+   ],
+   "suggested": "Replace headline 'Your first home costs 6,849 Christmas dinners' with 'Your first mortgage costs 6,849 Christmas dinners' and tile 1 'Your first home in Christmas <u>dinners</u>.' with 'Your first mortgage in Christmas <u>dinners</u>.'"
+  },
+  "ig2": {
+   "verdict": "pass",
+   "issues": [
+    "Skipton 29 in mid 1990s, 34 now, under 25s nearly a quarter to 6% verified (figures are for England). Self deprecating meme, no group mocked."
+   ],
+   "suggested": ""
+  },
+  "ig3": {
+   "verdict": "fix",
+   "issues": [
+    "'Any age' is an eligibility claim about who can use the app, which is a product claim (p:1) and not supported; the app will have a minimum age and checks.",
+    "English Housing Survey 11% up from 5% (2019 to 20 vs 2025 to 26) verified. Quiz distractors fair."
+   ],
+   "suggested": "Story 4: replace 'Any age. Start with your Bayuti Score' with 'Whatever stage you are at, start with your Bayuti Score'; tile 4: replace 'Any age. Start here.' with 'Start here.'"
+  },
+  "ig4": {
+   "verdict": "pass",
+   "issues": [
+    "English Housing Survey 26% up from 19% and Skipton deposit about 10% more than annual salary verified. Trap 3 is a fair general point. Bold but not fear led."
+   ],
+   "suggested": ""
+  },
+  "ctl1": {
+   "verdict": "fix",
+   "issues": [
+    "The 51% is not from the Christmas survey on the card's source: the YouGov page cites it from earlier polling after October's Budget, and 'people' is vague; figure must be dated and attributed accurately.",
+    "No pressure; empathetic. p:1 sign off."
+   ],
+   "suggested": "Replace '51% of people expect their household finances to get worse over the next 12 months (YouGov).' with 'After October's Budget, 51% of Britons expected their household finances to get worse over the next 12 months (YouGov).'"
+  },
+  "ctl2": {
+   "verdict": "pass",
+   "issues": [
+    "No figures. Product description matches approved wording, includes 'rent can still change' and investors only as co funders. p:1 sign off."
+   ],
+   "suggested": ""
+  },
+  "ctl3": {
+   "verdict": "pass",
+   "issues": [
+    "No figures. Balanced on rent. Bayuti Score description and 'one app, start to finish' are product claims: p:1 sign off must confirm."
+   ],
+   "suggested": ""
+  },
+  "ctl4": {
+   "verdict": "pass",
+   "issues": [
+    "No figures. 'Not at 65. Not after a family gift' and the four cities are product and availability claims: p:1 sign off must confirm the user still needs funds for their own share."
+   ],
+   "suggested": ""
+  },
+  "cli1": {
+   "verdict": "pass",
+   "issues": [
+    "Lloyds 7.3 times earnings, lowest since 2015, repayments £1,100 to £1,157 verified. Includes rent can change; investors only as co funders. p:1 sign off."
+   ],
+   "suggested": ""
+  },
+  "cli2": {
+   "verdict": "fix",
+   "issues": [
+    "'No waiting for the ladder to move' is an absolute product claim; CrowdtoLive® is limited by city, approval and available homes.",
+    "Zoopla 9% over two years and 40% of 2026 sales up from 27% in 2006 verified. Post also lacks the rent can change balance."
+   ],
+   "suggested": "Replace 'No interest. No waiting for the ladder to move.' with 'No interest. The rent on the share you do not own yet can change over time.'"
+  },
+  "cli3": {
+   "verdict": "fix",
+   "issues": [
+    "Zoopla expects the house price to income ratio to fall to 5.5, not house prices to fall; current wording misstates the source. 'Does not depend on the rate cycle at all' is absolute and the post lacks the rent can change balance.",
+    "£19,000 from a 0.7 point fall and 6.5 (2022) to 5.5 (end 2027) verified."
+   ],
+   "suggested": "Replace 'Zoopla also expects house prices to fall from 6.5 times household incomes in 2022 to 5.5 by the end of 2027.' with 'Zoopla also expects the house price to income ratio to fall from 6.5 in 2022 to 5.5 by the end of 2027.' and replace 'CrowdtoLive® offers a route that does not depend on the rate cycle at all.' with 'CrowdtoLive® offers a route that does not depend on a mortgage rate.' and add after 'No interest.' the sentence 'The rent on the share you do not own yet can change over time.'"
+  },
+  "cli4": {
+   "verdict": "pass",
+   "issues": [
+    "English Housing Survey 65% verified. Poll fair. 'Built around the answers people give us' is soft puffery; sign off may drop it."
+   ],
+   "suggested": ""
+  },
+  "cfb1": {
+   "verdict": "pass",
+   "issues": [
+    "No figures. Balanced on rent changing, aims for full ownership. p:1 sign off."
+   ],
+   "suggested": ""
+  },
+  "cfb2": {
+   "verdict": "fix",
+   "issues": [
+    "Source gives the figure for the rest of England, not everywhere outside London (Wales, Scotland, NI not covered).",
+    "£207 to £219 and £393 to £439 a week (2024 to 25 vs 2025 to 26) verified. Balanced on rent changing."
+   ],
+   "suggested": "Replace 'Private rent outside London: up from £207 to £219 a week on average.' with 'Private rent in England outside London: up from £207 to £219 a week on average.' and tile 'Outside London: £207 to £219 a week.' with 'England outside London: £207 to £219 a week.'"
+  },
+  "cfb3": {
+   "verdict": "pass",
+   "issues": [
+    "Skipton 'nearly one in three' deposits funded by relatives verified. 'No family gift is required' is a product claim: p:1 sign off must confirm the buyer still needs their own funds for the first share."
+   ],
+   "suggested": ""
+  },
+  "cfb4": {
+   "verdict": "pass",
+   "issues": [
+    "YouGov 68% of Christmas borrowers used a credit card verified. Balanced on rent changing. p:1 sign off."
+   ],
+   "suggested": ""
+  }
+ },
+ "summary": "24 posts reviewed. 16 pass, 8 fix (li2, li4, ig1, ig3, ctl1, cli2, cli3, cfb2), 0 hold. All 12 sources fetched and every figure verified: Experian, Skipton via GB News, YouGov x2, Confused.com, Worldpanel via ITV, English Housing Survey, Resolution Foundation, ONS, Zoopla, Lloyds, Eurostat via Brussels Times. Derived ig1 figure 230,000 / 33.58 = 6,849.3 correct. Main issues: '£230,000 mortgage' described as the home (ig1), 'usually' owing overstated (li2), wrong countdown (li4), 'Any age' eligibility claim (ig3), 51% misattributed to the Christmas survey (ctl1), absolute product claims and missing rent balance (cli2, cli3), Zoopla ratio misstated as prices falling (cli3), 'outside London' should be England outside London (cfb2). H: £33.58 hook should also cite exp. Mechanical checker: 24 posts, 0 errors. No investment invitations, no Amana or Wakala, no Facebook group posts, standard line and ® clean. First line check only; p:1 posts still go to Anouar then SJ."
+}
