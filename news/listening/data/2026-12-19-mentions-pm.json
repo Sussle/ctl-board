@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-19",
+ "kind": "mentions",
+ "note": "Evening scan. Searched Bayuti, CrowdtoLive®, Crowd to Live, Elite Capital and Management Services, ECMS, Amana, Wakala, Namyia and Taddart by Bayuti, store listings, Trustpilot, Companies House, news, forums and halal and fractional property conversations. One new item, and it needs action: Companies House shows the confirmation statement for Bayuti SPV 4 Limited as overdue. Bayuti SPV 12 Limited is up to date. Trustpilot is unchanged (4.5 from 63 reviews, newest 16 December, the one star review from October still shows no reply). The UK App Store copy we can read is still version 9.3 with the £50 copy and full risk warning. The certifier register still lists the main Bayuti certificate as active until 23 December, now four days away, and Bayuti Home as review pending after expiring on 14 September. No new news, Reddit, forum or social posts naming us showed up. CrowdtoLive®, Namyia, Taddart, ECMS and Elite Capital searches return unrelated firms or our own Companies House records.",
+ "items": [
+  {
+   "title": "Companies House shows the Bayuti SPV 4 Limited confirmation statement as overdue",
+   "source": "Companies House",
+   "date": "2026-12-19",
+   "url": "https://find-and-update.company-information.service.gov.uk/company/16121341",
+   "sentiment": "risk",
+   "summary": "The public company page for Bayuti SPV 4 Limited (company 16121341, buying and selling own real estate) carries a confirmation statement overdue warning. The statement date was 4 December 2026 and it was due by 18 December 2026. Anyone checking our property companies, including investors and directories, can see the warning, and a long delay can lead to a strike off notice.",
+   "action": "Ask the company secretary or finance lead to file the SPV 4 confirmation statement on Companies House on Monday 21 December, then check the other Bayuti SPV companies for any statements falling due over Christmas."
+  }
+ ]
+}
