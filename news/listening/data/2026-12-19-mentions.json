@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-19",
+  "kind": "mentions",
+  "note": "Morning scan. Searched Bayuti, CrowdtoLive®, Crowd to Live, Elite Capital and Management Services, ECMS, Amana, Wakala, Namyia and Taddart by Bayuti, store listings, Trustpilot, news, directories, forums and halal and fractional property conversations. Four new items, none needs urgent action: coverage of Bayuti winning second place at the IsDB Group startup pitch competition in June that we had not logged, an automated site checker that rates bayuti.com 69 out of 100, a directory page that republishes our Facebook posts, and a French app listing site showing version 9.4. Trustpilot only returned an old stored copy from October, so new reviews could not be checked this morning; the UK App Store copy we can read is still 9.3 from 3 December. No new news, Reddit, forum or social posts naming us showed up. Namyia, Taddart, Amana, Wakala, ECMS and Elite Capital searches return unrelated firms. Open risks from earlier runs (certifier register, scam checker pages, unanswered one star Trustpilot review, old CrowdtoLive® figures on IFG, Crowdfund Insider and the broker help page) are unchanged as far as we can see.",
+  "items": [
+    {
+      "title": "Bayuti named second place champion at the 5th IsDB Group Startups and Innovation Pitch Competition in Baku",
+      "source": "My Startup World, Africa Newsroom (APO Group), Trend.Az, IT News Online",
+      "date": "2026-06-20",
+      "url": "https://mystartupworld.com/isdb-group-reveals-2026-pitch-competition-winners/",
+      "sentiment": "positive",
+      "summary": "Several outlets carried the Islamic Development Bank Group press release naming Bayuti, represented by Anouar, as Second Place Champion in the FinTech, Digital Payments and Cybersecurity track. The jury praised its forward looking financial solutions. This coverage from June still ranks for searches on Bayuti and Anouar and had not been logged before.",
+      "action": "Add the award to the press page and the About section if it is not there yet, with a link to the APO Group release (https://www.africa-newsroom.com/press/5th-isdb-group-startups-and-innovation-pitch-competition-2026-concludes-in-baku-recognizing-nine-outstanding-startup-winners?lang=en). It can support a trust post on LinkedIn; check the wording with SJ first."
+    },
+    {
+      "title": "Gridinsoft site checker rates bayuti.com 69 out of 100, Trusted but Verify",
+      "source": "Gridinsoft online URL scanner",
+      "date": "last checked 2026-07-08",
+      "url": "https://gridinsoft.com/online-virus-scanner/url/bayuti-com",
+      "sentiment": "neutral",
+      "summary": "The page finds no malware or phishing and counts mostly positive reviews, but says there is not enough evidence to confirm the site is safe and lists high risk trading related activity as a negative. Its data is from July and shows an old SSL certificate and a domain expiry date of 13 October 2026. It is milder than the ScamAdviser and Scam Detector pages flagged on 18 December, but shows up in the same searches.",
+      "action": "Low priority. When contacting ScamAdviser and Scam Detector, also ask Gridinsoft for a rescan so it picks up the renewed domain and certificate, and point out that Bayuti offers property investing and home buying, not trading."
+    },
+    {
+      "title": "FindGlocal directory republishes Bayuti Facebook posts, including the £3m fundraise",
+      "source": "FindGlocal",
+      "date": "posts from 2 to 19 November 2026, stored copy 17 December",
+      "url": "https://www.findglocal.com/GB/London/463956100129322/Bayuti",
+      "sentiment": "neutral",
+      "summary": "An automated directory mirrors our Facebook Page: the tagline about building wealth without debt, invest from £50, the Web Summit Lisbon and Growth Summit posts, and the 19 November posts on raising £3m with a link to app.bayuti.com/invest-in-bayuti. The posts carry Capital at Risk and the FCA FRN. The page body shows the current Finsbury Circus address, but its search title still shows the old Solar House, Romford Road address. Two 19 November posts read as both live now and opening on the 19th, which is unclear out of context.",
+      "action": "Check that the 19 November fundraise posts on our Facebook Page carry the full prescribed risk warning, since copies of them now live on third party sites. Make sure the address on the Facebook Page is the Finsbury Circus one so mirrors update."
+    },
+    {
+      "title": "iPhoneAddict (France) lists the Bayuti app at version 9.4 with current copy and full risk warning",
+      "source": "iPhoneAddict",
+      "date": "2026-12-08",
+      "url": "https://iphoneaddict.fr/apps/finance/bayuti-162.html",
+      "sentiment": "neutral",
+      "summary": "The listing copies the App Store page: invest from £50, home buying from a 5% deposit in England only, FCA FRN 822039, Shariah certified by Islamic Finance Advisory, returns not guaranteed and the full high risk warning. No ratings. The What's new text is generic.",
+      "action": "None. Consider adding real release notes to the next store update, since these copies spread to listing sites."
+    }
+  ]
+}
