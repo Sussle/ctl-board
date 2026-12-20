@@ -1,0 +1,34 @@
+{
+ "date": "2026-12-20",
+ "kind": "mentions",
+ "note": "Morning scan. Searched Bayuti, CrowdtoLive®, Crowd to Live, Elite Capital and Management Services, ECMS, Amana, Wakala, Namyia and Taddart by Bayuti, store listings, Trustpilot, news, directories, scam checkers, forums and halal and fractional property conversations. Three new items, one needs action: the halalinvesting.eu profile page for Bayuti gives our Shariah certificate number two different ways. Our own site footer and FAQ both show the correct number. Trustpilot is unchanged (4.5 from 63 reviews, newest 16 December, the one star review from October still shows no reply). Google Play still shows the 7 December update with £50 and the full risk warning; the UK App Store copy we can read is still version 9.3. The certifier register (stored copy from last night) still shows the main Bayuti certificate ending 23 December, now three days away, and Bayuti Home as expired with review pending. The Companies House page for Bayuti SPV 4 could not be rechecked this run, so that overdue confirmation statement risk stands. The F6S list could not be opened (the site blocks the web tools). No new news, Reddit, forum, social or scam posts naming us showed up. CrowdtoLive®, Namyia, Taddart, ECMS and Elite Capital searches return unrelated firms or our own Companies House records.",
+ "items": [
+  {
+   "title": "halalinvesting.eu profile page for Bayuti shows our Shariah certificate number two different ways",
+   "source": "Halal Investing EU (Bayuti profile page)",
+   "date": "2026-10-20",
+   "url": "https://www.halalinvesting.eu/bayuti",
+   "sentiment": "risk",
+   "summary": "A separate Bayuti profile on halalinvesting.eu (last verified 20 October) describes our products correctly, gives the £50 starting figure and the right FCA and Companies House details. But it lists our Islamic Finance Advisory certificate as 2478875-01 in one place and 2578875-01 in another. Only 2578875-01 is right; our own footer and FAQ show it correctly. Anyone checking the register with the wrong number will find nothing. The listing will also go out of date when the current certificate ends on 23 December.",
+   "action": "Email halalinvesting.eu this week asking them to correct the certificate number to 2578875-01, and send them the renewed certificate number as soon as Islamic Finance Advisory issues it, so the page is right after 23 December."
+  },
+  {
+   "title": "IFN Investor piece on Islamic fund managers quotes Anouar and describes CrowdtoLive®",
+   "source": "IFN Investor",
+   "date": "2025-12-18",
+   "url": "https://ifninvestor.com/islamic-funds-managers-steer-2025-with-old-school-sukuk-new-gen-ai/",
+   "sentiment": "neutral",
+   "summary": "A year old IFN Investor round up on Islamic fund managers, which we had not logged, quotes Anouar as founder of Bayuti arguing that finance should be rebuilt on real assets and partnership. It describes the CrowdtoLive® model as co owning a home with the buyer, who lives in it, pays rent and buys more of the home over time without interest. No figures are given, so nothing is out of date.",
+   "action": "No fix needed. Can be used as press coverage on the website or in investor materials after SJ checks the wording."
+  },
+  {
+   "title": "F6S December 2026 list of real estate financing companies appears in searches for Bayuti",
+   "source": "F6S",
+   "date": "2026-12",
+   "url": "https://www.f6s.com/companies/real-estate-financing/mo",
+   "sentiment": "neutral",
+   "summary": "An F6S list called 84 Top Real Estate Financing Companies, December 2026, comes up in two searches for Bayuti, so it likely lists us. The page could not be opened because F6S blocks the web tools, so what it says about us is not checked.",
+   "action": "Open the page by hand and check our listing; if F6S holds an old profile for us, claim it and update the description, £50 figure and risk warning."
+  }
+ ]
+}
