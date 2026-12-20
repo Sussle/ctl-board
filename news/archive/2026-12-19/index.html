@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bayuti social news board</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="A daily social media content board for a property fintech brand: 24 news led posts for two accounts across LinkedIn, Facebook and Instagram, scheduled across a 24 hour cycle. Each card has the post copy, images to download, shared approval status and team notes, with an edit studio to add or change posts. Like a newsroom planning wall or a social media content calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a punchy start up newsroom, built to ship today, not to admire
+   IDEA: the planning wall of a newsroom, one 24 hour strip and a column per channel
+   PICTURE: the cycle timeline with every post pinned to its slot, then cards with real post tiles
+   COLOUR and TYPE: Bayuti navy #000F96 field, green #00A569 accent, neon blue glow; Manrope 800/600/400
+   LAYOUT: timeline band, news hooks, channel filter, card grid that stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#F0F1FA,#070B33);--card:light-dark(#fff,#0E1450);--ink:light-dark(#1A1A2E,#EEF0FF);--mute:light-dark(#555a75,#AEB3D8);--line:light-dark(#dcdff0,#232B78);--navy:#000F96;--green:#00A569;--neon:#3D6BFF}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--neon);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:#fff;background-image:radial-gradient(900px 300px at 85% -10%,rgba(61,107,255,.55),transparent 70%)}
+.top h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+.sub{color:#C9D2FF;max-width:62ch;margin:10px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.pill b{color:#5CF0B0}
+.tl{margin-top:26px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 16px 10px}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:10px;height:38px}
+.row span{font-size:13px;font-weight:600;color:#C9D2FF}
+.lane{position:relative;height:2px;background:rgba(255,255,255,.18)}
+.dot{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:0;color:#000F96;font-size:11px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 14px rgba(92,240,176,.6)}
+.dot.done{opacity:.35;box-shadow:none}
+.hours{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;margin-top:4px}
+.hrs{position:relative;height:18px;font-size:12px;color:#9DA8E8}.hrs i{position:absolute;transform:translateX(-50%);font-style:normal;white-space:nowrap}
+@media(max-width:600px){.row,.hours{grid-template-columns:64px minmax(0,1fr)}.hrs i:nth-child(even){display:none}.dot{width:20px;height:20px;margin:-10px 0 0 -10px;font-size:9px}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.tabs a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:12px;border:1px solid rgba(255,255,255,.28);color:#fff;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}.tabs a[aria-current=page]{background:#00A569;border-color:#00A569}.tabs a:not([aria-current]):hover{background:rgba(255,255,255,.12)}
+</style>
+<header class="band top"><div class="wrap hdr">
+  <div class="topacts"><button type="button" id="addpost">+ Add a post</button><button type="button" id="hsexport" class="sec">Schedule in HubSpot</button><button type="button" id="openstudio" class="sec">Open edit studio</button></div>
+  <nav class="tabs" aria-label="Boards"><a href="../../">Latest board</a><a href="./" aria-current="page">Previous: Sat 19 Dec</a><a href="../2026-12-18/">Fri 18 Dec</a><a href="../../christmas.html">Christmas week</a><a href="../../listening/">Listening</a><a href="../../linkedin/">LinkedIn library</a></nav>
+  <h1>Saturday's news board: 24 posts, two accounts, one cycle</h1>
+  <p class="sub">Six days before Christmas, Britain is paying for everything on credit: 19% borrowed for last Christmas, and 52% of new first time buyers will be 65 or older before their mortgage ends. Homes look cheaper against pay, yet monthly repayments still rose. Bayuti calls out the debt treadmill on LinkedIn, Facebook and Instagram. CrowdtoLive® tells the other story: the product you did not know you wanted, and now it exists.</p>
+  <div class="meta">
+    <span class="pill">Cycle <b>Sat 19 Dec 12:00</b> to <b>Sun 20 Dec 11:59</b></span>
+    <span class="pill">Bayuti: 4 posts each on LinkedIn, Facebook, Instagram · CrowdtoLive®: 4 each on LinkedIn, Facebook, Instagram</span>
+    <button class="pill" id="whoami" style="cursor:pointer;color:#fff"></button>
+    <a class="pill" href="img/all_visuals.zip" download="Bayuti_visuals.zip" style="color:#fff;text-decoration:none">Download all visuals</a>
+    <span class="pill" id="prog">0 of 20 posted</span>
+  </div>
+  <div class="tl" aria-label="Posting timeline">
+    <div id="lanes"></div>
+    <div class="hours"><span></span><div class="hrs" id="hrs"></div></div>
+  </div>
+</div></header>
+
+<style>
+.hooks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:16px}
+.hook{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.hook b{display:block;font-size:26px;font-weight:800;color:var(--navy)}
+:root[data-theme=dark] .hook b{color:#7FA0FF}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hook b{color:#7FA0FF}}
+.hook p{margin:4px 0 6px;font-size:15px}.hook a{font-size:13px;color:var(--mute)}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+.note{color:var(--mute);font-size:14px;margin:6px 0 0;max-width:80ch}
+</style>
+<section class="band"><div class="wrap">
+  <h2>The story: Britain runs on borrowed time</h2>
+  <p class="note">Checked on 19 December 2026. Fresh angles only: none of the figures used on the last three boards are repeated, and each figure appears in one post. Every figure links to its source on its card.</p>
+  <div class="hooks" id="hooks"></div>
+</div></section>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.bar button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.bar button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:20px}
+.card.done{opacity:.55}
+.ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--mute)}
+.tag{padding:3px 10px;border-radius:99px;color:#fff;white-space:nowrap}
+.time{font-size:22px;font-weight:800;color:var(--ink);white-space:nowrap}
+.card h3{font-size:20px;font-weight:800}
+.copy{white-space:pre-wrap;font-size:15px;background:light-dark(#F6F7FD,#0A0F3F);border-radius:12px;padding:12px 14px;max-height:320px;overflow:auto;margin:0}
+.spec{font-size:14px;color:var(--mute);margin:0}.spec b{color:var(--ink)}
+.flag{font-size:13px;font-weight:600;padding:6px 10px;border-radius:10px;background:light-dark(#E7F8F0,#0B3A2A);color:light-dark(#0B6B47,#7FE9BE)}
+.flag.p{background:light-dark(#FFF1DC,#3D2A07);color:light-dark(#8A4B00,#FFCB7A)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.acts button{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--green);color:#fff;font-weight:800}
+.acts label{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:14px;cursor:pointer}
+.acts input{width:22px;height:22px;accent-color:var(--green)}
+.src{font-size:12px;color:var(--mute)}.src a{color:inherit}
+.stl{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}
+.stl select,.stl textarea,.ed{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
+.ed{min-height:260px;width:100%;white-space:pre-wrap}
+.stl+textarea,[data-note]{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:60px;width:100%}
+.acts button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.ro{background:#FFF1DC;color:#8A4B00;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600}
+.note-saved{margin:0;background:light-dark(#FFF8E6,#2A2207);border-left:4px solid #F5B400;border-radius:8px;padding:8px 12px;font-size:15px;white-space:pre-wrap}
+.nt+.note-saved{margin-top:-4px}
+.dl{display:flex;flex-wrap:wrap;gap:8px}.dlb{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--navy);color:#fff;font-weight:800;font-size:14px;text-decoration:none}.dlb::before{content:"↓";margin-right:8px}
+.tlink{flex:none;scroll-snap-align:start;text-decoration:none;color:inherit;border-radius:12px}.tlink:focus-visible{outline:3px solid var(--neon)}
+.views button{font-weight:800}.card.yday{border-style:dashed}
+.acct{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--bc);color:#fff;border-radius:10px;padding:9px 14px;font-size:15px;font-weight:600;box-shadow:0 0 14px color-mix(in srgb,var(--bc) 45%,transparent)}.acct b{font-weight:800;font-size:17px}
+.card.brand-b{border-left:6px solid #000F96}.card.brand-c{border-left:6px solid #00A569}
+.tiles{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.hdr{position:relative}.topacts{position:absolute;top:0;right:0;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.topacts button{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:#00A569;color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 0 16px rgba(92,240,176,.45)}.topacts button.sec{background:transparent;border:1px solid rgba(255,255,255,.45);box-shadow:none}
+.hdr .tabs{padding-right:340px}
+@media(max-width:900px){.topacts{position:static;justify-content:flex-start;margin-bottom:12px}.hdr .tabs{padding-right:0}}
+.acts button.del{background:transparent;color:#C0262D;border:1px solid #E7A4A7}
+.delask{background:light-dark(#FDECEC,#3A0F12);border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700;font-size:14px;color:light-dark(#8E1B20,#FFB3B6)}
+.delask button{min-height:44px;padding:0 14px;border-radius:10px;border:0;font:inherit;font-weight:800;cursor:pointer}.delask .yes{background:#C0262D;color:#fff}.delask .no{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.newtag{background:#F5B400;color:#1A1A2E;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:800}
+.dlb.gen{border:0;font:inherit;cursor:pointer}
+.studio{position:fixed;inset:0;z-index:40;background:rgba(0,10,80,.6);display:grid;place-items:center;padding:12px}
+.stc{background:var(--card);color:var(--ink);border-radius:20px;width:min(1100px,100%);max-height:calc(100vh - 24px);overflow:auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0}
+.stc h2{font-size:26px;margin:0 0 4px}.stf{padding:22px;display:flex;flex-direction:column;gap:12px}.stp{padding:22px;background:light-dark(#F0F1FA,#070B33);display:flex;flex-direction:column;gap:12px;align-items:center;position:sticky;top:0;align-self:start}
+.stf label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+.stf input,.stf select,.stf textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;width:100%}
+.stf textarea{min-height:200px}.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.stf fieldset{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;margin:0}.stf legend{font-weight:800;padding:0 6px}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;max-height:190px;overflow:auto}
+.lib button{aspect-ratio:4/5;border-radius:8px;border:2px solid transparent;background:#ddd center/cover;cursor:pointer;padding:0;min-height:0}.lib button[aria-pressed=true]{border-color:#00A569;box-shadow:0 0 0 2px #00A569}
+.lib .none{background:var(--card);border:1px dashed var(--line);font-size:12px;font-weight:700;color:var(--mute)}
+.stp .tile{width:270px}.stp .tile.s{width:220px}
+.stacts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;position:sticky;bottom:0;background:var(--card);padding:12px 22px;border-top:1px solid var(--line);grid-column:1/-1}
+.stacts button{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:#00A569;color:#fff;font:inherit;font-weight:800;cursor:pointer}.stacts button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}.stacts button.nv{background:#000F96}
+.hint{font-size:12px;color:var(--mute);font-weight:600}
+@media(max-width:820px){.stc{grid-template-columns:minmax(0,1fr)}.stp{position:static}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>The posts</h2>
+  <p class="note">Visual tiles are drawn at post size; Download any image under its card, or all of them at the top. Cards marked "Sign off first" describe how Bayuti or CrowdtoLive® works, so they go to Anouar, then SJ, before posting.</p>
+  <div class="bar views" id="views" role="group" aria-label="Today or yesterday"></div>
+  <div class="bar" id="bar" role="group" aria-label="Filter by channel"></div>
+  <p class="ro" id="ro" hidden>Saving is paused. Refresh the page and try again.</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.tile{flex:none;scroll-snap-align:start;width:216px;aspect-ratio:4/5;border-radius:12px;padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative;font-family:Manrope,sans-serif;color:#fff;background:#000F96;background-image:radial-gradient(260px 200px at 100% 0%,rgba(61,107,255,.75),transparent 70%)}
+.tile.s{aspect-ratio:9/16}
+.tile.g{background:#00A569;background-image:radial-gradient(260px 200px at 100% 0%,rgba(92,240,176,.7),transparent 70%)}
+.tile.l{background:#F0F1FA;color:#000F96;background-image:none;border:1px solid #dcdff0}
+.tile .k{font-size:10px;font-weight:600;opacity:.85}
+.tile .bg{font-size:40px;font-weight:800;line-height:1;letter-spacing:-.02em;text-wrap:balance}
+.tile .bg.m{font-size:24px;line-height:1.08}
+.tile .ln{font-size:12px;line-height:1.35;font-weight:600}
+.tile .ft{font-size:9px;font-weight:600;display:flex;justify-content:space-between;gap:6px;border-top:1px solid currentColor;padding-top:7px;opacity:.9}
+.tile .bk{position:absolute;right:16px;top:18px;width:14px;height:8px;background:#5CF0B0;border-radius:2px}
+.tile.g .bk{background:#000F96}.tile.l .bk{background:#00A569}
+.tile.ph{color:#fff;background:#000F96 var(--ph) center/cover no-repeat;justify-content:flex-end;gap:8px}
+.tile.ph::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(0,15,150,0) 30%,rgba(0,15,150,.92) 78%)}
+.tile.ph>*{position:relative;z-index:1}.tile.ph>.k{position:absolute}
+.tile.ph .k{position:absolute;top:14px;left:14px;background:#5CF0B0;color:#000F96;padding:4px 9px;border-radius:99px;transform:rotate(-4deg);opacity:1;font-weight:800;box-shadow:0 0 12px rgba(92,240,176,.7)}
+.tile.ph .bg{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.tile.ph .bg u{text-decoration:none;background:linear-gradient(transparent 62%,#00A569 62%)}
+.tile.ph .bk{display:none}
+footer{color:var(--mute);font-size:13px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;background:#000F96;color:#fff;font-weight:700;padding:12px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90vw}
+.who{position:fixed;inset:0;z-index:30;background:rgba(0,15,150,.55);display:grid;place-items:center;padding:16px}
+.whoc{background:#fff;color:#1A1A2E;border-radius:18px;padding:24px;max-width:440px;width:100%}.whoc h2{font-size:26px}.whoc p{color:#555a75}
+.whog{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.whoc button{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:#000F96;color:#fff;font:inherit;font-weight:700}
+.whoc form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.whoc label{width:100%;font-weight:600;font-size:14px}.whoc input{flex:1;min-height:44px;font:inherit;font-size:16px;border:1px solid #dcdff0;border-radius:10px;padding:0 12px}
+</style>
+<footer class="band"><div class="wrap">
+  <p>Copy follows the Bayuti rule of no dash symbols. Posts with any investing angle must carry the full prescribed risk warning and link to bayuti.com/risk-warning. Every Facebook post goes on our own Page; no group posts.</p>
+</div></footer>
+
+<script>
+{
+const C={li:['LinkedIn','#0A66C2','Us against the system, smart commentary','b'],fb:['Facebook','#1877F2','We are here for you, here is how','b'],ig:['Instagram','#C13584','The news, made swipeable','b'],tt:['TikTok','#111111','Hooks in the first second','b'],cli:['LinkedIn','#0A66C2','Real problems, one new answer','c'],cfb:['Facebook','#1877F2','How co owning works, in plain English','c'],cig:['Instagram','#C13584','The story, chapter by chapter','c'],ctl:['Story','#00A569','One story, four chapters','c']};
+const BR={b:['Bayuti','#000F96'],c:['CrowdtoLive®','#00A569']};
+const br=p=>(C[p.ch]||C.ctl)[3];
+const acct=p=>`<div class="acct" style="--bc:${BR[br(p)][1]}">Post on <b>${BR[br(p)][0]}</b> ${(C[p.ch]||C.ctl)[0]}</div>`;
+const fit=p=>f==='all'||f===br(p)||p.ch===f;
+const S={exp:['Experian via Financial Reporter, 12 Jun 2026','https://www.financialreporter.co.uk/over-half-of-first-time-buyers-face-paying-mortgages-into-retirement.html'],skip:['Skipton Group index via GB News, 18 Mar 2026','https://www.gbnews.com/money/skipton-group-first-time-buyer-england'],yg25:['YouGov, Christmas borrowing, 12 Jan 2026','https://yougov.com/en-gb/articles/53851-one-in-five-uk-adults-borrowed-to-cover-christmas-holiday-spending-in-2025'],yg26:['YouGov, Christmas money worries, 2 Dec 2026','https://yougov.com/en-gb/articles/56107-38-of-britons-are-worried-about-financial-impact-of-christmas-in-2026'],conf:['Confused.com survey, 14 Jan 2026','https://www.confused.com/press/releases/2026/over-half-of-brits-in-debt-following-christmas-expenses'],wp:['Worldpanel via ITV News, 8 Dec 2026','https://www.itv.com/news/2026-12-08/christmas-dinner-to-cost-33-more-than-last-year-as-grocery-inflation-jumps'],ehs:['English Housing Survey 2025 to 2026, GOV.UK, 26 Nov 2026','https://www.gov.uk/government/statistics/chapters-for-english-housing-survey-2025-to-2026-headline-findings-on-demographics-and-household-resilience/introduction-and-key-findings'],rf:['Resolution Foundation via Mortgage Solutions, 26 Jun 2026','https://www.mortgagesolutions.co.uk/mortgage-news/2026/06/26/gen-z-have-higher-incomes-than-millennials-yet-became-stay-at-home-generation/'],ons:['ONS House Price Index via Mortgage Solutions, 16 Dec 2026','https://www.mortgagesolutions.co.uk/mortgage-news/2026/12/16/uk-house-price-growth-loses-momentum-but-not-on-the-brink-of-collapse-ons/'],zoop:['Zoopla via The Negotiator, 30 Nov 2026','https://thenegotiator.co.uk/news/uk-housing-market-news/house-price-growth-heading-for-25-year-low-zoopla/'],lloyds:['Lloyds Bank, price to earnings study, 2 Oct 2026','https://www.lloydsbank.com/news-and-insights/2026/house-price-earnings-gap.html'],euro:['Eurostat 2025 data via Brussels Times, 26 Nov 2026','https://www.brusselstimes.com/2424866/eus-housing-costs-hit-19-of-disposable-income-with-stark-national-divides']};
+const H=[['52%','Of new first time buyers will be 65 or older by the time their mortgage ends.','exp'],['19%','Of adults in Great Britain borrowed or used credit to pay for last Christmas.','yg25'],['£33.58','Christmas dinner for four this year, up 3.3%. The average first time buyer mortgage is £230,000 (Experian).','wp'],['6%','Of first time purchases are by under 25s today. In the 1990s it was nearly a quarter.','skip'],['11%','Of first time buyers in England are now 45 or older, up from 5%.','ehs'],['47%','Home ownership in Germany, the lowest in the EU. The EU average is 68%.','euro'],['£19,000','Extra borrowing power from a 0.7 point fall in mortgage rates. Cheaper money often means bigger loans.','zoop'],['15%','Higher incomes for Gen Z than millennials at the same age. More of them still live at home.','rf']];
+const T=(k,b,l,f,c='',m='',img='')=>({k,b,l,f,c:img?c+' ph':c,m,img});
+const P=[
+{id:'li1',cc:["pass", "Experian 52% and Skipton 30 year terms verified; no group mocked."],ch:'li',d:'Sat',t:'12:15',h:'The first home mortgage now ends at your retirement do',fmt:'Text post with one image',p:0,src:['exp','skip'],
+c:`Britain has invented a new milestone: paying off your first home at your own retirement do.
+
+52% of new first time buyers will be 65 or older by the time their mortgage ends (Experian).
+
+More than half of new buyers now take terms of 30 years or more (Skipton Group).
+
+We used to call a mortgage a ladder. For many people it has quietly become a career.
+
+We think a home should be something you own, not something you serve. Own together. Owe no one.
+
+If your mortgage outlasted your working life, was it really a home loan, or a pension in reverse?
+
+#FirstTimeBuyers #Mortgages #UKHousing #Retirement #Proptech`,
+tiles:[T('Experian','Your mortgage, now ending at your <u>retirement</u> do.','52% of new first time buyers will be 65 or older when it ends.','A home you own, without owing anyone.','','m','1219_li1.jpg')]},
+{id:'li2',cc:["fix", "Fixed: \"owning\" now refers to most first time buyers, not all owners. Eurostat figures verified."],ch:'li',d:'Sat',t:'17:30',h:'Germany rents. Britain borrows. Who is right?',fmt:'Text post with one image',p:0,src:['euro'],
+c:`Here is a fact that breaks a British dinner party: Germany has the lowest home ownership rate in the EU, at 47% (Eurostat). The EU average is 68%. Slovakia tops the table at 94%.
+
+So is owning a home overrated? Not quite. The question is not own versus rent. It is own versus owe.
+
+In Britain, "owning" for most first time buyers starts with owing a lender for decades. That is not the security people picture when they say "my own home".
+
+We built Bayuti around a different picture. A home you own, without owing anyone.
+
+What do you actually want: the title deed, or the freedom from debt?
+
+#HomeOwnership #Europe #UKHousing #Proptech`,
+tiles:[T('Eurostat, 2025 data','Germany rents. Britain <u>borrows</u>.','Home ownership: Germany 47%, EU average 68%.','A home you own, without owing anyone.','','m','1214_li2.jpg')]},
+{id:'li3',cc:["pass", "Resolution Foundation figures verified."],ch:'li',d:'Sun',t:'08:00',h:'Gen Z earns more and still cannot leave home',fmt:'Text post with one image',p:0,src:['rf'],
+c:`Plot twist: Gen Z is not broke.
+
+People born in 1996 to 2000 have incomes 15% higher, about £3,700 a year more, than millennials had at the same age (Resolution Foundation).
+
+And yet 24% of 25 to 29 year olds still live in the family home, up from 19% in 2011.
+
+So the problem is not a generation that cannot earn. It is a system where a higher salary still does not buy a front door.
+
+Stop telling young people to skip the coffee. Fix the route in. Own together. Owe no one.
+
+What would it take for your first pay rise to actually change where you live?
+
+#GenZ #HotelOfMumAndDad #UKHousing #Proptech`,
+tiles:[T('Resolution Foundation','Earning more. Still in the <u>box room</u>.','Gen Z incomes 15% higher than millennials at the same age.','A home you own, without owing anyone.','','m','1219_li3.jpg')]},
+{id:'li4',cc:["fix", "Fixed: five days to Christmas on the posting date. YouGov 19% verified."],ch:'li',d:'Sun',t:'11:00',h:'Poll: when will your Christmas be paid off?',fmt:'Poll',p:0,src:['yg25'],
+c:`Last year 19% of adults in Great Britain borrowed or used credit to pay for Christmas (YouGov).
+
+Five days to go. Honest answers only:
+
+POLL: When will this Christmas be paid off?
+Already paid for
+By the end of January
+Sometime in spring
+Ask me next Christmas
+
+Short term debt for a few days of joy. Long term debt for a home. We think both deserve a better answer. A home you own, without owing anyone.
+
+#Christmas #CostOfLiving #Debt #UKHousing`,
+tiles:[T('Poll','When is Christmas <u>paid off</u>?','19% borrowed for last Christmas. (YouGov)','Vote on LinkedIn.','','m','1219_li4.jpg')]},
+{id:'fb1',cc:["fix", "Confused.com figures verified; points to free debt advice. Changed \"hangover\" to \"headache\" for the halal audience."],ch:'fb',d:'Sat',t:'13:00',h:'Christmas without the January headache: five checks',fmt:'Text post with checklist image',p:0,src:['conf'],
+c:`After last Christmas, 55% of Brits said they started the new year in debt. The average spend was £635 (Confused.com survey).
+
+You do not have to repeat it. Five checks for this weekend:
+
+1. Write down the total you can spend, from money you already have.
+2. Check which presents are on a card or Buy Now, Pay Later, and when each payment is due.
+3. Agree a spending limit with family. It is more common than you think.
+4. Keep January's rent or mortgage, energy and council tax money in a separate pot.
+5. If you are already struggling, talk to a free debt advice charity early. It costs nothing.
+
+We are here for you. Ask anything below and our team will reply.`,
+tiles:[T('Plain English','Christmas, minus the January <u>headache</u>.','55% started last year in debt after Christmas. (Confused.com)','We are here to help.','','m','1219_fb1.jpg')]},
+{id:'fb2',cc:["pass", "YouGov 29% and 6% verified."],ch:'fb',d:'Sat',t:'19:30',h:'Buy Now, Pay Later: read this before you tap',fmt:'Text post with image',p:0,src:['yg25'],
+c:`Of people who borrowed for last Christmas, 29% used Buy Now, Pay Later (YouGov). And 6% of those users expected it to take more than a year to pay back.
+
+A present that takes a year to pay for is a long gift. Before you tap "pay later":
+
+1. Add up every Buy Now, Pay Later plan you already have, in one list.
+2. Put each payment date in your calendar.
+3. Check what happens if you miss one: fees, and whether it can show on your credit file.
+4. Ask: would I buy this today with money in my account?
+
+We are here for you. Ask us anything below, no question is too small.`,
+tiles:[T('YouGov','Pay later. For how <u>long</u>?','29% of Christmas borrowers used Buy Now, Pay Later.','Know before you tap.','','m','1218_fb2.jpg')]},
+{id:'fb3',cc:["pass", "ONS October figures verified."],ch:'fb',d:'Sun',t:'09:00',h:'House prices: what is happening where you live',fmt:'Text post with image',p:0,src:['ons'],
+c:`The headlines say UK house prices are up 1.1% in a year, to an average of £273,000 (ONS, October). But Britain is not one market.
+
+North East: up 4.9%, average £168,000.
+London: down 3.8%, average £538,000.
+Flats across the UK: down 4%, average £214,000.
+
+What it means for you:
+1. Look at prices in your own area, not the national average.
+2. A falling price is not the same as an affordable home. The deposit and the borrowing still decide it.
+3. Ask us anything below. We are here to help you understand your options.
+
+A home you own, without owing anyone.`,
+tiles:[T('ONS, October','One country. Very different <u>markets</u>.','North East up 4.9%. London down 3.8%.','Check your own area.','','m','1217_fb3.jpg')]},
+{id:'fb4',cc:["pass", "YouGov 38% and 56% verified; gentle tone."],ch:'fb',d:'Sun',t:'11:30',h:'Worried about money this Christmas? You are not alone',fmt:'Text post with image',p:0,src:['yg26'],
+c:`If Christmas is making you anxious about money, you are in good company. 38% of people who celebrate are worried about its impact on their finances, and 56% of parents with children under 18 (YouGov, November 2026).
+
+Three gentle things that help:
+1. Talk about it. Kids remember time together more than the price tag.
+2. Plan January first, then Christmas, so the essentials are safe.
+3. If you are behind on bills, free debt advice charities can help, and it costs nothing.
+
+We are here for you. Drop a question below and our team will answer.`,
+tiles:[T('YouGov','You are not the only one <u>worried</u>.','56% of parents with children under 18 are worried about Christmas costs.','We are here for you.','','m','1218_fb1.jpg')]},
+{id:'ig1',cc:["fix", "Fixed: says first mortgage, not first home. Sum checked: £230,000 / £33.58 = 6,849."],ch:'ig',d:'Sat',t:'12:30',h:'Your first mortgage costs 6,849 Christmas dinners',fmt:'Carousel, 5 slides, 4:5',p:0,src:['wp','exp'],
+c:`We did the festive maths so you do not have to. Swipe.
+
+1. Christmas dinner for four costs £33.58 this year, up 3.3% (Worldpanel).
+2. Supermarket prices are 3.2% higher than a year ago (Worldpanel).
+3. The average first time buyer mortgage is £230,000 (Experian).
+4. That is about 6,849 Christmas dinners. Before interest.
+5. There is another way to own a home. Own together. Owe no one.
+
+Send this to whoever is carving on the 25th.
+
+#ChristmasDinner #MoneyTips #UKHousing #FirstTimeBuyer #HalalFinance`,
+tiles:[T('Swipe','Your first mortgage in Christmas <u>dinners</u>.','We did the festive maths.','1 of 5','','m','1219_ig1.jpg'),T('Dinner for four','£33.58','Up 3.3% on last year. (Worldpanel)','2 of 5','l'),T('First time buyer mortgage','£230,000','The average. (Experian)','3 of 5'),T('Do the maths','6,849','Christmas dinners. Before interest.','4 of 5','l'),T('There is another way','Own together. Owe no one.','A home you own, without owing anyone.','5 of 5','g','m')]},
+{id:'ig2',cc:["pass", "Skipton figures verified (England)."],ch:'ig',d:'Sat',t:'18:30',h:'First time buyer, 1990s vs now',fmt:'Single image meme, 4:5',p:0,src:['skip'],
+c:`First time buyer in the mid 1990s: 29.
+First time buyer now: 34 (Skipton Group).
+
+Under 25s used to make up nearly a quarter of first time purchases. Now it is 6%.
+
+Me at 29: still arguing in the flat group chat about whose turn it is to buy bin bags. 😅
+
+Tag the friend who is "definitely buying next year". Or skip the wait. Own together. Owe no one.
+
+#FirstTimeBuyer #MoneyMemes #UKHousing #GenerationRent`,
+tiles:[T('1990s vs now','First time buyer at 29? Make it <u>34</u>.','Under 25s: from nearly a quarter of buyers to 6%. (Skipton)','Own together. Owe no one.','','m','1219_ig2.jpg')]},
+{id:'ig3',cc:["fix", "Fixed: removed the unsupported \"any age\" app claim. EHS 11% verified."],ch:'ig',d:'Sat',t:'21:30',h:'Stories: poll, quiz, reveal, link',fmt:'4 stories, 9:16, with stickers',p:0,src:['ehs'],
+c:`Story 1, poll sticker: "Is there an age limit on your first home?" Yes / No
+Story 2, quiz sticker: "What share of first time buyers in England are 45 or older?" 2% / 11% (correct) / 25%
+Story 3, reveal: "11%, up from 5%. It is never too late. (English Housing Survey)"
+Story 4, link sticker: "Whatever stage you are at, start with your Bayuti Score" to bayuti.com/download`,
+tiles:[T('Quick poll','Is there an age limit on your first <u>home</u>?','Yes  /  No','1 of 4','s','m','1219_ig3.jpg'),T('Quiz','What share of first time buyers are 45 or older?','2%  /  11%  /  25%','2 of 4','s l','m'),T('The answer','11%','Up from 5%. It is never too late. (English Housing Survey)','3 of 4','s'),T('Your move','Start here.','Get your Bayuti Score. Link below.','4 of 4','s g','m')]},
+{id:'ig4',cc:["pass", "EHS 26% and Skipton deposit figure verified."],ch:'ig',d:'Sun',t:'08:30',h:'Buying solo: the traps nobody warns you about',fmt:'Carousel, 5 slides, 4:5',p:0,src:['ehs','skip'],
+c:`Buying on your own? You are not unusual any more. Swipe.
+
+1. 26% of first time buyers in England are single person households, up from 19% (English Housing Survey).
+2. Trap 1: the deposit. On average it is now about 10% more than a buyer's whole annual salary (Skipton Group).
+3. Trap 2: one income carries every bill. Budget for energy, council tax and repairs, not just the mortgage.
+4. Trap 3: the longest term looks cheapest per month and costs most overall. Check the total.
+5. Or skip the debt. Own together. Owe no one. That is Bayuti. Link in bio.
+
+#BuyingSolo #FirstTimeBuyer #MoneyTips #UKHousing #HalalFinance`,
+tiles:[T('Swipe','Buying <u>solo</u>? Read this.','The traps nobody warns you about.','1 of 5','','m','1219_ig4.jpg'),T('Single buyers','26%','Of first time buyers in England, up from 19%. (English Housing Survey)','2 of 5','l'),T('Trap 1','The deposit','About 10% more than a buyer\'s annual salary. (Skipton)','3 of 5'),T('Trap 2 and 3','One income, every bill','And the longest term costs most overall.','4 of 5','l'),T('Or skip the debt','Own together. Owe no one.','Bayuti. Link in bio.','5 of 5','g','m')]},
+{id:'ctl1',cc:["fix", "Fixed: 51% now credited to YouGov polling after the October Budget. Sign off."],ch:'cig',d:'Sat',t:'14:00',h:'Chapter 1: Everything on credit',fmt:'Single image, 4:5',p:1,src:['yg26'],
+c:`Chapter 1: Everything on credit.
+
+Presents on a card. January on a promise. And a home on a loan that can outlast your working life.
+
+After October's Budget, 51% of Britons expected their household finances to get worse over the next 12 months (YouGov).
+
+You were never bad with money. The whole system just runs on owing.
+
+Tonight, a different way through it.
+
+Chapter 2 tonight.
+
+#CrowdtoLive #FirstHome #GenerationRent`,
+tiles:[T('CrowdtoLive® story','Chapter 1: Everything on <u>credit</u>','Presents, January, and the home itself.','Chapter 2 tonight','','m','1219_ctl1.jpg')]},
+{id:'ctl2',cc:["pass", "No figures; says rent can change. Sign off."],ch:'cig',d:'Sat',t:'20:00',h:'Chapter 2: Own it together',fmt:'Carousel with a simple diagram',p:1,src:[],
+c:`Chapter 2: Own it together.
+
+CrowdtoLive® by Bayuti. The home is bought jointly: part by you, part by investors.
+
+You live in it. You pay rent only on the share you do not own yet. You buy more of it over time, aiming for full ownership.
+
+No interest, so no loan that follows you into retirement. The rent on the share you do not own can still change over time. Shariah compliant. A home you own, without owing anyone.
+
+Chapter 3 tomorrow morning.
+
+#CrowdtoLive #HalalHome #IslamicFinance`,
+tiles:[T('CrowdtoLive® story','Chapter 2: Own it <u>together</u>','Buy jointly. Live in it. Own more over time. No interest.','Chapter 3 tomorrow','','m','1219_ctl2.jpg')]},
+{id:'ctl3',cc:["pass", "No figures. Sign off must confirm each app step is live."],ch:'cig',d:'Sun',t:'08:15',h:'Chapter 3: One app, start to finish',fmt:'Carousel of app screens, still images',p:1,src:[],
+c:`Chapter 3: One app, start to finish.
+
+Your story runs in one place:
+Step 1. Your Bayuti Score. How ready you are to buy in your city, from your real deposit, real income and real local prices.
+Step 2. Homes you can actually afford, filtered to you.
+Step 3. Co own it with CrowdtoLive®.
+
+No 35 year loan. No interest. The rent on the share you do not own yet can still change over time.
+
+The product you did not know you wanted. Now it exists.
+
+Chapter 4 at lunch.
+
+#CrowdtoLive #HomeBuying #Proptech`,
+tiles:[T('CrowdtoLive® story','Chapter 3: One <u>app</u>','1 Your Bayuti Score  2 Homes you can afford  3 Co own it','Chapter 4 at lunch','','m','1218_ctl3.jpg')]},
+{id:'ctl4',cc:["pass", "No figures. Sign off must confirm the four cities and the \"no family gift\" claim."],ch:'cig',d:'Sun',t:'11:30',h:'Chapter 4: Your own front door',fmt:'Single image plus link',p:1,src:[],
+c:`Chapter 4: Your own front door.
+
+Not at 65. Not after a family gift. CrowdtoLive® by Bayuti is a full process in one app: know where you stand, find a home that fits, and co own it.
+
+The difference: you pay rent only on the share you do not own yet, and you buy more of the home over time, one share at a time.
+
+Looking in Manchester, Bradford, Birmingham or London? Start with your Bayuti Score: bayuti.com/download
+
+#CrowdtoLive #Manchester #Bradford #Birmingham #London`,
+tiles:[T('CrowdtoLive®','Your own front <u>door</u>.','Know where you stand. Find a home that fits. Co own it.','bayuti.com/download','','m','1219_ctl4.jpg')]},
+{id:'cli1',cc:["pass", "Lloyds figures verified; balanced."],ch:'cli',d:'Sat',t:'12:45',h:'Homes got cheaper against pay. Payments still went up.',fmt:'Text post with one image',p:1,src:['lloyds'],
+c:`Good news, apparently: the average UK home now costs 7.3 times average earnings, the lowest since 2015 (Lloyds Bank).
+
+The catch: average monthly mortgage repayments still rose, from £1,100 to £1,157 (Lloyds Bank).
+
+That is the real problem homebuyers face. Even when prices calm down, the cost of borrowing decides what you pay every month.
+
+CrowdtoLive® takes borrowing out of it. The home is bought jointly, part by you and part by investors. You live in it, pay rent only on the share you do not own yet, and buy more over time, aiming for full ownership. No interest is charged. The rent can still change over time. Shariah compliant.
+
+The product you did not know you wanted. Now it exists.
+
+If homes are getting more affordable, why does it not feel like it?
+
+#CrowdtoLive #HomeOwnership #Affordability #Proptech`,
+tiles:[T('CrowdtoLive®','Cheaper on paper. Dearer every <u>month</u>.','7.3 times earnings, yet repayments up to £1,157. (Lloyds)','A home you own, without owing anyone.','','m','1219_cli1.jpg')]},
+{id:'cli2',cc:["fix", "Fixed: removed absolute claim, added that rent can change. Zoopla figures verified."],ch:'cli',d:'Sat',t:'18:00',h:'The ladder barely moves. First time buyers carry it.',fmt:'Text post with one image',p:1,src:['zoop'],
+c:`Two numbers from Zoopla that explain a lot.
+
+Only around 9% of privately owned homes change hands in a two year period.
+
+First time buyers are expected to make up 40% of sales this year, up from 27% in 2006.
+
+So the ladder barely moves, and the people with the least money are the ones holding the market up.
+
+CrowdtoLive® gives them another way in: buy a share of a home together with investors, live in it, pay rent only on the share you do not own yet, and buy more over time. No interest. The rent on the share you do not own yet can change over time.
+
+Should first time buyers have to carry the market on borrowed money?
+
+#CrowdtoLive #FirstTimeBuyers #UKHousing #Proptech`,
+tiles:[T('CrowdtoLive®','First time buyers are carrying the <u>market</u>.','40% of sales this year, up from 27% in 2006. (Zoopla)','A home you own, without owing anyone.','','m','1216_li3.jpg')]},
+{id:'cli3',cc:["fix", "Fixed: ratio wording matches Zoopla, no absolute claim, rent can change."],ch:'cli',d:'Sun',t:'08:30',h:'When rates fall, loans grow',fmt:'Text post',p:1,src:['zoop'],
+c:`Everyone is waiting for mortgage rates to fall. Here is what usually happens when they do.
+
+A 0.7 point fall in mortgage rates gives buyers about £19,000 more borrowing power (Zoopla). Zoopla also expects the house price to income ratio to fall from 6.5 in 2022 to 5.5 by the end of 2027.
+
+Better affordability is good news. But cheaper money tends to become bigger loans, not less debt.
+
+CrowdtoLive® offers a route that does not depend on a mortgage rate. You live in a home bought jointly with investors, pay rent only on the share you do not own yet, and buy more of it over time. No interest. The rent on the share you do not own yet can change over time.
+
+If rates fall next year, will you borrow less, or more?
+
+#CrowdtoLive #InterestRates #HomeOwnership #Proptech`,
+tiles:[T('CrowdtoLive®','When rates fall, loans <u>grow</u>.','0.7 points cheaper = £19,000 more borrowing power. (Zoopla)','A home you own, without owing anyone.','l','m','1218_li3.jpg')]},
+{id:'cli4',cc:["pass", "EHS 65% verified; fair poll."],ch:'cli',d:'Sun',t:'11:15',h:'Poll: what really stands between you and a home?',fmt:'Poll',p:0,src:['ehs'],
+c:`65% of households in England own their home (English Housing Survey). For everyone else, something is in the way.
+
+What is it for you?
+
+POLL: What stands between you and owning a home?
+The deposit
+The monthly cost
+I do not want a big debt
+Finding the right home
+
+We built CrowdtoLive® around the answers people give us. Tell us yours.
+
+#CrowdtoLive #FirstTimeBuyers #UKHousing`,
+tiles:[T('CrowdtoLive® poll','What stands in your <u>way</u>?','65% of households in England own their home. (English Housing Survey)','Vote on LinkedIn.','','m','1217_li1.jpg')]},
+{id:'cfb1',cc:["pass", "No figures; balanced. Sign off."],ch:'cfb',d:'Sat',t:'13:30',h:'How CrowdtoLive® works, in four steps',fmt:'Text post with explainer image',p:1,src:[],
+c:`People ask us over the holidays: "So how does CrowdtoLive® actually work?" Here it is in plain English.
+
+1. The home is bought jointly: part by you, part by investors.
+2. You live in it and pay rent only on the share you do not own yet.
+3. No interest is charged. The rent on the share you do not own can change over time.
+4. You buy more of the home over time, aiming for full ownership.
+
+Shariah compliant. A home you own, without owing anyone.
+
+We are here for you. Ask us anything below, no question is too basic.
+
+Get the app: bayuti.com/download`,
+tiles:[T('CrowdtoLive®, in plain English','Four steps. No <u>interest</u>.','1 Buy together  2 Live in it  3 No interest  4 Own more over time','bayuti.com/download','','m','1219_ctl2.jpg')]},
+{id:'cfb2',cc:["fix", "Fixed: rents are for England outside London. Sign off."],ch:'cfb',d:'Sat',t:'20:30',h:'Renting while you wait: what rents did this year',fmt:'Text post with image',p:1,src:['ehs'],
+c:`If it feels like rent keeps eating your plans, the official numbers agree (English Housing Survey 2025 to 2026).
+
+Private rent in England outside London: up from £207 to £219 a week on average.
+Private rent in London: up from £393 to £439 a week.
+
+Here is where CrowdtoLive® is different. You still pay rent, but only on the share of the home you do not own yet. Each share you buy means less of the home to rent, and more of it that is yours. The rent on that remaining share can change over time.
+
+We are here for you. Ask us how it works below.
+
+Get the app: bayuti.com/download`,
+tiles:[T('English Housing Survey','Rent up. Again. Here is a <u>way out</u>.','England outside London: £207 to £219 a week.','bayuti.com/download','','m','1217_fb4.jpg')]},
+{id:'cfb3',cc:["pass", "Skipton figure verified. Sign off must confirm \"no family gift is required\"."],ch:'cfb',d:'Sun',t:'09:30',h:'"Do I need family money to start?" Your question, answered',fmt:'Text post with image',p:1,src:['skip'],
+c:`One question we hear a lot: "Do I need my family to help?"
+
+You would not be alone if you did. Nearly one in three first time buyer deposits are funded by gifts from relatives (Skipton Group).
+
+With CrowdtoLive®, you start with your own share of a home, bought jointly with investors. You live in it, pay rent only on the share you do not own yet, and buy more over time. No family gift is required.
+
+Your first step is your Bayuti Score in the app: it shows where you stand from your real deposit and income.
+
+We are here for you. Ask anything below.
+
+Get the app: bayuti.com/download`,
+tiles:[T('Your question','Do I need family <u>money</u>?','Nearly 1 in 3 deposits are funded by gifts from relatives. (Skipton)','bayuti.com/download','','m','1218_ig3.jpg')]},
+{id:'cfb4',cc:["pass", "YouGov 68% verified; balanced. Sign off."],ch:'cfb',d:'Sun',t:'11:45',h:'No interest, explained in plain English',fmt:'Text post with image',p:1,src:['yg25'],
+c:`Interest is everywhere at Christmas. Of the people who borrowed for last Christmas, 68% used a credit card (YouGov).
+
+So what does "no interest" mean with CrowdtoLive®?
+
+1. There is no loan, so there is no interest rate to pay or to change.
+2. You pay rent only on the share of the home you do not own yet. That rent can change over time.
+3. Every share you buy reduces the part you rent.
+4. The aim is full ownership, owing no one.
+
+Shariah compliant. We are here for you: ask us anything below.
+
+Get the app: bayuti.com/download`,
+tiles:[T('Plain English','What does no <u>interest</u> mean?','No loan. Rent only on the share you do not own yet.','bayuti.com/download','','m','1215_fb1.jpg')]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IMGDIR='img/';
+const VER=Date.now().toString(36).slice(0,6);
+const STORE='https://script.google.com/macros/s/AKfycbwp6Wj4OUJUKb7ujMp9NoaxSN4EpbG3rJcUoOoFMO3HmbmlRGQqlToFV0IIbyo3E9m7pg/exec',COL='newsboard',DAY='20261219',PREV_DAY='20261218',PREV_PATH='archive/2026-12-18/';
+window.__BOARD={P,DAY};
+let ST={posts:{}},ro=false,editing=null,loaded=false,pending=null;const drafts={};
+const me=()=>{try{return localStorage.getItem('ctl-me')||''}catch(e){return ''}};
+const key=()=>{try{return localStorage.getItem('ctl-key')||''}catch(e){return ''}};
+const STS=[['draft','Draft'],['anouar','Approved by Anouar'],['sj','Approved by SJ'],['posted','Posted']];
+const gs=id=>ST.posts[id]||{};
+let IMG={},delAsk=null;
+const DAYS=[...new Set(P.map(p=>p.d))];
+const CH_ORDER=['li','fb','ig','cli','cfb','cig'];
+const baseTile=p=>(p.tiles&&p.tiles[0])||{k:'',b:'',l:'',f:'',c:'',m:'m',img:''};
+function effTiles(p){const g=gs(p.id);if(!g.tile)return p.tiles||null;const t=g.tile,b=baseTile(p);const ph=!!(t.up||t.img);const x={k:t.k??b.k,b:t.b??b.b,l:t.l??b.l,f:t.f??b.f,m:t.m??b.m,img:t.up?'':(t.img||''),up:t.up||'',live:1};x.c=((t.c??(b.c||'').replace(/\bph\b/,'').trim())+(ph?' ph':'')).trim();return [x].concat((p.tiles||[]).slice(1))}
+function live(){const L=P.filter(p=>!gs(p.id).del).map(p=>Object.assign({},p,{tiles:effTiles(p),isNew:0}));Object.keys(ST.posts).forEach(id=>{const g=ST.posts[id];if(g&&g.custom&&!g.del){const q=Object.assign({id,p:0,src:[],c:'',tiles:null,fmt:'',isNew:1},g.custom);L.push(Object.assign(q,{tiles:effTiles(q)}))}});const di=d=>DAYS.indexOf(d);return L.sort((a,b)=>CH_ORDER.indexOf(a.ch)-CH_ORDER.indexOf(b.ch)||di(a.d)-di(b.d)||a.t.localeCompare(b.t))}
+const findPost=id=>live().find(p=>p.id===id)||P.find(p=>p.id===id);
+const deleted=()=>P.filter(p=>gs(p.id).del).concat(Object.keys(ST.posts).filter(id=>ST.posts[id].custom&&ST.posts[id].del).map(id=>Object.assign({id,p:0,src:[],tiles:null},ST.posts[id].custom)));
+const pos=(d,t)=>{const[h,m]=t.split(':').map(Number);let mins=h*60+m-720;if(d==='Sun')mins+=1440;return mins/1440*100};
+const tile=(x,id,i)=>x.live||id[0]==='x'?`<span class="tlink">`+tileIn(x,id,i)+`</span>`:`<a class="tlink" href="${IMGDIR}${id}_${i+1}.png?v=${VER}" download="${id}_${i+1}.png" title="Download this image">`+tileIn(x,id,i)+`</a>`;
+const tileIn=(x,id,i)=>`<div class="tile ${x.c}" data-png="${id}_${i+1}"${x.up&&IMG[x.up]?` style="--ph:url(${IMG[x.up]})"`:x.img?` style="--ph:url(img/photos/${x.img})"`:''}><span class="bk"></span><div class="k">${esc(x.k)}</div><div class="bg ${x.m}">${esc(x.b).replace(/&lt;u&gt;(.*?)&lt;\/u&gt;/,"<u>$1</u>")}</div><div><div class="ln">${esc(x.l)}</div><div class="ft" style="margin-top:10px"><span>${esc(x.f)}</span></div></div></div>`;
+document.getElementById('hooks').innerHTML=H.map(h=>`<div class="hook"><b>${h[0]}</b><p>${esc(h[1])}</p><a href="${S[h[2]][1]}">${esc(S[h[2]][0])}</a></div>`).join('');
+document.getElementById('hrs').innerHTML=['12:00','15:00','18:00','21:00','00:00','03:00','06:00','09:00','11:59'].map((h,i)=>`<i style="left:${i*12.5}%">${h}</i>`).join('');
+const dotc={draft:'#fff',anouar:'#FFCB7A',sj:'#5CF0B0',posted:'#7a83c9'};
+let f='all',view='today',RAW={},YP=null;
+fetch('days/'+PREV_DAY+'.json?v='+VER).then(r=>r.ok?r.json():null).then(j=>{YP=(j&&j.P||[]).filter(p=>p.ch!=='tt');render()}).catch(()=>{YP=[]});
+const ys=id=>RAW[PREV_DAY+'_'+id]||{};
+const ydone=id=>ys(id).st==='posted';
+const txt=p=>gs(p.id).c??p.c;
+function render(){
+ const L=live();
+ const n=L.filter(p=>gs(p.id).st==='posted').length,a=L.filter(p=>['sj','posted'].includes(gs(p.id).st)).length;
+ document.getElementById('lanes').innerHTML=Object.keys(C).filter(k=>L.some(p=>p.ch===k)).map(k=>`<div class="row"><span>${BR[C[k][3]][0]} ${C[k][0]}</span><div class="lane">${L.filter(p=>p.ch===k).map((p,i)=>`<button class="dot ${gs(p.id).st==='posted'?'done':''}" style="left:${pos(p.d,p.t)}%;background:${dotc[gs(p.id).st||'draft']}" data-go="${p.id}" title="${p.d} ${p.t}: ${esc(p.h)}" aria-label="${C[k][0]} ${p.d} ${p.t}">${i+1}</button>`).join('')}</div></div>`).join('');
+ document.getElementById('bar').innerHTML=[['all',`All ${L.length}`],['b',`Bayuti (${L.filter(p=>br(p)==='b').length})`],['c',`CrowdtoLive® (${L.filter(p=>br(p)==='c').length})`],...Object.keys(C).filter(k=>L.some(p=>p.ch===k)).map(k=>[k,BR[C[k][3]][0]+' '+C[k][0]])].map(([k,l])=>`<button data-f="${k}" aria-pressed="${f===k}">${l}</button>`).join('');
+ const yn=(YP||[]).filter(p=>!ydone(p.id)),yp=(YP||[]).filter(p=>ydone(p.id));
+ document.getElementById('views').innerHTML=[['today','Today'],['ynot',`Yesterday: not posted (${yn.length})`],['ypost',`Yesterday: posted (${yp.length})`],...(deleted().length?[['del',`Deleted (${deleted().length})`]]:[])].map(([k,l])=>`<button data-view="${k}" aria-pressed="${view===k}">${l}</button>`).join('');
+ if(view==='del'){const D=deleted();document.getElementById('grid').innerHTML=D.length?D.map(p=>`<article class="card yday brand-${br(p)}">${acct(p)}<div class="ch"><span class="time">${esc(p.d)} ${esc(p.t)}</span></div><h3>${esc(p.h)}</h3><span class="src">Deleted by ${esc(gs(p.id).by||'someone')}, ${esc(gs(p.id).at||'')}</span><div class="acts"><button data-restore="${p.id}">Restore post</button></div></article>`).join(''):'<p class="note">No deleted posts.</p>';}
+ else if(view!=='today'){const list=(view==='ynot'?yn:yp).filter(fit);document.getElementById('grid').innerHTML=YP===null?'<p class="note">Loading yesterday\'s posts…</p>':list.length?list.map(p=>{const g=ys(p.id),st=g.st||'draft';return `<article class="card yday brand-${br(p)}" id="y-${p.id}">
+  ${acct(p)}<div class="ch"><span>Yesterday ${esc(p.d)} ${esc(p.t)}</span></div>
+  <h3>${esc(p.h)}</h3>
+  ${p.n?`<div class="dl">${Array.from({length:p.n},(_,i)=>`<a class="dlb" href="${PREV_PATH}img/${p.id}_${i+1}.png" download="${BR[br(p)][0].replace('®','')}_${p.id}_${i+1}_${PREV_DAY}.png">Download image${p.n>1?' '+(i+1):''}</a>`).join('')}</div>`:''}
+  <pre class="copy">${esc(g.c??p.c)}</pre>
+  ${g.n?`<p class="note-saved">${esc(g.n)}</p>`:''}
+  ${g.at?`<span class="src">Last change by ${esc(g.by||'someone')}, ${esc(g.at)}</span>`:''}
+  <label class="stl">Status <select data-yst="${p.id}">${STS.map(([v,l])=>`<option value="${v}" ${v===st?'selected':''}>${l}</option>`).join('')}</select></label>
+  <div class="acts"><button data-ycopy="${p.id}">Copy text</button></div>
+ </article>`}).join(''):`<p class="note">${view==='ynot'?'Everything from yesterday was posted.':'Nothing from yesterday is marked Posted yet.'}</p>`;}
+ else document.getElementById('grid').innerHTML=L.filter(fit).map(p=>{const g=gs(p.id),st=g.st||'draft';return `<article class="card brand-${br(p)} ${st==='posted'?'done':''}" id="${p.id}">
+  ${acct(p)}<div class="ch"><span>${esc(C[p.ch][2])}</span></div>
+  <div class="ch"><span class="time">${p.d} ${p.t}</span><span>${esc(p.fmt)}</span>${p.isNew?'<span class="newtag">Added by the team</span>':''}</div>
+  <h3>${esc(p.h)}</h3>
+  ${p.tiles?`<div class="tiles">${p.tiles.map((x,i)=>tile(x,p.id,i)).join('')}</div><div class="dl">${p.tiles.map((x,i)=>x.live||p.isNew?`<button type="button" class="dlb gen" data-gen="${p.id}_${i+1}" data-name="${BR[br(p)][0].replace('®','')}_${p.id}_${i+1}.png">Download image${p.tiles.length>1?' '+(i+1):''}</button>`:`<a class="dlb" href="${IMGDIR}${p.id}_${i+1}.png?v=${VER}" download="${BR[br(p)][0].replace('®','')}_${p.id}_${i+1}.png">Download image${p.tiles.length>1?' '+(i+1):''}</a>`).join('')}</div>`:`<p class="src">No image yet. Open in studio to add one.</p>`}
+  ${editing===p.id?`<textarea class="copy ed" id="ed-${p.id}">${esc(txt(p))}</textarea><div class="acts"><button data-save="${p.id}">Save copy</button><button class="sec" data-cancel="1">Cancel</button>${g.c!=null?`<button class="sec" data-reset="${p.id}">Back to original</button>`:''}</div>`:`<pre class="copy">${esc(txt(p))}</pre>`}
+  ${g.at?`<span class="src">Last change by ${esc(g.by||'someone')}, ${esc(g.at)}${g.c!=null?' (copy edited)':''}</span>`:''}
+  <span class="flag ${p.p?'p':''}">${p.p?'Sign off first: explains how CrowdtoLive® works. Check every app feature named is live':'News commentary: quick check of figures, then post'}</span>
+  ${p.cc?`<span class="flag ${p.cc[0]==='pass'?'':'p'}">Compliance check (AI, ${p.cc[0]==='pass'?'pass':p.cc[0]==='fix'?'fixed':'hold'}): ${esc(p.cc[1])}</span>`:''}
+  <label class="stl">Status <select data-st="${p.id}" ${ro?'disabled':''}>${STS.map(([v,l])=>`<option value="${v}" ${v===st?'selected':''}>${l}</option>`).join('')}</select></label>
+  <label class="stl nt" for="nt-${p.id}">Notes for the team</label>${g.n&&!(p.id in drafts)?`<p class="note-saved">${esc(g.n)}</p>`:''}<textarea id="nt-${p.id}" data-note="${p.id}" rows="2" placeholder="${g.n?'Change the note':'e.g. change line 3, OK to post'}">${esc(p.id in drafts?drafts[p.id]:'')}</textarea><div class="acts"><button data-savenote="${p.id}">Save note</button>${g.n?`<button class="sec" data-clearnote="${p.id}">Clear note</button>`:''}</div>
+  ${(p.src||[]).length?`<div class="src">Sources: ${p.src.map(s=>`<a href="${S[s][1]}" target="_blank" rel="noopener">${esc(S[s][0])}</a>`).join(' · ')}</div>`:''}
+  <div class="acts"><button data-copy="${p.id}">Copy text</button>${editing===p.id?'':`<button class="sec" data-edit="${p.id}">Edit copy</button><button class="sec" data-studio="${p.id}">Open in studio</button><button class="del" data-del="${p.id}">Delete post</button>`}</div>
+  ${delAsk===p.id?`<div class="delask" role="alert">Delete this post for everyone? You can restore it from Deleted.<button class="yes" data-delyes="${p.id}">Delete</button><button class="no" data-delno="1">Keep it</button></div>`:''}
+ </article>`}).join('');
+ document.getElementById('prog').textContent=`${a} of ${L.length} signed off · ${n} posted`;
+ document.getElementById('ro').hidden=!ro;
+ document.getElementById('whoami').textContent=me()?`You are ${me()} · change`:'Tell us who you are';
+}
+const stamp=()=>{const d=new Date();return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
+function toast(m){const d=document.createElement('div');d.className='toast';d.setAttribute('role','alert');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}
+function pull(){if(document.querySelector('.studio')||editing||Object.keys(drafts).length||document.activeElement?.dataset?.note)return Promise.resolve();return fetch(STORE+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.ok)return;const all=(j.data&&j.data[COL])||{},pre=DAY+'_';RAW=all;if(all.settings_hubspot)RAW.settings_hubspot=all.settings_hubspot;const im=(j.data&&j.data.newsimg)||{};IMG={};Object.keys(im).forEach(k=>{if(im[k]&&im[k].d)IMG[k]=im[k].d});ST.posts={};Object.keys(all).forEach(k=>{if(k.indexOf(pre)===0)ST.posts[k.slice(pre.length)]=all[k]});loaded=true;render()}).catch(()=>{})}
+function save(id,data,day){return fetch(STORE,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'set',col:COL,id:(day||DAY)+'_'+id,data,me:me(),key:key()})}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.message||j.error||'save failed');toast('Saved for everyone')}).catch(e=>{toast('Not saved: '+e.message+'. Check your connection and try again.');pull()})}
+function ask(){const w=document.createElement('div');w.className='who';const people=['Fofee','Anouar','SJ','Darcy','Alex','Pankaj','Louise'];w.innerHTML=`<div class="whoc" role="dialog" aria-modal="true" aria-labelledby="whoh"><h2 id="whoh">Who are you?</h2><p>So everyone can see who approved or changed a post. Asked once on this device.</p><div class="whog">${people.map(p=>`<button type="button" data-n="${p}">${p}</button>`).join('')}</div><form><label for="whoo">Someone else</label><input id="whoo" maxlength="30" placeholder="Your first name"><button>Go</button></form></div>`;document.body.appendChild(w);const pick=n=>{n=(n||'').trim();if(!n)return;try{localStorage.setItem('ctl-me',n)}catch(e){}w.remove();render();if(pending){const[a,b]=pending;pending=null;upd(a,b)}};w.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)pick(b.dataset.n)});w.querySelector('form').addEventListener('submit',e=>{e.preventDefault();pick(w.querySelector('input').value)})}
+const upd=(id,o)=>{if(!me()){pending=[id,o];ask();return}ST.posts[id]=Object.assign({},gs(id),o,{at:stamp(),by:me()});render();save(id,ST.posts[id])};
+document.addEventListener('click',e=>{
+ if(e.target.id==='whoami'){ask();return}
+ if(e.target.id==='addpost'){studio(null);return}
+ if(e.target.id==='hsexport'){hsExport();return}
+ if(e.target.id==='openstudio'){studio(live()[0]?live()[0].id:null);return}
+ const sb=e.target.closest('[data-studio]');if(sb){studio(sb.dataset.studio);return}
+ const dl=e.target.closest('[data-del]');if(dl){delAsk=dl.dataset.del;render();return}
+ if(e.target.closest('[data-delno]')){delAsk=null;render();return}
+ const dy=e.target.closest('[data-delyes]');if(dy){const id=dy.dataset.delyes;delAsk=null;upd(id,{del:true});toast('Post deleted. Restore it from Deleted.');return}
+ const rs=e.target.closest('[data-restore]');if(rs){upd(rs.dataset.restore,{del:false});return}
+ const gn=e.target.closest('[data-gen]');if(gn){const el=document.querySelector(`[data-png="${gn.dataset.gen}"]`);if(el)downloadTile(el,gn.dataset.name,gn);return}
+ const v=e.target.closest('[data-view]');if(v){view=v.dataset.view;render();return}
+ const yc=e.target.closest('[data-ycopy]');if(yc){const p=(YP||[]).find(x=>x.id===yc.dataset.ycopy);navigator.clipboard.writeText(ys(p.id).c??p.c).then(()=>{yc.textContent='Copied';setTimeout(()=>yc.textContent='Copy text',1500)}).catch(()=>{yc.textContent='Select the text to copy'});return}
+ const b=e.target.closest('[data-f],[data-copy],[data-go],[data-edit],[data-save],[data-cancel],[data-reset],[data-savenote],[data-clearnote]');if(!b)return;
+ if(b.dataset.savenote){const id=b.dataset.savenote,v=(document.getElementById('nt-'+id).value||'').trim();if(!v){toast('Type a note first');return}delete drafts[id];upd(id,{n:v});return}
+ if(b.dataset.clearnote){const id=b.dataset.clearnote;delete drafts[id];upd(id,{n:''});return}
+ if(b.dataset.f){f=b.dataset.f;render()}
+ else if(b.dataset.go){const id=b.dataset.go;if(f!=='all'&&!id.startsWith(f)){f='all';render()}document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+ else if(b.dataset.edit){editing=b.dataset.edit;render();document.getElementById('ed-'+editing)?.focus()}
+ else if(b.dataset.cancel){editing=null;render()}
+ else if(b.dataset.save){const id=b.dataset.save,v=document.getElementById('ed-'+id).value;editing=null;upd(id,{c:v})}
+ else if(b.dataset.reset){const id=b.dataset.reset;editing=null;const g=Object.assign({},gs(id));delete g.c;upd(id,Object.assign(g,{c:undefined}))}
+ else{const p=findPost(b.dataset.copy);navigator.clipboard.writeText(txt(p)).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy text',1500)}).catch(()=>{b.textContent='Select the text to copy'})}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.yst){if(!me()){ask();return}const id=t.dataset.yst,d=Object.assign({},ys(id),{st:t.value,at:stamp(),by:me()});RAW[PREV_DAY+'_'+id]=d;render();save(id,d,PREV_DAY);return}if(t.dataset.st)upd(t.dataset.st,{st:t.value});});
+document.addEventListener('input',e=>{const id=e.target.dataset&&e.target.dataset.note;if(id){if(e.target.value)drafts[id]=e.target.value;else delete drafts[id]}});
+document.addEventListener('keydown',e=>{const id=e.target.dataset&&e.target.dataset.note;if(id&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();document.querySelector(`[data-savenote="${id}"]`)?.click()}});
+let H2C=null;
+function loadH2C(){return H2C||(H2C=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='vendor/html2canvas.min.js';sc.onload=()=>ok(window.html2canvas);sc.onerror=no;document.head.appendChild(sc)}))}
+function downloadTile(el,name,btn){const t0=btn?btn.textContent:'';if(btn)btn.textContent='Making image…';loadH2C().then(h=>h(el,{scale:1080/el.offsetWidth,backgroundColor:null,useCORS:true,logging:false,onclone:d=>{d.querySelectorAll('.tile').forEach(t=>{t.style.borderRadius='0';t.style.border='0'})}})).then(cv=>{const a=document.createElement('a');a.download=name;a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();if(btn)btn.textContent=t0}).catch(()=>{if(btn)btn.textContent=t0;toast('Could not make the image. Try again.')})}
+let LIB=null;fetch('img/photos/index.json?v='+VER).then(r=>r.ok?r.json():[]).then(j=>{LIB=j}).catch(()=>{LIB=[]});
+function shrink(file){return new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=no;fr.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{let w=640,q=.7,out='';for(let k=0;k<8;k++){const sc=Math.min(1,w/im.width),cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);out=cv.toDataURL('image/jpeg',q);if(out.length<43000)break;q-=.08;w-=60}out.length<43000?ok(out):no(new Error('too large'))};im.src=fr.result};fr.readAsDataURL(file)})}
+function studio(id){
+ const ex=id?findPost(id):null,g=ex?gs(ex.id):{},bt=ex?(ex.tiles&&ex.tiles[0])||baseTile(ex):{k:'',b:'',l:'',f:'A home you own, without owing anyone.',c:'',m:'m',img:''};
+ const S0={id:ex?ex.id:null,ch:ex?ex.ch:'li',d:ex?ex.d:DAYS[0],t:ex?ex.t:'12:00',h:ex?ex.h:'',fmt:ex?ex.fmt:'Text post with one image',c:ex?(g.c??ex.c):'',k:bt.k||'',b:bt.b||'',l:bt.l||'',f:bt.f||'',sty:/\bl\b/.test(bt.c||'')?'l':/\bg\b/.test(bt.c||'')?'g':'',shape:/\bs\b/.test(bt.c||'')?'s':'',img:bt.up?'':(bt.img||''),up:bt.up||'',upData:bt.up?IMG[bt.up]||'':'',m:bt.m||'m'};
+ const isStatic=ex&&!ex.isNew;
+ const w=document.createElement('div');w.className='studio';
+ const opts=live().map(p=>`<option value="${p.id}" ${ex&&p.id===ex.id?'selected':''}>${esc(BR[br(p)][0]+' '+C[p.ch][0]+' · '+p.d+' '+p.t+' · '+p.h.slice(0,50))}</option>`).join('');
+ w.innerHTML=`<div class="stc" role="dialog" aria-modal="true" aria-labelledby="sth"><div class="stf">
+  <h2 id="sth">Edit studio</h2><p class="hint">Changes save for everyone on today's board. The image preview updates as you type.</p>
+  <label>Post<select id="s_pick"><option value="">+ New post</option>${opts}</select></label>
+  <div class="row2"><label>Account and channel<select id="s_ch" ${isStatic?'disabled':''}>${CH_ORDER.map(k=>`<option value="${k}" ${k===S0.ch?'selected':''}>${BR[C[k][3]][0]} ${C[k][0]}</option>`).join('')}</select></label>
+  <label>Format<input id="s_fmt" value="${esc(S0.fmt)}"></label></div>
+  <div class="row2"><label>Day<select id="s_d" ${isStatic?'disabled':''}>${DAYS.map(d=>`<option ${d===S0.d?'selected':''}>${d}</option>`).join('')}</select></label><label>Time<input id="s_t" type="time" value="${esc(S0.t)}" ${isStatic?'disabled':''}></label></div>
+  <label>Title on the card<input id="s_h" value="${esc(S0.h)}" ${isStatic?'disabled':''} placeholder="e.g. Renters pay more than the mortgage"></label>
+  <label>Post text<textarea id="s_c" placeholder="Paste or write the post here">${esc(S0.c)}</textarea></label>
+  <fieldset><legend>Image</legend>
+   <label>Small label at the top<input id="s_k" value="${esc(S0.k)}" placeholder="e.g. Rightmove, 14 Dec"></label>
+   <label>Big line<input id="s_b" value="${esc(S0.b)}" placeholder="Wrap one word in &lt;u&gt;&lt;/u&gt; for the green highlight"><span class="hint">Tip: &lt;u&gt;word&lt;/u&gt; gives one word the green highlight.</span></label>
+   <label>Line under it<input id="s_l" value="${esc(S0.l)}"></label>
+   <label>Footer<input id="s_f" value="${esc(S0.f)}"></label>
+   <div class="row2"><label>Colour (no photo)<select id="s_sty"><option value="">Navy</option><option value="l" ${S0.sty==='l'?'selected':''}>Light</option><option value="g" ${S0.sty==='g'?'selected':''}>Green</option></select></label>
+   <label>Shape<select id="s_shape"><option value="">Feed 4:5</option><option value="s" ${S0.shape==='s'?'selected':''}>Story 9:16</option></select></label></div>
+   <span class="hint">Photo: pick one, upload your own, or none.</span>
+   <div class="lib" id="s_lib"></div>
+   <label>Upload your own photo<input id="s_up" type="file" accept="image/*"></label>
+  </fieldset></div>
+  <div class="stp"><span class="hint">Preview</span><div id="s_prev"></div><button type="button" class="dlb gen" id="s_dl">Download this image</button></div>
+  <div class="stacts"><button type="button" class="sec" id="s_close">Close</button>${ex?`<button type="button" class="sec" id="s_reset">Undo all my studio changes</button>`:''}<button type="button" class="nv" id="s_save">Save for everyone</button></div></div>`;
+ document.body.appendChild(w);
+ const $=x=>w.querySelector('#'+x);
+ const cur=()=>({k:$('s_k').value,b:$('s_b').value,l:$('s_l').value,f:$('s_f').value,c:[S0.sty,S0.shape].filter(Boolean).join(' ')+((S0.img||S0.upData)?' ph':''),m:S0.m||'m',img:S0.upData?'':S0.img,up:S0.upData?'__prev':''});
+ const prev=()=>{const x=cur();if(S0.upData)IMG.__prev=S0.upData;$('s_prev').innerHTML=tileIn(x,'studio',0)};
+ const libDraw=()=>{$('s_lib').innerHTML=`<button type="button" class="none" data-ph="" aria-pressed="${!S0.img&&!S0.upData}">No photo</button>`+(S0.upData?`<button type="button" data-ph="__up" aria-pressed="true" style="background-image:url(${S0.upData})" aria-label="Your uploaded photo"></button>`:'')+(LIB||[]).slice().reverse().map(f=>`<button type="button" data-ph="${esc(f)}" aria-pressed="${S0.img===f&&!S0.upData}" style="background-image:url(img/photos/${encodeURI(f)})" aria-label="${esc(f)}"></button>`).join('')};
+ libDraw();prev();
+ w.addEventListener('input',e=>{if(e.target.id==='s_sty')S0.sty=e.target.value;if(e.target.id==='s_shape')S0.shape=e.target.value;prev()});
+ w.addEventListener('change',e=>{if(e.target.id==='s_sty'){S0.sty=e.target.value;prev()}if(e.target.id==='s_shape'){S0.shape=e.target.value;prev()}
+  if(e.target.id==='s_pick'){w.remove();studio(e.target.value||null)}
+  if(e.target.id==='s_up'&&e.target.files[0]){shrink(e.target.files[0]).then(d=>{S0.upData=d;S0.up='';S0.img='';libDraw();prev()}).catch(()=>toast('That photo is too large to use. Try a smaller one.'))}});
+ w.addEventListener('click',e=>{const ph=e.target.closest('[data-ph]');if(ph){const v=ph.dataset.ph;if(v!=='__up'){S0.img=v;S0.upData='';S0.up=''}libDraw();prev();return}
+  if(e.target.id==='s_close'||e.target===w){w.remove();render();return}
+  if(e.target.id==='s_dl'){const el=$('s_prev').querySelector('.tile');downloadTile(el,(BR[C[$('s_ch').value][3]][0].replace('®',''))+'_'+(S0.id||'new')+'.png',e.target);return}
+  if(e.target.id==='s_reset'){const g2=Object.assign({},gs(S0.id));delete g2.tile;delete g2.c;w.remove();if(ex.isNew){toast('This post was added by the team. Delete it from its card if it is not needed.');return}ST.posts[S0.id]=g2;upd(S0.id,{c:undefined,tile:undefined});return}
+  if(e.target.id==='s_save'){if(!me()){ask();return}
+   const t=cur();delete t.up;if(t.img==='')delete t.img;t.c=t.c.replace(/\s*\bph\b/,'').trim();
+   const go=up=>{if(up)t.up=up;const c=$('s_c').value;
+    if(S0.id&&!ex.isNew){const o={tile:t};if(c!==ex.c)o.c=c;w.remove();upd(S0.id,o);return}
+    const h=$('s_h').value.trim()||'New post';const custom={ch:$('s_ch').value,d:$('s_d').value,t:$('s_t').value||'12:00',h,fmt:$('s_fmt').value};
+    const nid=S0.id||('x'+Date.now().toString(36));w.remove();upd(nid,{custom,c,tile:t});if(!S0.id){view='today';f='all';setTimeout(()=>document.getElementById(nid)?.scrollIntoView({behavior:'smooth'}),300)}};
+   if(S0.upData&&!S0.up){const uid=DAY+'_u'+Date.now().toString(36);fetch(STORE,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'set',col:'newsimg',id:uid,data:{d:S0.upData},me:me(),key:key()})}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.message||j.error||'');IMG[uid]=S0.upData;go(uid)}).catch(err=>toast('Photo not saved: '+err.message+'. Try a smaller photo.'))}
+   else go(S0.up||'')}});
+ w.addEventListener('keydown',e=>{if(e.key==='Escape'){w.remove();render()}});
+ setTimeout(()=>$('s_c').focus(),50);
+}
+const SITE='https://sussle.github.io/ctl-board/news/';
+const NET={li:'LinkedIn',fb:'Facebook',ig:'Instagram',cli:'LinkedIn',cfb:'Facebook',cig:'Instagram',ctl:'Instagram'};
+const ACCT_KEYS=['li','fb','ig','cli','cfb','cig'];
+const cycleDate=d=>{const y=+DAY.slice(0,4),m=+DAY.slice(4,6)-1,dd=+DAY.slice(6,8);const x=new Date(y,m,dd);if(DAYS.indexOf(d)>0)x.setDate(x.getDate()+1);return x};
+const hsDate=(d,t)=>{const x=cycleDate(d),z=n=>String(n).padStart(2,'0');return `${z(x.getMonth()+1)}/${z(x.getDate())}/${String(x.getFullYear()).slice(2)} ${t}`};
+let XL=null;const loadXL=()=>XL||(XL=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='vendor/xlsx.full.min.js';sc.onload=()=>ok(window.XLSX);sc.onerror=no;document.head.appendChild(sc)}));
+function hsExport(){
+ const cfg=Object.assign({},(RAW['settings_hubspot']||{}));const L=live();
+ const w=document.createElement('div');w.className='studio';
+ const rows=L.map(p=>{const st=gs(p.id).st||'draft';const grp=/group/i.test(p.fmt||'');return {p,st,grp}});
+ const nApproved=rows.filter(r=>r.st==='sj'&&!r.grp).length;
+ w.innerHTML=`<div class="stc" role="dialog" aria-modal="true" aria-labelledby="hsh" style="grid-template-columns:minmax(0,1fr)"><div class="stf">
+  <h2 id="hsh">Schedule today's posts in HubSpot</h2>
+  <p class="hint">This makes the Excel file HubSpot's "Schedule in bulk" takes: one row per post, with the right account, date and time, the post text and its image link. Upload it in HubSpot (Marketing, Social, Schedule in bulk) and HubSpot publishes every post at its time.</p>
+  <fieldset><legend>Your HubSpot account names (once, saved for the team)</legend><span class="hint">Type each account exactly as HubSpot shows it in Marketing, Social, written as Account Name - Account Type. Copy them from the Account dropdown in HubSpot's Excel template.</span>
+  ${ACCT_KEYS.map(k=>`<label>${BR[C[k][3]][0]} ${C[k][0]}<input data-acc="${k}" value="${esc(cfg[k]||'')}" placeholder="${BR[C[k][3]][0].replace('®','')} - ${k==='li'||k==='cli'?'LinkedIn Company Page':k==='fb'||k==='cfb'?'Facebook Page':'Instagram'}"></label>`).join('')}
+  </fieldset>
+  <label>Which posts<select id="hs_which"><option value="sj">Only posts Approved by SJ (${nApproved})</option><option value="all">Every post on today's board (for a test or a draft upload)</option></select></label>
+  <p class="hint">Carousels and stories go in with their first image; add the other slides in HubSpot before you schedule. Polls go in as text; turn them into a native poll on LinkedIn.</p>
+ </div><div class="stacts"><button type="button" class="sec" id="hs_close">Close</button><button type="button" class="sec" id="hs_save">Save account names</button><button type="button" class="nv" id="hs_go">Download the HubSpot file</button></div></div>`;
+ document.body.appendChild(w);
+ const accs=()=>{const o={};w.querySelectorAll('[data-acc]').forEach(i=>o[i.dataset.acc]=i.value.trim());return o};
+ const saveAcc=()=>{const o=accs();RAW['settings_hubspot']=o;return fetch(STORE,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'set',col:COL,id:'settings_hubspot',data:o,me:me(),key:key()})}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.message||j.error||'');toast('Account names saved for the team')}).catch(e=>toast('Account names not saved: '+e.message))};
+ w.addEventListener('click',e=>{if(e.target.id==='hs_close'||e.target===w){w.remove();return}
+  if(e.target.id==='hs_save'){saveAcc();return}
+  if(e.target.id==='hs_go'){const a=accs();const miss=ACCT_KEYS.filter(k=>!a[k]&&rows.some(r=>r.p.ch===k||(k==='cig'&&r.p.ch==='ctl')));if(miss.length){toast('Fill in the HubSpot account names first');return}
+   const which=w.querySelector('#hs_which').value;const sel=rows.filter(r=>!r.grp&&(which==='all'||r.st==='sj'));if(!sel.length){toast('No posts to export yet. Approve posts first, or choose every post.');return}
+   const out=sel.map(({p})=>{const g=gs(p.id),t0=p.tiles&&p.tiles[0];const n=(p.tiles||[]).length;const custom=p.isNew||(t0&&t0.live);
+    const notes=[];if(n>1)notes.push(`Carousel: add slides 2 to ${n} in HubSpot`);if(/poll/i.test(p.fmt||''))notes.push('Poll: make it a native LinkedIn poll');if(custom)notes.push('Image made in the studio: attach it in HubSpot');if(p.p&&(gs(p.id).st||'draft')!=='sj')notes.push('Not yet approved by SJ: do not schedule');
+    return {Account:a[p.ch==='ctl'?'cig':p.ch],Date:hsDate(p.d,p.t),Message:(g.c??p.c),Link:'','Photo URL':(t0&&!custom)?`${SITE}img/d/${DAY}/${p.id}_1.jpg`:'',Campaign:`News board ${DAY}`,'Board post':p.id,'Board note':notes.join('. ')}});
+   saveAcc();loadXL().then(X=>{const ws=X.utils.json_to_sheet(out,{header:['Account','Date','Message','Link','Photo URL','Campaign','Board post','Board note']});ws['!cols']=[{wch:34},{wch:16},{wch:80},{wch:10},{wch:60},{wch:24},{wch:10},{wch:50}];const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'Posts');X.writeFile(wb,`HubSpot_social_${DAY}.xlsx`);toast(`${out.length} posts in the file. Upload it in HubSpot: Marketing, Social, Schedule in bulk.`)}).catch(()=>toast('Could not make the file. Try again.'))}});
+}
+render();pull().then(()=>{if(!me())ask()});setInterval(()=>{if(!document.hidden)pull()},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+}
+</script>
+</body>
+</html>

@@ -47,11 +47,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 </style>
 <header class="band top"><div class="wrap hdr">
   <div class="topacts"><button type="button" id="addpost">+ Add a post</button><button type="button" id="hsexport" class="sec">Schedule in HubSpot</button><button type="button" id="openstudio" class="sec">Open edit studio</button></div>
-  <nav class="tabs" aria-label="Boards"><a href="./" aria-current="page">Today: Sat 19 Dec</a><a href="archive/2026-12-18/">Previous: Fri 18 Dec</a><a href="christmas.html">Christmas week</a><a href="listening/">Listening</a><a href="linkedin/">LinkedIn library</a></nav>
+  <nav class="tabs" aria-label="Boards"><a href="./" aria-current="page">Today: Sun 20 Dec</a><a href="archive/2026-12-19/">Previous: Sat 19 Dec</a><a href="christmas.html">Christmas week</a><a href="listening/">Listening</a><a href="linkedin/">LinkedIn library</a></nav>
   <h1>Today's news board: 24 posts, two accounts, one cycle</h1>
-  <p class="sub">Six days before Christmas, Britain is paying for everything on credit: 19% borrowed for last Christmas, and 52% of new first time buyers will be 65 or older before their mortgage ends. Homes look cheaper against pay, yet monthly repayments still rose. Bayuti calls out the debt treadmill on LinkedIn, Facebook and Instagram. CrowdtoLive® tells the other story: the product you did not know you wanted, and now it exists.</p>
+  <p class="sub">In 1996 a couple could save a house deposit in about seven months. Now it takes about three years, and almost every offer of help is another loan: equity loans, low deposit mortgages, family money. Bayuti calls out the strings attached on LinkedIn, Facebook and Instagram. CrowdtoLive® tells the other story: the product you did not know you wanted, and now it exists.</p>
   <div class="meta">
-    <span class="pill">Cycle <b>Sat 19 Dec 12:00</b> to <b>Sun 20 Dec 11:59</b></span>
+    <span class="pill">Cycle <b>Sun 20 Dec 12:00</b> to <b>Mon 21 Dec 11:59</b></span>
     <span class="pill">Bayuti: 4 posts each on LinkedIn, Facebook, Instagram · CrowdtoLive®: 4 each on LinkedIn, Facebook, Instagram</span>
     <button class="pill" id="whoami" style="cursor:pointer;color:#fff"></button>
     <a class="pill" href="img/all_visuals.zip" download="Bayuti_visuals.zip" style="color:#fff;text-decoration:none">Download all visuals</a>
@@ -74,8 +74,8 @@ h2{font-size:clamp(24px,3vw,32px);font-weight:800}
 .note{color:var(--mute);font-size:14px;margin:6px 0 0;max-width:80ch}
 </style>
 <section class="band"><div class="wrap">
-  <h2>The story: Britain runs on borrowed time</h2>
-  <p class="note">Checked on 19 December 2026. Fresh angles only: none of the figures used on the last three boards are repeated, and each figure appears in one post. Every figure links to its source on its card.</p>
+  <h2>The story: Help, with strings attached</h2>
+  <p class="note">Checked on 20 December 2026. Fresh angles only: none of the figures used on the last three boards are repeated, and each figure appears in one post. Every figure links to its source on its card.</p>
   <div class="hooks" id="hooks"></div>
 </div></section>
 
@@ -184,188 +184,196 @@ const BR={b:['Bayuti','#000F96'],c:['CrowdtoLive®','#00A569']};
 const br=p=>(C[p.ch]||C.ctl)[3];
 const acct=p=>`<div class="acct" style="--bc:${BR[br(p)][1]}">Post on <b>${BR[br(p)][0]}</b> ${(C[p.ch]||C.ctl)[0]}</div>`;
 const fit=p=>f==='all'||f===br(p)||p.ch===f;
-const S={exp:['Experian via Financial Reporter, 12 Jun 2026','https://www.financialreporter.co.uk/over-half-of-first-time-buyers-face-paying-mortgages-into-retirement.html'],skip:['Skipton Group index via GB News, 18 Mar 2026','https://www.gbnews.com/money/skipton-group-first-time-buyer-england'],yg25:['YouGov, Christmas borrowing, 12 Jan 2026','https://yougov.com/en-gb/articles/53851-one-in-five-uk-adults-borrowed-to-cover-christmas-holiday-spending-in-2025'],yg26:['YouGov, Christmas money worries, 2 Dec 2026','https://yougov.com/en-gb/articles/56107-38-of-britons-are-worried-about-financial-impact-of-christmas-in-2026'],conf:['Confused.com survey, 14 Jan 2026','https://www.confused.com/press/releases/2026/over-half-of-brits-in-debt-following-christmas-expenses'],wp:['Worldpanel via ITV News, 8 Dec 2026','https://www.itv.com/news/2026-12-08/christmas-dinner-to-cost-33-more-than-last-year-as-grocery-inflation-jumps'],ehs:['English Housing Survey 2025 to 2026, GOV.UK, 26 Nov 2026','https://www.gov.uk/government/statistics/chapters-for-english-housing-survey-2025-to-2026-headline-findings-on-demographics-and-household-resilience/introduction-and-key-findings'],rf:['Resolution Foundation via Mortgage Solutions, 26 Jun 2026','https://www.mortgagesolutions.co.uk/mortgage-news/2026/06/26/gen-z-have-higher-incomes-than-millennials-yet-became-stay-at-home-generation/'],ons:['ONS House Price Index via Mortgage Solutions, 16 Dec 2026','https://www.mortgagesolutions.co.uk/mortgage-news/2026/12/16/uk-house-price-growth-loses-momentum-but-not-on-the-brink-of-collapse-ons/'],zoop:['Zoopla via The Negotiator, 30 Nov 2026','https://thenegotiator.co.uk/news/uk-housing-market-news/house-price-growth-heading-for-25-year-low-zoopla/'],lloyds:['Lloyds Bank, price to earnings study, 2 Oct 2026','https://www.lloydsbank.com/news-and-insights/2026/house-price-earnings-gap.html'],euro:['Eurostat 2025 data via Brussels Times, 26 Nov 2026','https://www.brusselstimes.com/2424866/eus-housing-costs-hit-19-of-disposable-income-with-stark-national-divides']};
-const H=[['52%','Of new first time buyers will be 65 or older by the time their mortgage ends.','exp'],['19%','Of adults in Great Britain borrowed or used credit to pay for last Christmas.','yg25'],['£33.58','Christmas dinner for four this year, up 3.3%. The average first time buyer mortgage is £230,000 (Experian).','wp'],['6%','Of first time purchases are by under 25s today. In the 1990s it was nearly a quarter.','skip'],['11%','Of first time buyers in England are now 45 or older, up from 5%.','ehs'],['47%','Home ownership in Germany, the lowest in the EU. The EU average is 68%.','euro'],['£19,000','Extra borrowing power from a 0.7 point fall in mortgage rates. Cheaper money often means bigger loans.','zoop'],['15%','Higher incomes for Gen Z than millennials at the same age. More of them still live at home.','rf']];
+const S={mojo:['Mojo Mortgages, 50 years of house prices and salaries, Dec 2026','https://mojomortgages.com/mortgage-news/homeownership-50-year-analysis-house-prices-salaries'],rf:['Resolution Foundation via Mortgage Professional Adviser, 8 Dec 2026','https://www.mpamag.com/uk/mortgage-types/first-time-buyer/your-first-home-will-mostly-benefit-buyers-who-dont-need-the-help/600281'],fca:['FCA data via Plum and PA, South London News, 5 Dec 2026','https://southlondonnews.co.uk/national/fca-data-shows-2316-first-time-buyers-purchased-1m-homes-uk-2026/'],slc:['Student Loans in England 2025 to 2026, GOV.UK','https://www.gov.uk/government/statistics/student-loans-in-england-2025-to-2026/student-loans-in-england-financial-year-2025-26'],rmbd:['Rightmove, Boxing Day 2025, 8 Jan 2026','https://www.rightmove.co.uk/news/articles/property-news/record-breaking-boxing-day-bounce-jan26/'],ca:['Citizens Advice, 15 Jan 2026','https://www.citizensadvice.org.uk/about-us/media-centre/press-releases/citizens-advice-issues-stark-warning-as-2-670-people-seek-debt-help-every/'],pets:['LRG and Battersea via Property Industry Eye, 5 Aug 2026','https://propertyindustryeye.com/nine-in-ten-landlords-yet-to-receive-a-pet-request/'],gov:['GOV.UK, Register your rental property, 9 Sep 2026','https://www.gov.uk/government/news/stronger-protections-and-greater-confidence-for-renters'],bb:['Bridebook UK Wedding Report 2026','https://bridebook.com/uk/article/how-much-does-a-wedding-cost-the-uk-average'],spare:['SpareRoom, flatsharers getting older, 2026','https://www.spareroom.co.uk/statistics/flatsharers-getting-older'],spare2:['SpareRoom, kids and couples in flatshares, Jan 2026 survey','https://m.spareroom.co.uk/statistics/kids-couples-flatshares-2026'],kayak:['KAYAK Christmas survey, 24 Nov 2026','https://www.globenewswire.com/news-release/2026/11/24/3409275/0/en/christmas-2026-spending-expected-to-average-739-per-person-kayak-survey-finds.html'],mf:['Moneyfacts via Estate Agent Today, 9 Dec 2026','https://www.estateagenttoday.co.uk/breaking-news/2026/12/mortgage-shift-as-first-time-buyers-seek-low-deposit-options/'],mfd:['Moneyfacts via Mortgage Solutions, 3 Dec 2026','https://www.mortgagesolutions.co.uk/mortgage-news/2026/12/03/mortgage-choice-rebounds-as-average-rates-hit-three-year-high-moneyfacts/'],nw:['Nationwide, review and outlook for 2027, Dec 2026','https://www.nationwide.co.uk/media/hpi/reports/nationwide-house-price-review-and-outlook-for-2027-housing-market-recovery-delayed-not-derailed'],spring:['Spring research via Mortgage Solutions, 7 Aug 2026','https://www.mortgagesolutions.co.uk/mortgage-news/2026/08/07/homeownership-among-key-financial-pressures-behind-10000-plus-parental-support/']};
+const H=[['7 months','In 1996 a couple saving a fifth of their pay had a deposit in about 7 months. Now it takes about 3 years.','mojo'],['4 million','Renting working families in England who cannot afford a typical first home. The new scheme helps about 3% of them.','rf'],['£47,730','Average student loan balance as graduates start repaying, 2026 cohort.','slc'],['6.20%','Average 2 year fix with a 10% deposit, up from 5.10% in January.','mf'],['2,316','First time buyers bought homes worth £1m or more in 2025. In the North East: one.','fca'],['£20,604','The average UK wedding in 2026. 59% of couples get money from family.','bb'],['93%','Jump in Rightmove visits from Christmas Day to Boxing Day last year.','rmbd'],['£739','What the average Brit expects to spend this Christmas.','kayak']];
 const T=(k,b,l,f,c='',m='',img='')=>({k,b,l,f,c:img?c+' ph':c,m,img});
 const P=[
-{id:'li1',cc:["pass", "Experian 52% and Skipton 30 year terms verified; no group mocked."],ch:'li',d:'Sat',t:'12:15',h:'The first home mortgage now ends at your retirement do',fmt:'Text post with one image',p:0,src:['exp','skip'],
-c:`Britain has invented a new milestone: paying off your first home at your own retirement do.
+{id:'li1',cc:["pass", "Mojo Mortgages: about 7 months (1996) vs about 3 years (2026) for a couple saving 20% of joint pay, deposit 6.66% vs 18.15% of price verified. Fair, no dashes, standard line correct."],ch:'li',d:'Sun',t:'12:15',h:'A deposit took 7 months in 1996. Now it takes 3 years.',fmt:'Text post with one image',p:0,src:['mojo'],
+c:`In 1996 a couple saving a fifth of their joint pay could put together a house deposit in about seven months. Less than a football season.
 
-52% of new first time buyers will be 65 or older by the time their mortgage ends (Experian).
+Today the same couple needs about three years (Mojo Mortgages, 50 year analysis).
 
-More than half of new buyers now take terms of 30 years or more (Skipton Group).
+Back then the average deposit was 6.66% of the price of the home. Now it is 18.15%.
 
-We used to call a mortgage a ladder. For many people it has quietly become a career.
+So the first hurdle is no longer the mortgage. It is the three years of saving before anyone will lend you one, while rent eats into the pot every month.
 
-We think a home should be something you own, not something you serve. Own together. Owe no one.
+We think the starting line should not move further away every decade. Own together. Owe no one.
 
-If your mortgage outlasted your working life, was it really a home loan, or a pension in reverse?
+What did you give up during your deposit years?
 
-#FirstTimeBuyers #Mortgages #UKHousing #Retirement #Proptech`,
-tiles:[T('Experian','Your mortgage, now ending at your <u>retirement</u> do.','52% of new first time buyers will be 65 or older when it ends.','A home you own, without owing anyone.','','m','1219_li1.jpg')]},
-{id:'li2',cc:["fix", "Fixed: \"owning\" now refers to most first time buyers, not all owners. Eurostat figures verified."],ch:'li',d:'Sat',t:'17:30',h:'Germany rents. Britain borrows. Who is right?',fmt:'Text post with one image',p:0,src:['euro'],
-c:`Here is a fact that breaks a British dinner party: Germany has the lowest home ownership rate in the EU, at 47% (Eurostat). The EU average is 68%. Slovakia tops the table at 94%.
+#FirstTimeBuyers #UKHousing #Deposit #Proptech`,
+tiles:[T('Mojo Mortgages','A deposit: 7 months then. Three <u>years</u> now.','Couples saving a fifth of their pay, 1996 vs 2026.','A home you own, without owing anyone.','','m','1220_li1.jpg')]},
+{id:'li2',cc:["fix", "Fixed: 230,000 now described as families who can already afford a typical first home. RF figures verified."],ch:'li',d:'Sun',t:'17:30',h:'4 million priced out. The new scheme helps about 3%.',fmt:'Text post with one image',p:0,src:['rf'],
+c:`The government's new Your First Home scheme sounds like a door opening. The Resolution Foundation checked who can actually walk through it.
 
-So is owning a home overrated? Not quite. The question is not own versus rent. It is own versus owe.
+About 4 million privately renting working families in England cannot afford a typical first home. Even in an optimistic scenario, the scheme helps about 120,000 more of them buy. Roughly 3%.
 
-In Britain, "owning" for most first time buyers starts with owing a lender for decades. That is not the security people picture when they say "my own home".
+About 230,000 renting working families can already afford a typical first home in their region.
 
-We built Bayuti around a different picture. A home you own, without owing anyone.
+And the help itself is a 20% equity loan on top of a mortgage. More borrowing, to fix a problem built on borrowing.
 
-What do you actually want: the title deed, or the freedom from debt?
+The gap is not closing. It is being financed. We think there is a better answer: own together, owe no one.
 
-#HomeOwnership #Europe #UKHousing #Proptech`,
-tiles:[T('Eurostat, 2025 data','Germany rents. Britain <u>borrows</u>.','Home ownership: Germany 47%, EU average 68%.','A home you own, without owing anyone.','','m','1214_li2.jpg')]},
-{id:'li3',cc:["pass", "Resolution Foundation figures verified."],ch:'li',d:'Sun',t:'08:00',h:'Gen Z earns more and still cannot leave home',fmt:'Text post with one image',p:0,src:['rf'],
-c:`Plot twist: Gen Z is not broke.
+If a scheme mostly helps people who could already buy, who is it really for?
 
-People born in 1996 to 2000 have incomes 15% higher, about £3,700 a year more, than millennials had at the same age (Resolution Foundation).
+#YourFirstHome #FirstTimeBuyers #UKHousing #Proptech`,
+tiles:[T('Resolution Foundation','4 million priced out. About <u>3%</u> helped.','Renting working families in England vs the new first home scheme.','A home you own, without owing anyone.','','m','1220_li2.jpg')]},
+{id:'li3',cc:["fix", "Fixed: homes over £1m bought with a mortgage. FCA figures verified."],ch:'li',d:'Mon',t:'08:00',h:'2,316 first time buyers bought a £1m home. The North East had one.',fmt:'Text post with one image',p:0,src:['fca'],
+c:`Britain's housing gap in one number: 2,316.
 
-And yet 24% of 25 to 29 year olds still live in the family home, up from 19% in 2011.
+That is how many first time buyers bought a home worth over £1m with a mortgage in 2025, up from 2,155 the year before (FCA data, obtained by Plum).
 
-So the problem is not a generation that cannot earn. It is a system where a higher salary still does not buy a front door.
+London: 1,811. North East: 1. Wales: 1.
 
-Stop telling young people to skip the coffee. Fix the route in. Own together. Owe no one.
+Meanwhile, most renters are still being told to cut back on coffee.
 
-What would it take for your first pay rise to actually change where you live?
+Good luck to every one of them. But when a first home costs a million for some and stays out of reach for others, it is not a ladder any more. It is a lift, and only some people can reach the button.
 
-#GenZ #HotelOfMumAndDad #UKHousing #Proptech`,
-tiles:[T('Resolution Foundation','Earning more. Still in the <u>box room</u>.','Gen Z incomes 15% higher than millennials at the same age.','A home you own, without owing anyone.','','m','1219_li3.jpg')]},
-{id:'li4',cc:["fix", "Fixed: five days to Christmas on the posting date. YouGov 19% verified."],ch:'li',d:'Sun',t:'11:00',h:'Poll: when will your Christmas be paid off?',fmt:'Poll',p:0,src:['yg25'],
-c:`Last year 19% of adults in Great Britain borrowed or used credit to pay for Christmas (YouGov).
+A home you own, without owing anyone. That should not depend on your postcode.
 
-Five days to go. Honest answers only:
+What would you call a first home market where London has 1,811 million pound buyers and the North East has one?
 
-POLL: When will this Christmas be paid off?
-Already paid for
-By the end of January
-Sometime in spring
-Ask me next Christmas
+#FirstTimeBuyers #Inequality #UKHousing #Proptech`,
+tiles:[T('FCA data, 2025','The million pound first <u>home</u>.','2,316 first time buyers. North East: 1.','A home you own, without owing anyone.','','m','1220_li3.jpg')]},
+{id:'li4',cc:["pass", "GOV.UK Student loans in England 2025 to 2026: £47,730 average balance on entry into repayment, 2026 repayment cohort (provisional) verified. Poll options fair, not misleading."],ch:'li',d:'Mon',t:'11:00',h:'Poll: what was your first big debt?',fmt:'Poll',p:0,src:['slc'],
+c:`Graduates starting to repay their student loans this year owe £47,730 on average (Student Loans Company, 2026 cohort).
 
-Short term debt for a few days of joy. Long term debt for a home. We think both deserve a better answer. A home you own, without owing anyone.
+That is a debt that walks into adult life before the first payslip does.
 
-#Christmas #CostOfLiving #Debt #UKHousing`,
-tiles:[T('Poll','When is Christmas <u>paid off</u>?','19% borrowed for last Christmas. (YouGov)','Vote on LinkedIn.','','m','1219_li4.jpg')]},
-{id:'fb1',cc:["fix", "Confused.com figures verified; points to free debt advice. Changed \"hangover\" to \"headache\" for the halal audience."],ch:'fb',d:'Sat',t:'13:00',h:'Christmas without the January headache: five checks',fmt:'Text post with checklist image',p:0,src:['conf'],
-c:`After last Christmas, 55% of Brits said they started the new year in debt. The average spend was £635 (Confused.com survey).
+POLL: What was your first big debt?
+Student loan
+Car finance
+Credit card
+Mortgage
 
-You do not have to repeat it. Five checks for this weekend:
+We are not against learning. We are against a life that runs on owing. A home you own, without owing anyone.
 
-1. Write down the total you can spend, from money you already have.
-2. Check which presents are on a card or Buy Now, Pay Later, and when each payment is due.
-3. Agree a spending limit with family. It is more common than you think.
-4. Keep January's rent or mortgage, energy and council tax money in a separate pot.
-5. If you are already struggling, talk to a free debt advice charity early. It costs nothing.
+#StudentLoans #Debt #Graduates #UKHousing`,
+tiles:[T('Poll','Your degree came with a <u>debt</u>.','£47,730 average balance as repayments start. (Student Loans Company)','Vote on LinkedIn.','','m','1220_li4.jpg')]},
+{id:'fb1',cc:["pass", "Rightmove (8 Jan 2026): visits up 93% Christmas Day to Boxing Day 2025, new listings up 143% in five days after vs five days before verified. Helpful, no pressure."],ch:'fb',d:'Sun',t:'13:00',h:'Boxing Day house hunting: five checks before you scroll',fmt:'Text post with checklist image',p:0,src:['rmbd'],
+c:`Last year, visits to Rightmove jumped 93% from Christmas Day to Boxing Day (Rightmove). Leftovers in one hand, property listings in the other.
 
-We are here for you. Ask anything below and our team will reply.`,
-tiles:[T('Plain English','Christmas, minus the January <u>headache</u>.','55% started last year in debt after Christmas. (Confused.com)','We are here to help.','','m','1219_fb1.jpg')]},
-{id:'fb2',cc:["pass", "YouGov 29% and 6% verified."],ch:'fb',d:'Sat',t:'19:30',h:'Buy Now, Pay Later: read this before you tap',fmt:'Text post with image',p:0,src:['yg25'],
-c:`Of people who borrowed for last Christmas, 29% used Buy Now, Pay Later (YouGov). And 6% of those users expected it to take more than a year to pay back.
+If you will be scrolling this week, here is how to do it without the stress:
 
-A present that takes a year to pay for is a long gift. Before you tap "pay later":
-
-1. Add up every Buy Now, Pay Later plan you already have, in one list.
-2. Put each payment date in your calendar.
-3. Check what happens if you miss one: fees, and whether it can show on your credit file.
-4. Ask: would I buy this today with money in my account?
-
-We are here for you. Ask us anything below, no question is too small.`,
-tiles:[T('YouGov','Pay later. For how <u>long</u>?','29% of Christmas borrowers used Buy Now, Pay Later.','Know before you tap.','','m','1218_fb2.jpg')]},
-{id:'fb3',cc:["pass", "ONS October figures verified."],ch:'fb',d:'Sun',t:'09:00',h:'House prices: what is happening where you live',fmt:'Text post with image',p:0,src:['ons'],
-c:`The headlines say UK house prices are up 1.1% in a year, to an average of £273,000 (ONS, October). But Britain is not one market.
-
-North East: up 4.9%, average £168,000.
-London: down 3.8%, average £538,000.
-Flats across the UK: down 4%, average £214,000.
-
-What it means for you:
-1. Look at prices in your own area, not the national average.
-2. A falling price is not the same as an affordable home. The deposit and the borrowing still decide it.
-3. Ask us anything below. We are here to help you understand your options.
+1. Set your real budget first: what you actually have, not the most a lender might stretch to.
+2. Add the hidden costs: legal fees, surveys, moving and furniture.
+3. Look at the monthly total, not just the price.
+4. Save searches instead of rushing. Last year new listings rose 143% in the five days after Christmas compared with the five days before.
+5. Ask us anything below. We are here for you.
 
 A home you own, without owing anyone.`,
-tiles:[T('ONS, October','One country. Very different <u>markets</u>.','North East up 4.9%. London down 3.8%.','Check your own area.','','m','1217_fb3.jpg')]},
-{id:'fb4',cc:["pass", "YouGov 38% and 56% verified; gentle tone."],ch:'fb',d:'Sun',t:'11:30',h:'Worried about money this Christmas? You are not alone',fmt:'Text post with image',p:0,src:['yg26'],
-c:`If Christmas is making you anxious about money, you are in good company. 38% of people who celebrate are worried about its impact on their finances, and 56% of parents with children under 18 (YouGov, November 2026).
+tiles:[T('Rightmove','Boxing Day <u>scrolling</u>? Read this first.','Visits jumped 93% from Christmas Day to Boxing Day last year.','We are here to help.','','m','1220_fb1.jpg')]},
+{id:'fb2',cc:["pass", "Citizens Advice (15 Jan 2026): 13,365 people helped in first working week (5 to 9 Jan 2026), 2025 average debt £8,932.90, up 36% since 2021 verified. Consumer Duty fine: calm tone, free advice signposted, no fear or sales push."],ch:'fb',d:'Sun',t:'19:30',h:'Dreading January? Three steps, and free help',fmt:'Text post with image',p:0,src:['ca'],
+c:`If January already feels heavy, you are not alone, and you do not have to wait until it gets worse.
 
-Three gentle things that help:
-1. Talk about it. Kids remember time together more than the price tag.
-2. Plan January first, then Christmas, so the essentials are safe.
-3. If you are behind on bills, free debt advice charities can help, and it costs nothing.
+In the first working week of this year, 13,365 people asked Citizens Advice for debt help. People it helped with debt in 2025 owed £8,932 on average, up 36% since 2021.
 
-We are here for you. Drop a question below and our team will answer.`,
-tiles:[T('YouGov','You are not the only one <u>worried</u>.','56% of parents with children under 18 are worried about Christmas costs.','We are here for you.','','m','1218_fb1.jpg')]},
-{id:'ig1',cc:["fix", "Fixed: says first mortgage, not first home. Sum checked: £230,000 / £33.58 = 6,849."],ch:'ig',d:'Sat',t:'12:30',h:'Your first mortgage costs 6,849 Christmas dinners',fmt:'Carousel, 5 slides, 4:5',p:0,src:['wp','exp'],
-c:`We did the festive maths so you do not have to. Swipe.
+Three steps that help:
+1. List every debt and its due date on one page.
+2. Pay the essentials first: rent or mortgage, council tax and energy.
+3. Talk to a free debt advice service early. Citizens Advice and the free debt charities can help, and it costs nothing.
 
-1. Christmas dinner for four costs £33.58 this year, up 3.3% (Worldpanel).
-2. Supermarket prices are 3.2% higher than a year ago (Worldpanel).
-3. The average first time buyer mortgage is £230,000 (Experian).
-4. That is about 6,849 Christmas dinners. Before interest.
-5. There is another way to own a home. Own together. Owe no one.
+We are here for you. Ask us anything below.`,
+tiles:[T('Citizens Advice','January does not have to be <u>scary</u>.','13,365 people asked for debt help in the first working week of 2026.','Free help exists.','','m','1220_fb2.jpg')]},
+{id:'fb3',cc:["pass", "Battersea research cited by LRG (Property Industry Eye, 5 Aug 2026): 76% no pet damage, 50% vs 31% stayed over three years verified. Renters' Rights Act pet request and 'cannot unreasonably refuse' matches source."],ch:'fb',d:'Mon',t:'09:00',h:'Renting with a pet: what the research says',fmt:'Text post with image',p:0,src:['pets'],
+c:`Renting with a pet? Some good news. In Battersea's research, 76% of landlords reported no pet damage at the end of a tenancy. And 50% of pet owning renters stayed more than three years in their last home, against 31% of renters without pets.
 
-Send this to whoever is carving on the 25th.
+In England, the Renters' Rights Act lets you ask your landlord for permission to keep a pet, and they cannot unreasonably refuse.
 
-#ChristmasDinner #MoneyTips #UKHousing #FirstTimeBuyer #HalalFinance`,
-tiles:[T('Swipe','Your first mortgage in Christmas <u>dinners</u>.','We did the festive maths.','1 of 5','','m','1219_ig1.jpg'),T('Dinner for four','£33.58','Up 3.3% on last year. (Worldpanel)','2 of 5','l'),T('First time buyer mortgage','£230,000','The average. (Experian)','3 of 5'),T('Do the maths','6,849','Christmas dinners. Before interest.','4 of 5','l'),T('There is another way','Own together. Owe no one.','A home you own, without owing anyone.','5 of 5','g','m')]},
-{id:'ig2',cc:["pass", "Skipton figures verified (England)."],ch:'ig',d:'Sat',t:'18:30',h:'First time buyer, 1990s vs now',fmt:'Single image meme, 4:5',p:0,src:['skip'],
-c:`First time buyer in the mid 1990s: 29.
-First time buyer now: 34 (Skipton Group).
+Three tips:
+1. Ask in writing, with your pet's details and vet records.
+2. Offer a reference from a previous landlord.
+3. Take photos of the home when you move in.
 
-Under 25s used to make up nearly a quarter of first time purchases. Now it is 6%.
+And one day, a home where nobody needs to approve your dog. That is what we are working towards. We are here for you: ask us anything below.`,
+tiles:[T('Battersea research','Your dog is not the <u>problem</u>.','76% of landlords reported no pet damage at the end of a tenancy.','We are here for you.','','m','1220_fb3.jpg')]},
+{id:'fb4',cc:["pass", "GOV.UK (9 Sep 2026, updated 20 Oct 2026): register launches 15 Dec 2026 in West Midlands, 12 month rollout, all landlords by 14 Nov 2027, adverts to show registration numbers (later, 'expected' is fair), no higher rent until First tier Tribunal decides verified."],ch:'fb',d:'Mon',t:'11:30',h:'Renting in England? Your landlord is getting registered',fmt:'Text post with image',p:0,src:['gov'],
+c:`Renting in England? Here is a change worth knowing about.
 
-Me at 29: still arguing in the flat group chat about whose turn it is to buy bin bags. 😅
+The government's new landlord register, the "Register your rental property" service, launched on 15 December in the West Midlands and rolls out across England over 12 months. Every landlord actively letting a home must be registered by 14 November 2027 (GOV.UK).
 
-Tag the friend who is "definitely buying next year". Or skip the wait. Own together. Owe no one.
+What it means for you:
+1. Later on, adverts are expected to show the landlord's registration number.
+2. If your rent goes up and you think it is unfair, you can challenge it at the First tier Tribunal, and you do not pay the higher rent until it decides.
+3. Keep your tenancy papers and rent receipts together in one safe place.
 
-#FirstTimeBuyer #MoneyMemes #UKHousing #GenerationRent`,
-tiles:[T('1990s vs now','First time buyer at 29? Make it <u>34</u>.','Under 25s: from nearly a quarter of buyers to 6%. (Skipton)','Own together. Owe no one.','','m','1219_ig2.jpg')]},
-{id:'ig3',cc:["fix", "Fixed: removed the unsupported \"any age\" app claim. EHS 11% verified."],ch:'ig',d:'Sat',t:'21:30',h:'Stories: poll, quiz, reveal, link',fmt:'4 stories, 9:16, with stickers',p:0,src:['ehs'],
-c:`Story 1, poll sticker: "Is there an age limit on your first home?" Yes / No
-Story 2, quiz sticker: "What share of first time buyers in England are 45 or older?" 2% / 11% (correct) / 25%
-Story 3, reveal: "11%, up from 5%. It is never too late. (English Housing Survey)"
-Story 4, link sticker: "Whatever stage you are at, start with your Bayuti Score" to bayuti.com/download`,
-tiles:[T('Quick poll','Is there an age limit on your first <u>home</u>?','Yes  /  No','1 of 4','s','m','1219_ig3.jpg'),T('Quiz','What share of first time buyers are 45 or older?','2%  /  11%  /  25%','2 of 4','s l','m'),T('The answer','11%','Up from 5%. It is never too late. (English Housing Survey)','3 of 4','s'),T('Your move','Start here.','Get your Bayuti Score. Link below.','4 of 4','s g','m')]},
-{id:'ig4',cc:["pass", "EHS 26% and Skipton deposit figure verified."],ch:'ig',d:'Sun',t:'08:30',h:'Buying solo: the traps nobody warns you about',fmt:'Carousel, 5 slides, 4:5',p:0,src:['ehs','skip'],
-c:`Buying on your own? You are not unusual any more. Swipe.
+We are here for you. Ask us anything below.
 
-1. 26% of first time buyers in England are single person households, up from 19% (English Housing Survey).
-2. Trap 1: the deposit. On average it is now about 10% more than a buyer's whole annual salary (Skipton Group).
-3. Trap 2: one income carries every bill. Budget for energy, council tax and repairs, not just the mortgage.
-4. Trap 3: the longest term looks cheapest per month and costs most overall. Check the total.
+A home you own, without owing anyone.`,
+tiles:[T('GOV.UK','Your landlord is getting <u>registered</u>.','England, from 15 December. Every landlord by 14 November 2027.','We are here for you.','','m','1217_ig1.jpg')]},
+{id:'ig1',cc:["pass", "Bridebook 2026 UK Wedding Report: £20,604 average, about £278 per guest, 59% of couples get family contributions verified. No alcohol, warm tone."],ch:'ig',d:'Sun',t:'12:30',h:'Everyone chips in for the wedding. And the home?',fmt:'Carousel, 5 slides, 4:5',p:0,src:['bb'],
+c:`Everyone chips in for the wedding. Swipe.
+
+1. The average UK wedding costs £20,604 (Bridebook 2026 UK Wedding Report).
+2. That is about £278 per guest.
+3. 59% of couples get money from family towards it.
+4. One beautiful day, and the whole family helps pay for it.
+5. Now imagine that same team spirit for a home you own together, without owing anyone. That is Bayuti.
+
+Send this to the couple still arguing about the guest list.
+
+#Wedding #Nikah #MoneyTips #FirstHome #HalalFinance`,
+tiles:[T('Swipe','Everyone chips in for the <u>wedding</u>.','And for the home?','1 of 5','','m','1220_ig1.jpg'),T('The average wedding','£20,604','UK, 2026. (Bridebook)','2 of 5','l'),T('Per guest','£278','On average. (Bridebook)','3 of 5'),T('Family help','59%','Of couples get money from family. (Bridebook)','4 of 5','l'),T('Now imagine','Own together. Owe no one.','A home you own, without owing anyone.','5 of 5','g','m')]},
+{id:'ig2',cc:["fix", "Fixed: £749 room rent dated (SpareRoom, Q4 2025). Respectful to older flatsharers."],ch:'ig',d:'Sun',t:'18:30',h:'Flatmate wanted. Age: any.',fmt:'Single image meme, 4:5',p:0,src:['spare'],
+c:`Flatshare ads in 2015: "Young professional wanted."
+Flatshare ads now: "Professional wanted. Any age."
+
+Over 65s now make up 2.4% of the UK flatshare market, three times the 0.8% of a decade ago. Over 45s: 16%, up from 10% (SpareRoom).
+
+Honestly, your best flatmate might be the one who knows how to bleed a radiator. 🔧
+
+But sharing should be a choice, not the only way to make an average room rent of £749 a month (SpareRoom, Q4 2025) work.
+
+Tag your favourite flatmate. Own together. Owe no one.
+
+#Flatshare #GenerationRent #MoneyMemes #UKHousing`,
+tiles:[T('SpareRoom','Flatmate wanted. Age: <u>any</u>.','Over 65s in flatshares: tripled in a decade.','Own together. Owe no one.','','m','1220_ig2.jpg')]},
+{id:'ig3',cc:["fix", "Fixed: \"expect to spend\" and \"if they could\" wording. KAYAK figures verified."],ch:'ig',d:'Sun',t:'21:30',h:'Stories: poll, quiz, reveal, link',fmt:'4 stories, 9:16, with stickers',p:0,src:['kayak'],
+c:`Story 1, poll sticker: "Would you swap Christmas at home for a holiday?" Yes / No
+Story 2, quiz sticker: "What does the average Brit expect to spend this Christmas?" £339 / £739 (correct) / £1,139
+Story 3, reveal: "£739 a person. And 36% would swap their usual Christmas for a holiday if they could. (KAYAK survey)"
+Story 4, link sticker: "Spending is a choice. So is how you own a home. Start with your Bayuti Score" to bayuti.com/download`,
+tiles:[T('Quick poll','Swap Christmas at home for a <u>holiday</u>?','Yes  /  No','1 of 4','s','m','1220_ig3.jpg'),T('Quiz','What does the average Brit expect to spend this Christmas?','£339  /  £739  /  £1,139','2 of 4','s l','m'),T('The answer','£739','A person. 36% would swap Christmas for a holiday if they could. (KAYAK)','3 of 4','s'),T('Your move','Start here.','Get your Bayuti Score. Link below.','4 of 4','s g','m')]},
+{id:'ig4',cc:["pass", "Moneyfacts via Estate Agent Today (9 Dec 2026): 47% up from 42% in January, 2 year fix at 90% LTV 5.10% to 6.20%, £1,181 to £1,313 on £200,000 over 25 years, £132 more verified. Balanced 'check the total cost' advice. Optional: add (Moneyfacts) to tile 4."],ch:'ig',d:'Mon',t:'08:30',h:'Small deposit, big catch',fmt:'Carousel, 5 slides, 4:5',p:0,src:['mf'],
+c:`Small deposit, big catch. Swipe.
+
+1. 47% of first time buyers comparing fixed rates on Moneyfacts were looking at deals needing a 10% deposit or less, up from 42% in January.
+2. The average 2 year fix with a 10% deposit rose from 5.10% to 6.20% this year.
+3. On a £200,000 loan over 25 years, that is £1,313 a month, up from £1,181. £132 more, every month.
+4. The trap: a smaller deposit can mean borrowing more at a higher rate. Check the total cost, not just the entry ticket.
 5. Or skip the debt. Own together. Owe no one. That is Bayuti. Link in bio.
 
-#BuyingSolo #FirstTimeBuyer #MoneyTips #UKHousing #HalalFinance`,
-tiles:[T('Swipe','Buying <u>solo</u>? Read this.','The traps nobody warns you about.','1 of 5','','m','1219_ig4.jpg'),T('Single buyers','26%','Of first time buyers in England, up from 19%. (English Housing Survey)','2 of 5','l'),T('Trap 1','The deposit','About 10% more than a buyer\'s annual salary. (Skipton)','3 of 5'),T('Trap 2 and 3','One income, every bill','And the longest term costs most overall.','4 of 5','l'),T('Or skip the debt','Own together. Owe no one.','Bayuti. Link in bio.','5 of 5','g','m')]},
-{id:'ctl1',cc:["fix", "Fixed: 51% now credited to YouGov polling after the October Budget. Sign off."],ch:'cig',d:'Sat',t:'14:00',h:'Chapter 1: Everything on credit',fmt:'Single image, 4:5',p:1,src:['yg26'],
-c:`Chapter 1: Everything on credit.
+#FirstTimeBuyer #Mortgages #MoneyTips #UKHousing #HalalFinance`,
+tiles:[T('Swipe','Small deposit. Big <u>catch</u>.','What a 10% deposit costs now.','1 of 5','','m','1220_ig4.jpg'),T('Low deposit hunters','47%','Of first time buyers comparing fixes looked at 10% deposits or less. (Moneyfacts)','2 of 5','l'),T('2 year fix, 10% deposit','6.20%','Up from 5.10% in January. (Moneyfacts)','3 of 5'),T('Every month','£132 more','£1,313 on £200,000 over 25 years, up from £1,181. (Moneyfacts)','4 of 5','l'),T('Or skip the debt','Own together. Owe no one.','Bayuti. Link in bio.','5 of 5','g','m')]},
+{id:'ctl1',cc:["fix", "Fixed: 79.42% described as the average loan to value of deals on offer. Sign off."],ch:'cig',d:'Sun',t:'14:00',h:'Chapter 1: Borrowed by default',fmt:'Single image, 4:5',p:1,src:['mfd'],
+c:`Chapter 1: Borrowed by default.
 
-Presents on a card. January on a promise. And a home on a loan that can outlast your working life.
+The average mortgage deal on offer is now built for borrowing 79.42% of a home's value, a record (Moneyfacts).
 
-After October's Budget, 51% of Britons expected their household finances to get worse over the next 12 months (YouGov).
+So the deals on the shelf are built around owing about four fifths of a home.
 
-You were never bad with money. The whole system just runs on owing.
+You are not bad at saving. The system is built for owing.
 
 Tonight, a different way through it.
 
 Chapter 2 tonight.
 
 #CrowdtoLive #FirstHome #GenerationRent`,
-tiles:[T('CrowdtoLive® story','Chapter 1: Everything on <u>credit</u>','Presents, January, and the home itself.','Chapter 2 tonight','','m','1219_ctl1.jpg')]},
-{id:'ctl2',cc:["pass", "No figures; says rent can change. Sign off."],ch:'cig',d:'Sat',t:'20:00',h:'Chapter 2: Own it together',fmt:'Carousel with a simple diagram',p:1,src:[],
+tiles:[T('CrowdtoLive® story','Chapter 1: Borrowed by <u>default</u>','Average deal on offer: up to 79.42% of the price, a record. (Moneyfacts)','Chapter 2 tonight','','m','1220_ctl1.jpg')]},
+{id:'ctl2',cc:["pass", "No figures. Product explainer, p:1 set correctly: joint purchase with investors, rent only on share not owned, no interest, rent can change disclosed, Shariah claim about own product. Investors mentioned without invitation to invest. Standard line exact. Goes to Anouar then SJ."],ch:'cig',d:'Sun',t:'20:00',h:'Chapter 2: Own it together',fmt:'Carousel with a simple diagram',p:1,src:[],
 c:`Chapter 2: Own it together.
 
 CrowdtoLive® by Bayuti. The home is bought jointly: part by you, part by investors.
 
 You live in it. You pay rent only on the share you do not own yet. You buy more of it over time, aiming for full ownership.
 
-No interest, so no loan that follows you into retirement. The rent on the share you do not own can still change over time. Shariah compliant. A home you own, without owing anyone.
+No loan, so no interest and no mortgage rate to watch. The rent on the share you do not own can still change over time. Shariah compliant. A home you own, without owing anyone.
 
 Chapter 3 tomorrow morning.
 
 #CrowdtoLive #HalalHome #IslamicFinance`,
-tiles:[T('CrowdtoLive® story','Chapter 2: Own it <u>together</u>','Buy jointly. Live in it. Own more over time. No interest.','Chapter 3 tomorrow','','m','1219_ctl2.jpg')]},
-{id:'ctl3',cc:["pass", "No figures. Sign off must confirm each app step is live."],ch:'cig',d:'Sun',t:'08:15',h:'Chapter 3: One app, start to finish',fmt:'Carousel of app screens, still images',p:1,src:[],
+tiles:[T('CrowdtoLive® story','Chapter 2: Own it <u>together</u>','Buy jointly. Live in it. Own more over time. No interest.','Chapter 3 tomorrow','','m','1218_ctl2.jpg')]},
+{id:'ctl3',cc:["fix", "Fixed: removed the line implying no saving is needed. Sign off must confirm each app step is live."],ch:'cig',d:'Mon',t:'08:15',h:'Chapter 3: One app, start to finish',fmt:'Carousel of app screens, still images',p:1,src:[],
 c:`Chapter 3: One app, start to finish.
 
 Your story runs in one place:
@@ -380,82 +388,76 @@ The product you did not know you wanted. Now it exists.
 Chapter 4 at lunch.
 
 #CrowdtoLive #HomeBuying #Proptech`,
-tiles:[T('CrowdtoLive® story','Chapter 3: One <u>app</u>','1 Your Bayuti Score  2 Homes you can afford  3 Co own it','Chapter 4 at lunch','','m','1218_ctl3.jpg')]},
-{id:'ctl4',cc:["pass", "No figures. Sign off must confirm the four cities and the \"no family gift\" claim."],ch:'cig',d:'Sun',t:'11:30',h:'Chapter 4: Your own front door',fmt:'Single image plus link',p:1,src:[],
+tiles:[T('CrowdtoLive® story','Chapter 3: One <u>app</u>','1 Your Bayuti Score  2 Homes you can afford  3 Co own it','Chapter 4 at lunch','','m','ctl3.jpg')]},
+{id:'ctl4',cc:["fix", "Fixed: removed \"not after a decade of saving\". Sign off must confirm the four cities."],ch:'cig',d:'Mon',t:'11:30',h:'Chapter 4: Your own front door',fmt:'Single image plus link',p:1,src:[],
 c:`Chapter 4: Your own front door.
 
-Not at 65. Not after a family gift. CrowdtoLive® by Bayuti is a full process in one app: know where you stand, find a home that fits, and co own it.
+Not on four fifths borrowed. CrowdtoLive® by Bayuti is a full process in one app: know where you stand, find a home that fits, and co own it.
 
 The difference: you pay rent only on the share you do not own yet, and you buy more of the home over time, one share at a time.
 
 Looking in Manchester, Bradford, Birmingham or London? Start with your Bayuti Score: bayuti.com/download
 
 #CrowdtoLive #Manchester #Bradford #Birmingham #London`,
-tiles:[T('CrowdtoLive®','Your own front <u>door</u>.','Know where you stand. Find a home that fits. Co own it.','bayuti.com/download','','m','1219_ctl4.jpg')]},
-{id:'cli1',cc:["pass", "Lloyds figures verified; balanced."],ch:'cli',d:'Sat',t:'12:45',h:'Homes got cheaper against pay. Payments still went up.',fmt:'Text post with one image',p:1,src:['lloyds'],
-c:`Good news, apparently: the average UK home now costs 7.3 times average earnings, the lowest since 2015 (Lloyds Bank).
+tiles:[T('CrowdtoLive®','Your own front <u>door</u>.','Know where you stand. Find a home that fits. Co own it.','bayuti.com/download','','m','ctl4.jpg')]},
+{id:'cli1',cc:["pass", "Nationwide 2027 outlook: price to earnings lowest for a decade, household debt close to lowest in around two decades, approvals around 54,500 in October, around 16% below a year earlier verified ('close to' kept). Product description fair, rent change disclosed, p:1 correct."],ch:'cli',d:'Sun',t:'12:45',h:'Most affordable in a decade. So why are fewer people buying?',fmt:'Text post with one image',p:1,src:['nw'],
+c:`Here is a puzzle. Nationwide says house prices against earnings are at their lowest level for a decade, and household debt against disposable income is close to its lowest in about two decades.
 
-The catch: average monthly mortgage repayments still rose, from £1,100 to £1,157 (Lloyds Bank).
+And yet mortgage approvals for house purchase were about 16% lower in October than a year earlier, at around 54,500 (Nationwide).
 
-That is the real problem homebuyers face. Even when prices calm down, the cost of borrowing decides what you pay every month.
+That is the real problem homebuyers face: affordable on paper is not the same as a mortgage you can get, at a rate you can carry.
 
-CrowdtoLive® takes borrowing out of it. The home is bought jointly, part by you and part by investors. You live in it, pay rent only on the share you do not own yet, and buy more over time, aiming for full ownership. No interest is charged. The rent can still change over time. Shariah compliant.
+CrowdtoLive® takes the mortgage out of it. The home is bought jointly, part by you and part by investors. You live in it, pay rent only on the share you do not own yet, and buy more over time. No interest is charged. The rent can change over time. Shariah compliant.
 
-The product you did not know you wanted. Now it exists.
-
-If homes are getting more affordable, why does it not feel like it?
+If homes are the most affordable in a decade, why are fewer people buying?
 
 #CrowdtoLive #HomeOwnership #Affordability #Proptech`,
-tiles:[T('CrowdtoLive®','Cheaper on paper. Dearer every <u>month</u>.','7.3 times earnings, yet repayments up to £1,157. (Lloyds)','A home you own, without owing anyone.','','m','1219_cli1.jpg')]},
-{id:'cli2',cc:["fix", "Fixed: removed absolute claim, added that rent can change. Zoopla figures verified."],ch:'cli',d:'Sat',t:'18:00',h:'The ladder barely moves. First time buyers carry it.',fmt:'Text post with one image',p:1,src:['zoop'],
-c:`Two numbers from Zoopla that explain a lot.
+tiles:[T('CrowdtoLive®','More affordable. Fewer <u>buyers</u>.','Approvals about 16% lower than a year ago. (Nationwide)','A home you own, without owing anyone.','','m','1216_li3.jpg')]},
+{id:'cli2',cc:["pass", "Spring research via Mortgage Solutions (7 Aug 2026): 15% of UK adults, £11,241 average, a quarter cited housing affordability verified. Product description fair, p:1 correct."],ch:'cli',d:'Sun',t:'18:00',h:'Not everyone has a Bank of Mum and Dad',fmt:'Text post with one image',p:1,src:['spring'],
+c:`Not everyone has a Bank of Mum and Dad.
 
-Only around 9% of privately owned homes change hands in a two year period.
+15% of UK adults get financial support from their parents. Those who do received £11,241 on average, and a quarter said housing costs were a key reason (Spring research).
 
-First time buyers are expected to make up 40% of sales this year, up from 27% in 2006.
+For everyone else, the route to a first home is longer, and it leans harder on borrowing.
 
-So the ladder barely moves, and the people with the least money are the ones holding the market up.
+CrowdtoLive® was built for people doing it themselves: buy a share of a home together with investors, live in it, pay rent only on the share you do not own yet, and buy more over time. No interest. The rent on the share you do not own can change over time. No family gift is required.
 
-CrowdtoLive® gives them another way in: buy a share of a home together with investors, live in it, pay rent only on the share you do not own yet, and buy more over time. No interest. The rent on the share you do not own yet can change over time.
+Should owning a home depend on whether your parents can help?
 
-Should first time buyers have to carry the market on borrowed money?
+#CrowdtoLive #BankOfMumAndDad #FirstTimeBuyers #Proptech`,
+tiles:[T('CrowdtoLive®','No Bank of Mum and <u>Dad</u>?','15% of UK adults get money from parents. Average £11,241. (Spring)','A home you own, without owing anyone.','','m','1220_cli2.jpg')]},
+{id:'cli3',cc:["pass", "Moneyfacts via Mortgage Solutions (3 Dec 2026): 5.91% highest since November 2023, 2 year 5.97%, 5 year 5.98% verified. Does not claim cheaper than a mortgage; rent change disclosed; p:1 correct."],ch:'cli',d:'Mon',t:'08:30',h:'Mortgage rates at a three year high. A home with no rate.',fmt:'Text post with one image',p:1,src:['mfd'],
+c:`Average new mortgage rates have reached their highest level since November 2023: 5.91% (Moneyfacts). The average 2 year fix is 5.97%. The average 5 year fix is 5.98%.
 
-#CrowdtoLive #FirstTimeBuyers #UKHousing #Proptech`,
-tiles:[T('CrowdtoLive®','First time buyers are carrying the <u>market</u>.','40% of sales this year, up from 27% in 2006. (Zoopla)','A home you own, without owing anyone.','','m','1216_li3.jpg')]},
-{id:'cli3',cc:["fix", "Fixed: ratio wording matches Zoopla, no absolute claim, rent can change."],ch:'cli',d:'Sun',t:'08:30',h:'When rates fall, loans grow',fmt:'Text post',p:1,src:['zoop'],
-c:`Everyone is waiting for mortgage rates to fall. Here is what usually happens when they do.
+When a 2 year and a 5 year deal cost almost the same, the market is not pricing in much relief.
 
-A 0.7 point fall in mortgage rates gives buyers about £19,000 more borrowing power (Zoopla). Zoopla also expects the house price to income ratio to fall from 6.5 in 2022 to 5.5 by the end of 2027.
+CrowdtoLive® is not a mortgage, so there is no mortgage rate. You live in a home bought jointly with investors, pay rent only on the share you do not own yet, and buy more over time. No interest. The rent on that share can change over time.
 
-Better affordability is good news. But cheaper money tends to become bigger loans, not less debt.
+Would you rather plan your life around a rate, or around a share you own?
 
-CrowdtoLive® offers a route that does not depend on a mortgage rate. You live in a home bought jointly with investors, pay rent only on the share you do not own yet, and buy more of it over time. No interest. The rent on the share you do not own yet can change over time.
+#CrowdtoLive #MortgageRates #HomeOwnership #Proptech`,
+tiles:[T('CrowdtoLive®','A three year high. Or no <u>rate</u> at all.','Average new mortgage rate: 5.91%. (Moneyfacts)','A home you own, without owing anyone.','','m','1218_li1.jpg')]},
+{id:'cli4',cc:["pass", "SpareRoom January 2026 surveys: 14% with children present, 28% with couples verified. Poll fair. Minor: 'For many families it has become the plan' is opinion, acceptable as commentary."],ch:'cli',d:'Mon',t:'11:15',h:'Poll: what would you trade for your own front door?',fmt:'Poll',p:0,src:['spare2'],
+c:`14% of UK flatsharers now have children in the house, and 28% share with couples (SpareRoom surveys, January 2026).
 
-If rates fall next year, will you borrow less, or more?
+Flatsharing used to be a phase. For many families it has become the plan.
 
-#CrowdtoLive #InterestRates #HomeOwnership #Proptech`,
-tiles:[T('CrowdtoLive®','When rates fall, loans <u>grow</u>.','0.7 points cheaper = £19,000 more borrowing power. (Zoopla)','A home you own, without owing anyone.','l','m','1218_li3.jpg')]},
-{id:'cli4',cc:["pass", "EHS 65% verified; fair poll."],ch:'cli',d:'Sun',t:'11:15',h:'Poll: what really stands between you and a home?',fmt:'Poll',p:0,src:['ehs'],
-c:`65% of households in England own their home (English Housing Survey). For everyone else, something is in the way.
+POLL: What would you trade for your own front door?
+A longer commute
+A smaller home
+A different city
+Nothing, I want it all
 
-What is it for you?
+We built CrowdtoLive® for the moment people are ready for their own front door. Tell us yours.
 
-POLL: What stands between you and owning a home?
-The deposit
-The monthly cost
-I do not want a big debt
-Finding the right home
-
-We built CrowdtoLive® around the answers people give us. Tell us yours.
-
-#CrowdtoLive #FirstTimeBuyers #UKHousing`,
-tiles:[T('CrowdtoLive® poll','What stands in your <u>way</u>?','65% of households in England own their home. (English Housing Survey)','Vote on LinkedIn.','','m','1217_li1.jpg')]},
-{id:'cfb1',cc:["pass", "No figures; balanced. Sign off."],ch:'cfb',d:'Sat',t:'13:30',h:'How CrowdtoLive® works, in four steps',fmt:'Text post with explainer image',p:1,src:[],
-c:`People ask us over the holidays: "So how does CrowdtoLive® actually work?" Here it is in plain English.
+#CrowdtoLive #Flatshare #FirstTimeBuyers #UKHousing`,
+tiles:[T('CrowdtoLive® poll','What would you trade for your own <u>door</u>?','14% of flatsharers have children in the house. (SpareRoom)','Vote on LinkedIn.','','m','1216_li4.jpg')]},
+{id:'cfb1',cc:["pass", "No figures. Plain English explainer, p:1 set: no loan so no interest, rent on unowned share can change, investors mentioned without invitation. Standard line exact."],ch:'cfb',d:'Sun',t:'13:30',h:'How CrowdtoLive® works, in four steps',fmt:'Text post with explainer image',p:1,src:[],
+c:`Home for the holidays and wondering how people buy without a big mortgage? Here is CrowdtoLive®, in plain English.
 
 1. The home is bought jointly: part by you, part by investors.
 2. You live in it and pay rent only on the share you do not own yet.
-3. No interest is charged. The rent on the share you do not own can change over time.
+3. There is no loan, so no interest. The rent on the share you do not own can change over time.
 4. You buy more of the home over time, aiming for full ownership.
 
 Shariah compliant. A home you own, without owing anyone.
@@ -463,51 +465,53 @@ Shariah compliant. A home you own, without owing anyone.
 We are here for you. Ask us anything below, no question is too basic.
 
 Get the app: bayuti.com/download`,
-tiles:[T('CrowdtoLive®, in plain English','Four steps. No <u>interest</u>.','1 Buy together  2 Live in it  3 No interest  4 Own more over time','bayuti.com/download','','m','1219_ctl2.jpg')]},
-{id:'cfb2',cc:["fix", "Fixed: rents are for England outside London. Sign off."],ch:'cfb',d:'Sat',t:'20:30',h:'Renting while you wait: what rents did this year',fmt:'Text post with image',p:1,src:['ehs'],
-c:`If it feels like rent keeps eating your plans, the official numbers agree (English Housing Survey 2025 to 2026).
+tiles:[T('CrowdtoLive®, in plain English','Four steps. No <u>interest</u>.','1 Buy together  2 Live in it  3 No interest  4 Own more over time','bayuti.com/download','','m','1217_ctl2.jpg')]},
+{id:'cfb2',cc:["fix", "Fixed: added that the equity loan must be repaid and why no CrowdtoLive® figure is shown. RF figures verified. Sign off."],ch:'cfb',d:'Sun',t:'20:30',h:'Your First Home or CrowdtoLive®? A fair comparison',fmt:'Text post with image',p:1,src:['rf'],
+c:`"Should I wait for the new government scheme?" A fair, plain English comparison.
 
-Private rent in England outside London: up from £207 to £219 a week on average.
-Private rent in London: up from £393 to £439 a week.
+Your First Home: you put down 2.5%, the government lends 20% as an equity loan, and a mortgage covers the rest. It is for new build homes, with local price caps. The Resolution Foundation says that on a typical £285,000 first home the deposit falls from about £14,000 to £7,000, and monthly repayments from £1,520 to £1,160.
 
-Here is where CrowdtoLive® is different. You still pay rent, but only on the share of the home you do not own yet. Each share you buy means less of the home to rent, and more of it that is yours. The rent on that remaining share can change over time.
+The 20% equity loan is still a loan, and it has to be paid back.
 
-We are here for you. Ask us how it works below.
+CrowdtoLive®: no mortgage and no interest. You buy a first share of the home and investors own the rest. You pay rent only on the share you do not own yet, and you buy more over time. The rent can change over time. What you pay upfront and each month depends on the home and the share you start with, so we cannot put one number next to the scheme's figures here.
+
+Different routes suit different people. Ask us below and we will help you compare.
 
 Get the app: bayuti.com/download`,
-tiles:[T('English Housing Survey','Rent up. Again. Here is a <u>way out</u>.','England outside London: £207 to £219 a week.','bayuti.com/download','','m','1217_fb4.jpg')]},
-{id:'cfb3',cc:["pass", "Skipton figure verified. Sign off must confirm \"no family gift is required\"."],ch:'cfb',d:'Sun',t:'09:30',h:'"Do I need family money to start?" Your question, answered',fmt:'Text post with image',p:1,src:['skip'],
-c:`One question we hear a lot: "Do I need my family to help?"
+tiles:[T('Plain English','Two routes to a first <u>home</u>.','Equity loan and mortgage, or co own with no interest.','bayuti.com/download','','m','1218_fb4.jpg')]},
+{id:'cfb3',cc:["pass", "No figures. Monthly cost explainer, p:1 set; rent change and running costs disclosed. Sign off to confirm whether maintenance, insurance or service charges also apply and add them if so."],ch:'cfb',d:'Mon',t:'09:30',h:'"What do I actually pay each month?" Answered',fmt:'Text post with image',p:1,src:[],
+c:`One question we hear a lot: "With CrowdtoLive®, what do I actually pay each month?"
 
-You would not be alone if you did. Nearly one in three first time buyer deposits are funded by gifts from relatives (Skipton Group).
+1. Rent, but only on the share of the home you do not own yet.
+2. No interest, because there is no loan.
+3. As you buy more of the home over time, the part you rent gets smaller.
+4. The rent can change over time, so ask us how it works before you start.
 
-With CrowdtoLive®, you start with your own share of a home, bought jointly with investors. You live in it, pay rent only on the share you do not own yet, and buy more over time. No family gift is required.
-
-Your first step is your Bayuti Score in the app: it shows where you stand from your real deposit and income.
+Plus the normal running costs of any home, like council tax and energy.
 
 We are here for you. Ask anything below.
 
 Get the app: bayuti.com/download`,
-tiles:[T('Your question','Do I need family <u>money</u>?','Nearly 1 in 3 deposits are funded by gifts from relatives. (Skipton)','bayuti.com/download','','m','1218_ig3.jpg')]},
-{id:'cfb4',cc:["pass", "YouGov 68% verified; balanced. Sign off."],ch:'cfb',d:'Sun',t:'11:45',h:'No interest, explained in plain English',fmt:'Text post with image',p:1,src:['yg25'],
-c:`Interest is everywhere at Christmas. Of the people who borrowed for last Christmas, 68% used a credit card (YouGov).
+tiles:[T('Your question','What do I pay each <u>month</u>?','Rent only on the share you do not own yet. No interest.','bayuti.com/download','','m','1217_li1.jpg')]},
+{id:'cfb4',cc:["pass", "No figures. Shariah compliant claim about own product is allowed; p:1 set. Sign off should confirm the claim is backed by Bayuti's Shariah review before posting."],ch:'cfb',d:'Mon',t:'11:45',h:'Is CrowdtoLive® Shariah compliant? In plain English',fmt:'Text post with image',p:1,src:[],
+c:`"Is CrowdtoLive® really Shariah compliant?" A fair question, so here is the plain answer.
 
-So what does "no interest" mean with CrowdtoLive®?
+1. There is no loan, so there is no interest to pay.
+2. You and investors own the home together.
+3. You pay rent only on the share you do not own yet, for living in it.
+4. You buy more of the home over time, aiming to own it outright.
 
-1. There is no loan, so there is no interest rate to pay or to change.
-2. You pay rent only on the share of the home you do not own yet. That rent can change over time.
-3. Every share you buy reduces the part you rent.
-4. The aim is full ownership, owing no one.
+A home you own, without owing anyone.
 
-Shariah compliant. We are here for you: ask us anything below.
+We are here for you. Ask us anything below, our team will answer.
 
 Get the app: bayuti.com/download`,
-tiles:[T('Plain English','What does no <u>interest</u> mean?','No loan. Rent only on the share you do not own yet.','bayuti.com/download','','m','1215_fb1.jpg')]}
+tiles:[T('Plain English','Shariah compliant. Here is <u>how</u>.','No loan. No interest. Shared ownership, then more of it over time.','bayuti.com/download','','m','ctl2.jpg')]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const IMGDIR='img/';
 const VER=Date.now().toString(36).slice(0,6);
-const STORE='https://script.google.com/macros/s/AKfycbwp6Wj4OUJUKb7ujMp9NoaxSN4EpbG3rJcUoOoFMO3HmbmlRGQqlToFV0IIbyo3E9m7pg/exec',COL='newsboard',DAY='20261219',PREV_DAY='20261218',PREV_PATH='archive/2026-12-18/';
+const STORE='https://script.google.com/macros/s/AKfycbwp6Wj4OUJUKb7ujMp9NoaxSN4EpbG3rJcUoOoFMO3HmbmlRGQqlToFV0IIbyo3E9m7pg/exec',COL='newsboard',DAY='20261220',PREV_DAY='20261219',PREV_PATH='archive/2026-12-19/';
 window.__BOARD={P,DAY};
 let ST={posts:{}},ro=false,editing=null,loaded=false,pending=null;const drafts={};
 const me=()=>{try{return localStorage.getItem('ctl-me')||''}catch(e){return ''}};
@@ -522,7 +526,7 @@ function effTiles(p){const g=gs(p.id);if(!g.tile)return p.tiles||null;const t=g.
 function live(){const L=P.filter(p=>!gs(p.id).del).map(p=>Object.assign({},p,{tiles:effTiles(p),isNew:0}));Object.keys(ST.posts).forEach(id=>{const g=ST.posts[id];if(g&&g.custom&&!g.del){const q=Object.assign({id,p:0,src:[],c:'',tiles:null,fmt:'',isNew:1},g.custom);L.push(Object.assign(q,{tiles:effTiles(q)}))}});const di=d=>DAYS.indexOf(d);return L.sort((a,b)=>CH_ORDER.indexOf(a.ch)-CH_ORDER.indexOf(b.ch)||di(a.d)-di(b.d)||a.t.localeCompare(b.t))}
 const findPost=id=>live().find(p=>p.id===id)||P.find(p=>p.id===id);
 const deleted=()=>P.filter(p=>gs(p.id).del).concat(Object.keys(ST.posts).filter(id=>ST.posts[id].custom&&ST.posts[id].del).map(id=>Object.assign({id,p:0,src:[],tiles:null},ST.posts[id].custom)));
-const pos=(d,t)=>{const[h,m]=t.split(':').map(Number);let mins=h*60+m-720;if(d==='Sun')mins+=1440;return mins/1440*100};
+const pos=(d,t)=>{const[h,m]=t.split(':').map(Number);let mins=h*60+m-720;if(d==='Mon')mins+=1440;return mins/1440*100};
 const tile=(x,id,i)=>x.live||id[0]==='x'?`<span class="tlink">`+tileIn(x,id,i)+`</span>`:`<a class="tlink" href="${IMGDIR}${id}_${i+1}.png?v=${VER}" download="${id}_${i+1}.png" title="Download this image">`+tileIn(x,id,i)+`</a>`;
 const tileIn=(x,id,i)=>`<div class="tile ${x.c}" data-png="${id}_${i+1}"${x.up&&IMG[x.up]?` style="--ph:url(${IMG[x.up]})"`:x.img?` style="--ph:url(img/photos/${x.img})"`:''}><span class="bk"></span><div class="k">${esc(x.k)}</div><div class="bg ${x.m}">${esc(x.b).replace(/&lt;u&gt;(.*?)&lt;\/u&gt;/,"<u>$1</u>")}</div><div><div class="ln">${esc(x.l)}</div><div class="ft" style="margin-top:10px"><span>${esc(x.f)}</span></div></div></div>`;
 document.getElementById('hooks').innerHTML=H.map(h=>`<div class="hook"><b>${h[0]}</b><p>${esc(h[1])}</p><a href="${S[h[2]][1]}">${esc(S[h[2]][0])}</a></div>`).join('');

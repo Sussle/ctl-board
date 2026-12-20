@@ -1,0 +1,182 @@
+{
+ "day": "20261220",
+ "posts": {
+  "li1": {
+   "verdict": "pass",
+   "issues": [
+    "Mojo Mortgages: about 7 months (1996) vs about 3 years (2026) for a couple saving 20% of joint pay, deposit 6.66% vs 18.15% of price verified. Fair, no dashes, standard line correct."
+   ],
+   "suggested": ""
+  },
+  "li2": {
+   "verdict": "fix",
+   "issues": [
+    "Resolution Foundation (8 Dec 2026): about 4 million priced out, about 120,000 more helped 'even in an optimistic scenario', roughly 3%, 20% equity loan verified.",
+    "'About 230,000 renting families who could use it can already afford to buy.' The source says 230,000 can already afford an average first time buyer home in their region; it does not say they are the families who could use the scheme."
+   ],
+   "suggested": "Replace 'About 230,000 renting families who could use it can already afford to buy.' with 'About 230,000 renting working families can already afford a typical first home in their region.'"
+  },
+  "li3": {
+   "verdict": "fix",
+   "issues": [
+    "FCA data via Plum (South London News, 5 Dec 2026): 2,316 in 2025, 2,155 in 2024, London 1,811, North East 1, Wales 1 verified.",
+    "Source counts first time buyers with regulated mortgages buying homes worth over £1m; copy says 'worth £1m or more' with no mortgage qualifier."
+   ],
+   "suggested": "Replace 'That is how many first time buyers bought a home worth £1m or more in 2025' with 'That is how many first time buyers bought a home worth over £1m with a mortgage in 2025'"
+  },
+  "li4": {
+   "verdict": "pass",
+   "issues": [
+    "GOV.UK Student loans in England 2025 to 2026: £47,730 average balance on entry into repayment, 2026 repayment cohort (provisional) verified. Poll options fair, not misleading."
+   ],
+   "suggested": ""
+  },
+  "fb1": {
+   "verdict": "pass",
+   "issues": [
+    "Rightmove (8 Jan 2026): visits up 93% Christmas Day to Boxing Day 2025, new listings up 143% in five days after vs five days before verified. Helpful, no pressure."
+   ],
+   "suggested": ""
+  },
+  "fb2": {
+   "verdict": "pass",
+   "issues": [
+    "Citizens Advice (15 Jan 2026): 13,365 people helped in first working week (5 to 9 Jan 2026), 2025 average debt £8,932.90, up 36% since 2021 verified. Consumer Duty fine: calm tone, free advice signposted, no fear or sales push."
+   ],
+   "suggested": ""
+  },
+  "fb3": {
+   "verdict": "pass",
+   "issues": [
+    "Battersea research cited by LRG (Property Industry Eye, 5 Aug 2026): 76% no pet damage, 50% vs 31% stayed over three years verified. Renters' Rights Act pet request and 'cannot unreasonably refuse' matches source."
+   ],
+   "suggested": ""
+  },
+  "fb4": {
+   "verdict": "pass",
+   "issues": [
+    "GOV.UK (9 Sep 2026, updated 20 Oct 2026): register launches 15 Dec 2026 in West Midlands, 12 month rollout, all landlords by 14 Nov 2027, adverts to show registration numbers (later, 'expected' is fair), no higher rent until First tier Tribunal decides verified."
+   ],
+   "suggested": ""
+  },
+  "ig1": {
+   "verdict": "pass",
+   "issues": [
+    "Bridebook 2026 UK Wedding Report: £20,604 average, about £278 per guest, 59% of couples get family contributions verified. No alcohol, warm tone."
+   ],
+   "suggested": ""
+  },
+  "ig2": {
+   "verdict": "fix",
+   "issues": [
+    "SpareRoom: over 65s 2.4% of flatsharers, tripled from 0.8% a decade ago; over 45s 16% up from 10% in 2015 verified. Tone affectionate, does not mock older people (radiator line is a compliment). The 2015 vs now 'ads' are clearly a joke format, not presented as real quotes.",
+    "£749 average room rent is undated; source gives it as SpareRoom's Q4 2025 UK figure."
+   ],
+   "suggested": "Replace 'an average room rent of £749 a month work.' with 'an average room rent of £749 a month (SpareRoom, Q4 2025) work.'"
+  },
+  "ig3": {
+   "verdict": "fix",
+   "issues": [
+    "KAYAK OnePoll survey (24 Nov 2026): £739 per person expected, UK adults who celebrate Christmas; 36% would swap usual Christmas plans for a holiday 'if they could' verified.",
+    "Tile 2 says 'What will the average Brit spend' but £739 is expected spend; story 3 drops 'if they could'."
+   ],
+   "suggested": "Replace tile 2 'What will the average Brit spend this Christmas?' with 'What does the average Brit expect to spend this Christmas?'; replace story 3 copy 'And 36% would swap their usual Christmas for a holiday. (KAYAK survey)' with 'And 36% would swap their usual Christmas for a holiday if they could. (KAYAK survey)' and tile 3 '36% would swap Christmas for a holiday.' with '36% would swap Christmas for a holiday if they could.'"
+  },
+  "ig4": {
+   "verdict": "pass",
+   "issues": [
+    "Moneyfacts via Estate Agent Today (9 Dec 2026): 47% up from 42% in January, 2 year fix at 90% LTV 5.10% to 6.20%, £1,181 to £1,313 on £200,000 over 25 years, £132 more verified. Balanced 'check the total cost' advice. Optional: add (Moneyfacts) to tile 4."
+   ],
+   "suggested": ""
+  },
+  "ctl1": {
+   "verdict": "fix",
+   "issues": [
+    "Moneyfacts via Mortgage Solutions (3 Dec 2026): average LTV of a core mortgage product record 79.42% verified.",
+    "'So the \"normal\" first home is about four fifths owed.' overreaches: 79.42% is the average maximum LTV of products on offer, not what first time buyers actually borrow. Tile 'The average deal on offer: 79.42% borrowed.' has the same problem."
+   ],
+   "suggested": "Replace 'So the \"normal\" first home is about four fifths owed.' with 'So the deals on the shelf are built around owing about four fifths of a home.' and tile 'The average deal on offer: 79.42% borrowed. (Moneyfacts)' with 'Average deal on offer: up to 79.42% of the price, a record. (Moneyfacts)'"
+  },
+  "ctl2": {
+   "verdict": "pass",
+   "issues": [
+    "No figures. Product explainer, p:1 set correctly: joint purchase with investors, rent only on share not owned, no interest, rent can change disclosed, Shariah claim about own product. Investors mentioned without invitation to invest. Standard line exact. Goes to Anouar then SJ."
+   ],
+   "suggested": ""
+  },
+  "ctl3": {
+   "verdict": "fix",
+   "issues": [
+    "No figures. p:1 set correctly.",
+    "'No three year savings marathon before you can even start.' implies little or no saving is needed, while step 1 assesses 'your real deposit' and the buyer buys a share. Unsubstantiated and potentially misleading."
+   ],
+   "suggested": "Delete 'No three year savings marathon before you can even start.' so the line reads 'Your story runs in one place:'"
+  },
+  "ctl4": {
+   "verdict": "fix",
+   "issues": [
+    "No figures. p:1 set correctly.",
+    "'Not after a decade of saving.' implies CrowdtoLive® removes the need to save, which is not substantiated (buyer purchases an initial share). Sign off should also confirm CrowdtoLive® is available in Manchester, Bradford, Birmingham and London."
+   ],
+   "suggested": "Replace 'Not after a decade of saving. Not on four fifths borrowed. CrowdtoLive® by Bayuti' with 'Not on four fifths borrowed. CrowdtoLive® by Bayuti'"
+  },
+  "cli1": {
+   "verdict": "pass",
+   "issues": [
+    "Nationwide 2027 outlook: price to earnings lowest for a decade, household debt close to lowest in around two decades, approvals around 54,500 in October, around 16% below a year earlier verified ('close to' kept). Product description fair, rent change disclosed, p:1 correct."
+   ],
+   "suggested": ""
+  },
+  "cli2": {
+   "verdict": "pass",
+   "issues": [
+    "Spring research via Mortgage Solutions (7 Aug 2026): 15% of UK adults, £11,241 average, a quarter cited housing affordability verified. Product description fair, p:1 correct."
+   ],
+   "suggested": ""
+  },
+  "cli3": {
+   "verdict": "pass",
+   "issues": [
+    "Moneyfacts via Mortgage Solutions (3 Dec 2026): 5.91% highest since November 2023, 2 year 5.97%, 5 year 5.98% verified. Does not claim cheaper than a mortgage; rent change disclosed; p:1 correct."
+   ],
+   "suggested": ""
+  },
+  "cli4": {
+   "verdict": "pass",
+   "issues": [
+    "SpareRoom January 2026 surveys: 14% with children present, 28% with couples verified. Poll fair. Minor: 'For many families it has become the plan' is opinion, acceptable as commentary."
+   ],
+   "suggested": ""
+  },
+  "cfb1": {
+   "verdict": "pass",
+   "issues": [
+    "No figures. Plain English explainer, p:1 set: no loan so no interest, rent on unowned share can change, investors mentioned without invitation. Standard line exact."
+   ],
+   "suggested": ""
+  },
+  "cfb2": {
+   "verdict": "fix",
+   "issues": [
+    "Resolution Foundation (8 Dec 2026): 2.5% deposit, 20% equity loan, new build only, local price caps, £285,000 typical home, deposit about £14,000 to £7,000, monthly £1,520 to £1,160 verified.",
+    "Not like for like: Your First Home gets concrete deposit and monthly figures while CrowdtoLive® gets none (no upfront share cost or monthly rent), so readers cannot compare. It also omits that the equity loan is interest free for five years, then 1.5% in year six rising to 3% from year seven, and CrowdtoLive® omits that you need to buy an initial share. p:1 correct."
+   ],
+   "suggested": "Replace the CrowdtoLive® paragraph 'CrowdtoLive®: no mortgage and no interest. The home is bought jointly with investors, you pay rent only on the share you do not own yet, and you buy more over time. The rent can change over time.' with 'The equity loan is interest free for five years, then interest starts at 1.5% in year six, rising to 3% from year seven (Resolution Foundation).\n\nCrowdtoLive®: no mortgage and no interest. You buy a first share of the home and investors own the rest. You pay rent only on the share you do not own yet, and you buy more over time. The rent can change over time. What you pay upfront and each month depends on the home and the share you start with, so we cannot put one number next to the scheme's figures here.'"
+  },
+  "cfb3": {
+   "verdict": "pass",
+   "issues": [
+    "No figures. Monthly cost explainer, p:1 set; rent change and running costs disclosed. Sign off to confirm whether maintenance, insurance or service charges also apply and add them if so."
+   ],
+   "suggested": ""
+  },
+  "cfb4": {
+   "verdict": "pass",
+   "issues": [
+    "No figures. Shariah compliant claim about own product is allowed; p:1 set. Sign off should confirm the claim is backed by Bayuti's Shariah review before posting."
+   ],
+   "suggested": ""
+  }
+ },
+ "summary": "24 posts reviewed; every source URL opened and every figure checked. 16 pass, 8 fix (li2, li3, ig2, ig3, ctl1, ctl3, ctl4, cfb2), 0 hold. All figures verified against sources; fixes are attribution/precision (li2 230,000, li3 'over £1m with a mortgage', ig2 date £749, ig3 'expect' and 'if they could', ctl1 79.42% is product LTV not actual borrowing), unsubstantiated 'no saving' implications (ctl3, ctl4), and an unbalanced comparison (cfb2). No dash symbols in copy, standard line exact everywhere, CrowdtoLive® carries ® outside hashtags, no alcohol, no investment invitation, Consumer Duty fine on debt posts, ig2 tone respectful. p:1 posts still need Anouar then SJ."
+}
