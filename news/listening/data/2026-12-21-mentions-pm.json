@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-21",
+  "kind": "mentions",
+  "note": "Evening scan. Searched Bayuti, CrowdtoLive®, Crowd to Live, Elite Capital and Management Services, ECMS, Amana, Wakala, Namyia and Taddart by Bayuti, store listings, Trustpilot, Companies House, news, directories, scam checkers, forums and halal and fractional property conversations. Four new or changed items, two need action: an Islamic Finance Guru comparison page that says our Wakala fees are not listed, and a second public copy of our website showing up in search. Good news: the overdue flag on Bayuti SPV 4 Limited is gone. Still open and most urgent: the certifier register shows the main Bayuti certificate ending 23 December, two days from now, and Bayuti Home as expired with review pending. Trustpilot is unchanged (4.5 from 63 reviews, newest 16 December, the one star review from October still shows no reply). Only older stored copies of the UK App Store page (3 December) and Google Play page (September) could be read. The Companies House copy for Elite Capital and Management Services is still from 11 October, so whether the accounts due by 31 October were filed is not confirmed. No new news, Reddit, forum or social posts naming us showed up. Namyia, Taddart, Amana and Wakala searches otherwise return unrelated results.",
+  "items": [
+    {
+      "title": "Islamic Finance Guru comparison of halal investments says Wakala fees are not listed on our site",
+      "source": "Islamic Finance Guru",
+      "date": "2026-12",
+      "url": "https://www.islamicfinanceguru.com/halal-investments",
+      "sentiment": "risk",
+      "summary": "A guide comparing 40 halal options, checked by IFG in December 2026, includes the Bayuti Wakala plans. The £50 minimum and the target rates (4%, 5.5% and 7% a year) match our site. For fees it tells readers to ask Bayuti because none are listed on our site, and it rates the risk as higher. Our FAQ says a fee applies after the Plus and Prime lock in but does not give its size, while Other Finance reports 1.5% a year in the investor terms. The text we could read names no Shariah certifier for us; that may sit in a part of the row that did not open.",
+      "action": "Ask SJ to settle the Wakala fee wording (same open point as the Other Finance review from 16 December) and publish the fee clearly on the Wakala page and FAQ. Then ask Anouar to send IFG the fee and the renewed certificate details, together with the CrowdtoLive® corrections already on the list."
+    },
+    {
+      "title": "A second public copy of the Bayuti website appears in search on a vercel.app address",
+      "source": "bayuti-web-live.vercel.app",
+      "date": "2026-12-21",
+      "url": "https://bayuti-web-live.vercel.app/",
+      "sentiment": "risk",
+      "summary": "A full copy of our homepage is open to the public on a Vercel hosting address and came up in a search for Bayuti news. It shows the Wakala and Amana Flex target rates, the risk warnings, our FCA number and the Shariah certificate number. Its sign up links go to the real app.bayuti.com and it names bayuti.com as the main address, so it looks like our own hosting address rather than a fake, but this is not confirmed. An odd address with our branding can look like a scam site, and any wording fix or certificate change has to reach it too.",
+      "action": "Ask the web team to confirm the address is ours. If it is, redirect it to bayuti.com or block public access and search indexing. If it is not ours, tell SJ at once and report it to Vercel for removal."
+    },
+    {
+      "title": "Bayuti SPV 4 Limited is no longer overdue at Companies House",
+      "source": "Companies House",
+      "date": "2026-12-21",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/16121341",
+      "sentiment": "positive",
+      "summary": "Change since the 19 and 20 December scans: the confirmation statement dated 4 December 2026 now shows as filed and the overdue warning is gone. The next one is due by 18 December 2027.",
+      "action": "Close the SPV 4 risk from 19 December. No further action on this company."
+    },
+    {
+      "title": "Wellfound and The Org still list CrowdtoLive® as a separate company with no mention of Bayuti",
+      "source": "Wellfound",
+      "date": "undated",
+      "url": "https://wellfound.com/company/crowdtolive/people",
+      "sentiment": "neutral",
+      "summary": "Two startup directories, not logged before, show old CrowdtoLive® profiles. Wellfound describes an early stage London fintech with 1 to 10 staff and links to the old crowdtolive.com website. The Org names Anouar as Founder and CEO of CrowdtoLive®. Neither gives returns, minimums or fees.",
+      "action": "Low priority. Update both when claiming the CB Insights and PitchBook profiles: add Bayuti, the current website and the current description."
+    }
+  ]
+}
