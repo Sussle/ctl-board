@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-21",
+  "kind": "mentions",
+  "note": "Morning scan. Searched Bayuti, CrowdtoLive®, Crowd to Live, Elite Capital and Management Services, ECMS, Amana, Wakala, Namyia and Taddart by Bayuti, store listings, Trustpilot, Companies House, news, podcasts, directories, scam checkers, forums and halal and fractional property conversations. Four older mentions we had not logged before; nothing published since yesterday was found. Three need action, none is an emergency: a two star Trustpilot review from March, an Islamic Finance Guru article with an old 5% yield for CrowdtoLive®, and an out of date CB Insights profile. The deadline that matters most is already open: the main Bayuti Shariah certificate was last seen ending on 23 December, two days from now. The certifier register and the Bayuti SPV 4 page on Companies House could not be opened this run, so whether either has been fixed is not confirmed. The Companies House copy we could read for Elite Capital and Management Services is from 11 October and shows accounts to 31 January 2026 due by 31 October 2026; check they were filed. Trustpilot is unchanged (4.5 from 63 reviews, newest 16 December, the one star review from October still shows no reply). Google Play shows the 7 December update with £50; the UK App Store copy we can read is still version 9.3 from a 3 December stored copy. The old crowdtolive.com pages we tried redirect to the Bayuti site. A Finextra blog from June 2025 that CB Insights says names CrowdtoLive®, and a ZoomInfo profile, could not be opened. No new news, Reddit, forum or social posts naming us showed up.",
+  "items": [
+    {
+      "title": "Two star Trustpilot review from March: shares still pending after three months and a missed call",
+      "source": "Trustpilot",
+      "date": "2026-03-13",
+      "url": "https://dk.trustpilot.com/review/bayuti.com",
+      "sentiment": "risk",
+      "summary": "Not new, but not logged before. A customer liked the concept but rated the service poorly, saying shares from an investment made about three months earlier were still pending and a booked call did not happen, with no apology. Trustpilot shows that the company replied, but the reply text was not readable. Seen in a stored copy of the page from September.",
+      "action": "Ask customer support to confirm the shares were issued and the customer was contacted. If it is resolved, add a short update to the public reply. If it is not, pass it to SJ as a possible complaint."
+    },
+    {
+      "title": "Islamic Finance Guru mortgage alternatives article gives CrowdtoLive® around 5% yields a year",
+      "source": "Islamic Finance Guru",
+      "date": "2025-05-20",
+      "url": "https://www.islamicfinanceguru.com/articles/6-real-alternatives-to-a-mortgage-ifg",
+      "sentiment": "risk",
+      "summary": "A separate article from the IFG review flagged on 18 December, first published in May 2022 and last updated in May 2025. It calls CrowdtoLive® an FCA regulated property crowdfunding platform with a 5% starting share for buyers and yields of around 5% a year, and says it is very early in its journey. It does not mention Bayuti.",
+      "action": "Add this article to the same Islamic Finance Guru correction request: remove the yield figure, say CrowdtoLive® is now part of Bayuti, and have SJ approve the regulation wording."
+    },
+    {
+      "title": "CB Insights profile for CrowdtoLive® is unclaimed and out of date",
+      "source": "CB Insights",
+      "date": "2026-10",
+      "url": "https://www.cbinsights.com/company/crowdtolive",
+      "sentiment": "risk",
+      "summary": "The profile, read in a stored copy from October, describes a property crowdfunding and equity financing company, gives a Fulham High Street address and the old crowdtolive.com website, and does not mention Bayuti in the text we could read. It ranks high in searches for CrowdtoLive®. No returns or minimums are given.",
+      "action": "Low priority. Claim the profile and update the name, address, website and description, at the same time as the PitchBook profile flagged on 16 December."
+    },
+    {
+      "title": "The Muslim Pound podcast episode with Anouar on halal property investing from £50",
+      "source": "The Muslim Pound, Apple Podcasts",
+      "date": "2025-07-25",
+      "url": "https://podcasts.apple.com/hr/podcast/the-muslim-pound/id1664140048",
+      "sentiment": "positive",
+      "summary": "An episode from July 2025, not logged before, interviews Anouar as founder of Bayuti and CrowdtoLive® about starting halal property investing with £50, with a chapter on how Bayuti approaches property liquidity. The £50 figure matches the current offer. The audio was not checked.",
+      "action": "Add it to the press page once SJ has listened for any return or liquidity claims. The show notes write the product as Crowd to Live, so ask the host to correct it to CrowdtoLive®."
+    }
+  ]
+}
