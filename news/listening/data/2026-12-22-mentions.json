@@ -1,0 +1,25 @@
+{
+ "date": "2026-12-22",
+ "kind": "mentions",
+ "note": "Morning scan. Searched Bayuti, CrowdtoLive®, Crowd to Live, Elite Capital and Management Services, ECMS, Amana, Wakala, Namyia and Taddart by Bayuti, store listings, Trustpilot, the certifier register, news, directories, events, forums and halal and fractional property conversations. Two items not logged before, one needs action: an older Halal Options post comparing CrowdtoLive® with StrideUp that calls us the pricier option, says service varies and describes our regulation status. Still open and most urgent: the certifier register shows the main Bayuti certificate ending tomorrow, 23 December, and Bayuti Home as expired with review pending. Trustpilot is unchanged (4.5 from 63 reviews, newest 16 December, the one star review from October still shows no reply). The YouTube guide on Bayuti could not be read (the fetch service hit its limit for YouTube). No new news, Reddit, forum or social posts naming us showed up. Namyia, Taddart, Amana, Wakala and Elite Capital searches otherwise return unrelated companies.",
+ "items": [
+  {
+   "title": "Halal Options post compares CrowdtoLive® with StrideUp: calls us more expensive, says service varies and that we are not FCA regulated",
+   "source": "Halal Options (broker blog)",
+   "date": "2022-04-15",
+   "url": "https://halaloptions.com/post/681596815421964289/do-you-have-any-experience-of-property-financed",
+   "sentiment": "risk",
+   "summary": "Not new, but not logged before, and it ranks in searches for CrowdtoLive® halal property. A reader asks a broker how CrowdtoLive® and StrideUp differ. The answer describes CrowdtoLive® as pure co ownership where you pay rent and buy more shares when ready, says this means it is not treated as finance and is not regulated by the FCA, calls it the more expensive of the two, and says service levels vary with StrideUp being more responsive. No figures are given. It does not mention Bayuti, and the broker sells these plans, so it has a commercial interest.",
+   "action": "Ask Anouar, then SJ, whether the regulation description is still accurate for how CrowdtoLive® works today. Then contact Halal Options (who also host the old CrowdtoLive® help page flagged on 17 December) and ask them to add a dated note pointing to the current Bayuti page, and to correct the regulation wording if it is out of date. Do not respond publicly to the cost or service remarks."
+  },
+  {
+   "title": "Niya Summit 2026 site lists Anouar as a speaker for Bayuti under Halal Fintech",
+   "source": "Niya Summit",
+   "date": "2026-08-29",
+   "url": "https://niyasummit.com/",
+   "sentiment": "neutral",
+   "summary": "The summit site for the global Muslim economy startup event, held on 29 August 2026 in Mountain View, California, still lists Anouar as Founder of Bayuti in the morning sessions under Halal Fintech. It does not mention CrowdtoLive® and gives no product details or figures.",
+   "action": "No fix needed. Could be used as a credibility line in the press or about page if Anouar spoke there; check with Anouar first."
+  }
+ ]
+}
