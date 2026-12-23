@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-23",
+ "kind": "mentions",
+ "note": "Morning scan. Searched Bayuti, CrowdtoLive®, Crowd to Live, Elite Capital and Management Services, ECMS, Amana, Wakala, Namyia and Taddart by Bayuti, store listings, Trustpilot, the certifier register, news, scam checkers, forums and halal and fractional property conversations. One new item: an AppBrain mirror of the iPhone app listing, carrying current copy. Still open and most urgent: today, 23 December, is the end date of the main Bayuti Shariah certificate on the certifier register (the latest copy, from last night, still shows it active with no renewal listed), and Bayuti Home still shows expired with review pending. Google Play is unchanged (updated 7 December, about 4 from 28 reviews, recent reviews still have no reply). Trustpilot could only be read from an older stored copy. No new news, Reddit, forum or social posts naming us showed up. Namyia, Taddart, Amana, Wakala and Elite Capital searches otherwise return unrelated companies or pages already logged.",
+ "items": [
+  {
+   "title": "AppBrain mirrors the Bayuti iPhone app listing with current copy",
+   "source": "AppBrain (app directory)",
+   "date": "2026-12-08",
+   "url": "https://www.appbrain.com/appstore/bayuti-own-or-invest-in-homes/ios-6739215991",
+   "sentiment": "neutral",
+   "summary": "A third party app directory page that ranks in searches for Bayuti halal property. It copies the App Store listing at version 9.4, updated 8 December: home buying from a 5% deposit in England, investing from £50, capital at risk, returns not guaranteed, the full high risk warning, the FCA authorisation wording for Elite Capital and Management Services Limited and the Shariah certification line. It shows no ratings or reviews, but prints the version number 9.4 large at the top, where a reader could mistake it for a score.",
+   "action": "No fix needed; the copy matches the live listing. If the Shariah certificate wording changes after today's renewal date, check this mirror picks up the new listing text."
+  }
+ ]
+}
