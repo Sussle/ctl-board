@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-24",
+ "kind": "mentions",
+ "note": "Morning scan. Searched Bayuti, CrowdtoLive®, Crowd to Live, Elite Capital and Management Services, ECMS, Amana, Wakala, Namyia and Taddart by Bayuti, store listings, Trustpilot, news, scam checkers, forums and halal and fractional property conversations. One new item, no risks: the Google Play listing was updated on 23 December with current copy. The readable Trustpilot copy is still an older snapshot (no new reviews visible), and no new news, forum or Reddit results named us.",
+ "items": [
+  {
+   "title": "Google Play listing updated on 23 December, still from £50 with the full risk warning",
+   "source": "Google Play",
+   "date": "2026-12-23",
+   "url": "https://play.google.com/store/apps/details?id=com.workable.bayuti&hl=en",
+   "sentiment": "neutral",
+   "summary": "The main English Google Play page shows a 23 December update. The description says invest in homes from £50, names our FCA authorisation and carries the full capital at risk warning with a link to the risk warning page. It shows 10K+ downloads and a rating of about 4 stars, with the header saying 28 reviews and the reviews section saying 26. The newest written review, from October, praises the app as an easy halal alternative to a mortgage.",
+   "action": "No fix needed. Optional: reply to the October review with a short thank you, and keep an eye on the App Store UK page, which still showed version 9.3 in the last readable copy."
+  }
+ ]
+}
