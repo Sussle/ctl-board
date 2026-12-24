@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-24",
+ "kind": "mentions",
+ "note": "Evening scan. Searched Bayuti, CrowdtoLive®, Crowd to Live, Elite Capital and Management Services, ECMS, Amana, Wakala, Namyia and Taddart by Bayuti, store listings, Trustpilot, the certifier register, news, scam checkers, forums and halal and fractional property conversations. One changed item: the main Bayuti Shariah certificate has now passed its 23 December end date and the certifier register (copy read today, 24 December) still shows no renewal. Everything else is unchanged: the App Store UK copy still shows version 9.3, Trustpilot could only be read from an older stored copy with no new reviews, and no new news, Reddit, forum or social posts naming us showed up. Other results were unrelated companies with similar names.",
+ "items": [
+  {
+   "title": "Main Bayuti Shariah certificate has passed its end date with no renewal shown on the register",
+   "source": "Islamic Finance Advisory register",
+   "date": "2026-12-24",
+   "url": "https://ifadvisory.org/certification/register/bayuti",
+   "sentiment": "risk",
+   "summary": "The certifier's public register, read today, still lists the Bayuti certificate (2578875-01) with an end date of 23 December 2026 and shows no renewed certificate or new number. Bayuti Home still shows expired with review pending. Anyone checking our Shariah certified claim against the register from today will see a certificate whose term has ended, while our site, app listings and directory profiles still point to it.",
+   "action": "Today: ask SJ to confirm with Islamic Finance Advisory whether the renewal has been issued and to get the register updated with the new certificate number. Until the register shows a current certificate, pause new posts and ads that say Shariah certified, and once renewed, update the footer, FAQ, app listings and send the new number to halalinvesting.eu and Other Finance."
+  }
+ ]
+}
