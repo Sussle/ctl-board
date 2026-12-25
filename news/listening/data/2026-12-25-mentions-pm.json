@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-25",
+ "kind": "mentions",
+ "note": "Evening scan. Searched Bayuti, CrowdtoLive®, Crowd to Live, Elite Capital and Management Services, ECMS, Amana, Wakala, Namyia and Taddart by Bayuti, the App Store and Google Play listings, Trustpilot, the certifier register, news, forums and halal and fractional property conversations. One new item: an old Islamic Finance Guru forum thread on Crowd to Live, not logged before, says the product has no Shariah board. Still standing: the certifier register (copy read 25 December) shows the main Bayuti certificate expired on 23 December with no renewal and Bayuti Home still under review, so yesterday's risk and its action stay open until SJ confirms the renewal. Unchanged: Google Play still dated 23 December with from £50 and the risk warning, the App Store UK copy still shows version 9.3, and Trustpilot could only be read from an older stored copy. A CoStar piece on Islamic capital in UK property and two halal comparison sites (Mana Credit, Halal Invest Guide) do not name us. No new news, Reddit or social posts named us; other results were unrelated companies with similar names.",
+ "items": [
+  {
+   "title": "Old Islamic Finance Guru forum thread says Crowd to Live has no Shariah board",
+   "source": "Islamic Finance Guru forum",
+   "date": "2021-07-14",
+   "url": "https://forum.islamicfinanceguru.com/t/crowd-to-live-house-finance/5263",
+   "sentiment": "risk",
+   "summary": "A 2021 thread, still public and now showing in searches for Crowd to Live, describes the old model (a 10k deposit, renting shares, being asked to buy more shares every three months, rent rising by CPI plus 0.5%) and asks if it is halal. The only reply says the product has no Shariah board or adviser, so its compliance cannot be judged. That is out of date about CrowdtoLive® today and does not say it is now part of Bayuti, and it could feed doubt while our main certificate renewal is not yet showing on the register.",
+   "action": "Low priority, after the certificate renewal shows on the register: ask SJ whether to request that Islamic Finance Guru moderators add a note or let an official Bayuti account post one factual update on current Shariah certification (with the new certificate number) and that CrowdtoLive® is now a Bayuti product. Add it to the same batch as the IFG review and comparison fixes."
+  }
+ ]
+}
