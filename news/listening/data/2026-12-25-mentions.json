@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-25",
+ "kind": "mentions",
+ "note": "Morning scan. Searched Bayuti, CrowdtoLive®, Crowd to Live, Elite Capital and Management Services, ECMS, Amana, Wakala, Namyia and Taddart by Bayuti, store listings, Trustpilot, news, forums and halal and fractional property conversations. One new item, no new risks: a London company list ranks Bayuti and CrowdtoLive® as two separate fractional property platforms. Unchanged: Trustpilot still shows 4.5 from 63 reviews with the 16 December review newest, the App Store UK copy still shows version 9.3, and the Islamic Finance Guru comparison still says Wakala fees are not listed. The certifier register could not be read this run, so yesterday's risk on the main Shariah certificate end date still stands until SJ confirms the renewal. No new news, Reddit, forum or social posts named us; other results were unrelated companies with similar names.",
+ "items": [
+  {
+   "title": "Revenuebase list of London fractional property platforms shows Bayuti and CrowdtoLive® as two separate companies",
+   "source": "Revenuebase",
+   "date": "2026-11-05",
+   "url": "https://revenuebase.ai/companies/fractional-real-estate-investment-platforms/united-kingdom/london",
+   "sentiment": "neutral",
+   "summary": "A sales data site ranks the top fractional property platforms in London. Bayuti sits at number 8 with a generic line about making property investment simple, and CrowdtoLive® sits at number 11 as its own company with an older debt free future line and a different staff size. No minimums, returns or funding figures are given, so nothing about our products is wrong, but the two entries do not show that CrowdtoLive® is now part of Bayuti.",
+   "action": "Low priority: if the site offers a claim or correction form, ask for the CrowdtoLive® entry to say it is a Bayuti product, in the same batch as the Wellfound and CB Insights fixes."
+  }
+ ]
+}
