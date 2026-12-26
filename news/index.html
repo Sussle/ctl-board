@@ -47,14 +47,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 </style>
 <header class="band top"><div class="wrap hdr">
   <div class="topacts"><button type="button" id="addpost">+ Add a post</button><button type="button" id="hsexport" class="sec">Schedule in HubSpot</button><button type="button" id="openstudio" class="sec">Open edit studio</button></div>
-  <nav class="tabs" aria-label="Boards"><a href="./" aria-current="page">Today: Fri 25 Dec</a><a href="archive/2026-12-24/">Previous: Thu 24 Dec</a><a href="christmas.html">Christmas week</a><a href="listening/">Listening</a><a href="linkedin/">LinkedIn library</a></nav>
+  <nav class="tabs" aria-label="Boards"><a href="./" aria-current="page">Today: Sat 26 Dec</a><a href="archive/2026-12-25/">Previous: Fri 25 Dec</a><a href="christmas.html">Christmas week</a><a href="listening/">Listening</a><a href="linkedin/">LinkedIn library</a></nav>
   <h1>Today's news board: 12 posts, two accounts, one cycle</h1>
-  <p class="sub">Christmas Day. No hard sell: 2 gentle posts per channel about home, family and the year ahead.</p>
+  <p class="sub">Boxing Day sales start, and so does the borrowing. Average household debt is £67,802 and new mortgages cost about 4.7%. 2 posts per channel.</p>
   <div class="meta">
-    <span class="pill">Cycle <b>Fri 25 Dec 12:00</b> to <b>Sat 26 Dec 11:59</b></span>
+    <span class="pill">Cycle <b>Sat 26 Dec 12:00</b> to <b>Sun 27 Dec 11:59</b></span>
     <span class="pill">Christmas week: 2 posts each on LinkedIn, Facebook and Instagram, for Bayuti and CrowdtoLive®</span>
     <button class="pill" id="whoami" style="cursor:pointer;color:#fff"></button>
-    <a class="pill" href="img/x/2026-12-25/all_visuals.zip" download="Bayuti_visuals_2026-12-25.zip" style="color:#fff;text-decoration:none">Download all visuals</a>
+    <a class="pill" href="img/x/2026-12-26/all_visuals.zip" download="Bayuti_visuals_2026-12-26.zip" style="color:#fff;text-decoration:none">Download all visuals</a>
     <span class="pill" id="prog">0 of 20 posted</span>
   </div>
   <div class="tl" aria-label="Posting timeline">
@@ -74,7 +74,7 @@ h2{font-size:clamp(24px,3vw,32px);font-weight:800}
 .note{color:var(--mute);font-size:14px;margin:6px 0 0;max-width:80ch}
 </style>
 <section class="band"><div class="wrap">
-  <h2>The story: Wherever home is today</h2>
+  <h2>The story: Sales season is debt season</h2>
   <p class="note">Prepared on 18 December 2026 so Anouar and SJ can approve the whole Christmas week in advance. Figures were checked on 17 and 18 December; if big news breaks before this day, recheck the figures on the cards it touches.</p>
   <div class="hooks" id="hooks"></div>
 </div></section>
@@ -185,50 +185,50 @@ const br=p=>(C[p.ch]||C.ctl)[3];
 const acct=p=>`<div class="acct" style="--bc:${BR[br(p)][1]}">Post on <b>${BR[br(p)][0]}</b> ${(C[p.ch]||C.ctl)[0]}</div>`;
 const fit=p=>f==='all'||f===br(p)||p.ch===f;
 const S={bank:['MoneyWeek, Bank of England decision, 17 Dec','https://moneyweek.com/economy/news/live/bank-of-england-interest-rates'],wm:['Moneyfacts via What Mortgage, 17 Dec','https://www.whatmortgage.co.uk/home-buying/news-home-buying/interest-rates-held-at-4-advice-for-mortgage-borrowers/'],ofg:['Ofgem energy price cap, 25 Nov','https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027'],ukf:['UK Finance mortgage forecast, 14 Dec','https://www.ukfinance.org.uk/news-and-insight/press-release/uk-finance-predicts-two-speed-mortgage-market-continue-in-2027'],sav:['Savills, family support for first time buyers, 8 Jun','https://www.savills.co.uk/insight-and-opinion/savills-news/391499/first-time-buyers-receive-%C2%A311.0-billion-in-financial-support-from-families'],tpo:['The Private Office survey via Financial Reporter, 10 Aug','https://www.financialreporter.co.uk/80-say-homeownership-is-becoming-increasingly-dependent-on-family-wealth.html'],nw:['Nationwide House Price Index, November','https://www.nationwide.co.uk/media/hpi/reports/annual-house-price-growth-stalls-in-november'],boe:['Bank of England figures via Mortgage Solutions, 30 Nov','https://www.mortgagesolutions.co.uk/mortgage-news/2026/11/30/mortgage-approvals-rise-in-october-but-gross-lending-takes-a-hit-boe/'],ons:['ONS private rents via Mortgage Solutions, 16 Dec','https://www.mortgagesolutions.co.uk/buy-to-let-mortgages/2026/12/16/uk-rental-growth-softens-to-3-6-in-november/'],bar:['Barclays via Mortgage Professional Adviser, 26 Nov','https://www.mpamag.com/uk/mortgage-types/first-time-buyer/first-time-buyers-skip-starter-flats-as-gen-z-eyes-forever-home/598942'],lc:['L&C Mortgages and ONS via Mortgage Solutions, 24 Nov','https://www.mortgagesolutions.co.uk/mortgage-news/2026/11/24/housing-costs-keep-young-adults-living-with-parents-longer-than-planned/'],gov:['GOV.UK, Your First Home','https://www.gov.uk/government/publications/your-first-home/your-first-home'],mc:["The Money Charity, July 2026", "https://themoneycharity.org.uk/wp-content/uploads/2026/07/July-2026-Money-Statistics.pdf"],mc2:["OBR forecast via The Money Charity, March 2026", "https://themoneycharity.org.uk/media/March-2026-Money-Statistics.pdf"]};
-const H=[["0.0%", "Annual house price growth in November, the weakest since January 2024. Average price £273,104.", "nw"], ["63%", "Of 20 to 24 year olds live with their parents.", "lc"]];
+const H=[["£67,802", "Average debt per UK household, mortgages included (May 2026). Forecast: £93,537 by 2031.", "mc"], ["4.7%", "Average rate on newly drawn mortgages in October, up from 4.63%.", "boe"], ["7.34%", "Typical standard variable rate. A 2 year fix could save about £219 a month on a typical mortgage.", "wm"]];
 const T=(k,b,l,f,c='',m='',img='')=>({k,b,l,f,c:img?c+' ph':c,m,img});
 const P=[
-{id:"li1",ch:"li",d:"Fri",t:"12:15",h:"Wherever home is today",fmt:"Text post with one image",p:0,src:[],
-c:"Wherever home is for you today, a flat, a family house, a spare room, we hope it is full of good people.\n\nHomes are about the people inside them. That is why we do what we do.\n\nRest well.\n\n#Home #Community",
-tiles:[T("Today","Home is <u>people</u>.","Wherever you are today.","Bayuti","","m","1216_li4.jpg")]},
-{id:"li2",ch:"li",d:"Fri",t:"18:30",h:"One wish for 2027",fmt:"Text post with one image",p:0,src:[],
-c:"If you could make one wish for housing in 2027, what would it be?\n\nOurs: that owning a home stops depending on who your parents are, and starts depending on who stands with you.\n\nShare yours below.\n\n#UKHousing #2027 #OwnTogether",
-tiles:[T("One wish","Ownership that does not depend on <u>luck</u>.","Share your wish for 2027.","A home you own, without owing anyone.","l","m","1214_ctl1.jpg")]},
-{id:"fb1",ch:"fb",d:"Fri",t:"13:00",h:"Happy holidays from Bayuti",fmt:"Text post with image",p:0,src:[],
-c:"Happy holidays from everyone at Bayuti.\n\nToday is for family, food and rest. The numbers can wait until next week.",
-tiles:[T("From all of us","Rest. Eat. <u>Laugh</u>.","The numbers can wait.","Bayuti","g","m","1216_li4.jpg")]},
-{id:"fb2",ch:"fb",d:"Fri",t:"19:30",h:"Your best home memory",fmt:"Text post with image",p:0,src:[],
-c:"Tell us your best memory of home. The kitchen that always smelled of something good, the garden, the street you grew up on.\n\nWe would love to read them.",
-tiles:[T("Tell us","Your best home <u>memory</u>?","Share it below.","We are here for you.","","m","1218_ctl4.jpg")]},
-{id:"ig1",ch:"ig",d:"Fri",t:"12:30",h:"Home is",fmt:"Carousel, 4 slides, 4:5",p:0,src:[],
-c:"Home is... Swipe.\n\nThe table everyone squeezes round.\nThe door you do not knock on.\nThe people who wait up.\n\nWherever home is today, we hope it is warm.\n\n#Home #Family",
-tiles:[T("Home is","The table everyone <u>squeezes</u> round.","","1 of 4","","m","1216_li4.jpg"),T("Home is","The door you do not knock on.","","2 of 4","l","m",""),T("Home is","The people who wait up.","","3 of 4","","m",""),T("From Bayuti","Wherever home is today, we hope it is warm.","","4 of 4","g","m","")]},
-{id:"ig2",ch:"ig",d:"Fri",t:"20:00",h:"Stories: your view right now",fmt:"3 stories, 9:16, with stickers",p:0,src:[],
-c:"Story 1, question sticker: \"Show us your view right now\" (reshare with permission only)\nStory 2, poll: \"Christmas pudding or second helpings?\" Pudding / Seconds\nStory 3: \"Rest well. Back next week.\" ",
-tiles:[T("Ask us","Show us your view right <u>now</u>","Answer in the box.","1 of 3","s","m","1216_ig2.jpg"),T("Poll","Pudding or seconds?","Pudding  /  Seconds","2 of 3","s l","m",""),T("From Bayuti","Rest well.","Back next week.","3 of 3","s g","m","")]},
-{id:"cli1",ch:"cli",d:"Fri",t:"12:45",h:"Season’s greetings from CrowdtoLive®",fmt:"Text post with one image",p:0,src:[],
-c:"Season's greetings from the CrowdtoLive® team.\n\nTo everyone working towards a home of their own: next year is closer than it feels.\n\n#CrowdtoLive #Home",
-tiles:[T("CrowdtoLive®","Next year is <u>closer</u> than it feels.","Season's greetings.","CrowdtoLive®","","m","1214_ctl4.jpg")]},
-{id:"cli2",ch:"cli",d:"Fri",t:"18:00",h:"Who is around your table?",fmt:"Text post with one image",p:0,src:[],
-c:"Who is around your table today?\n\nThe people at that table are the reason most of us want a home of our own. We are building CrowdtoLive® for them too.\n\n#CrowdtoLive #Family",
-tiles:[T("CrowdtoLive®","Who is around your <u>table</u>?","The reason we want a home.","CrowdtoLive®","l","m","1218_fb3.jpg")]},
-{id:"cfb1",ch:"cfb",d:"Fri",t:"13:30",h:"Warm wishes from CrowdtoLive®",fmt:"Text post with image",p:0,src:[],
-c:"Warm wishes from all of us at CrowdtoLive®. Enjoy the day, and the people in it.",
-tiles:[T("CrowdtoLive®","Enjoy the <u>day</u>.","And the people in it.","CrowdtoLive®","g","m","1216_fb3.jpg")]},
-{id:"cfb2",ch:"cfb",d:"Fri",t:"20:30",h:"Where will you be next Christmas?",fmt:"Text post with image",p:0,src:[],
-c:"Where do you hope to spend next Christmas? Your own place? A bigger kitchen? A garden for the kids?\n\nTell us below. In the new year, we will help you work out how to get there.",
-tiles:[T("CrowdtoLive®","Next Christmas, <u>where</u>?","Your own place? A garden?","Tell us below.","","m","1217_ig1.jpg")]},
-{id:"ctl1",ch:"cig",d:"Fri",t:"14:00",h:"Chapter 1: Next year's table",fmt:"Carousel",p:0,src:[],
-c:"Chapter 1: Next year's table.\n\nClose your eyes. Next Christmas. The table is yours. So is the kitchen, the window, the front door.\n\nChapter 2 tonight.\n\n#CrowdtoLive #Home",
-tiles:[T("CrowdtoLive® story","Chapter 1: Next year's table","The table is yours. So is the door.","Chapter 2 tonight","","m","1216_li4.jpg")]},
-{id:"ctl2",ch:"cig",d:"Fri",t:"19:00",h:"Chapter 2: It starts with one step",fmt:"Carousel",p:0,src:[],
-c:"Chapter 2: It starts with one step.\n\nNo pressure today. When you are ready, the first step is your Bayuti Score.\n\nA home you own, without owing anyone.\n\n#CrowdtoLive",
-tiles:[T("CrowdtoLive® story","Chapter 2: One step, when you are <u>ready</u>","Your Bayuti Score.","A home you own, without owing anyone.","g","m","1214_ctl3.jpg")]}
+{id:"li1",ch:"li",d:"Sat",t:"12:15",h:"The sale that costs you more",fmt:"Text post with one image",p:0,src:["mc", "mc2"],
+c:"Boxing Day: the sales start, and so does the borrowing.\n\nThe average UK household already owes £67,802, mortgages included (The Money Charity). The forecast for 2031 is £93,537.\n\nThe system is not broken. It is working exactly as designed: you owe, someone else earns.\n\nBayuti is building the opposite. Own together. Owe no one.\n\nWhat is the one purchase you are glad you did not put on credit this year?\n\n#HouseholdDebt #BoxingDay #WealthGap",
+tiles:[T("The Money Charity","<u>£67,802</u> owed","Average UK household. £93,537 forecast by 2031.","A home you own, without owing anyone.","","m","1216_ig1.jpg")]},
+{id:"li2",ch:"li",d:"Sat",t:"18:30",h:"4.7% is the price of a home today",fmt:"Text post with one image",p:0,src:["boe"],
+c:"The average rate on new mortgages was 4.7% in October (Bank of England).\n\nOn a typical home, that is tens of thousands paid in interest over the life of a loan.\n\nInterest is the most expensive thing in most people's lives, and the least visible.\n\nWhat would you do with that money if it went into your home instead?\n\n#Mortgages #InterestRates #IslamicFinance",
+tiles:[T("Bank of England","<u>4.7%</u>","Average rate on new mortgages, October.","A home you own, without owing anyone.","l","m","1217_li1.jpg")]},
+{id:"fb1",ch:"fb",d:"Sat",t:"13:00",h:"Shopping the sales? Protect your home plans",fmt:"Text post with checklist image",p:0,src:[],
+c:"Shopping the sales today? Three ways to protect your home plans:\n\n1. Avoid new credit cards and buy now pay later. Lenders and providers notice.\n2. Set a spending cap before you open the app.\n3. Put a little of what you saved on deals towards your deposit plan.\n\nWe are here for you. bayuti.com/download",
+tiles:[T("Sales day","Protect your home <u>plans</u>","No new credit. Set a cap. Pay yourself.","bayuti.com/download","","m","1216_ig1.jpg")]},
+{id:"fb2",ch:"fb",d:"Sat",t:"19:30",h:"Buy now pay later and your home",fmt:"Text post with image",p:0,src:[],
+c:"Quick one: buy now pay later can show up when you apply for home finance, and missed payments can hurt.\n\nIf a home is your goal for 2027, today is a good day to keep it simple.\n\nQuestions? Ask below, we are here for you.",
+tiles:[T("Quick one","Buy now, pay <u>later</u>?","It can follow you to your home application.","Ask us below.","g","m","1218_tt4.jpg")]},
+{id:"ig1",ch:"ig",d:"Sat",t:"12:30",h:"Sales season, debt season",fmt:"Carousel, 4 slides, 4:5",p:0,src:["mc", "boe"],
+c:"Sales season is debt season. Swipe.\n\n£67,802: average household debt.\n£93,537: the forecast for 2031.\n4.7%: average rate on new mortgages.\n\nThe best deal this week? Not owing. A home you own, without owing anyone.\n\n#BoxingDay #MoneyTips #HalalFinance",
+tiles:[T("Sales season","<u>£67,802</u>","Average household debt.","1 of 4","","","1216_ig1.jpg"),T("Forecast","£93,537","by 2031.","2 of 4","l","",""),T("Bank of England","4.7%","Average rate on new mortgages.","3 of 4","","",""),T("Best deal","Not owing.","Link in bio.","4 of 4","g","m","")]},
+{id:"ig2",ch:"ig",d:"Sat",t:"20:00",h:"Stories: sales or savings goal?",fmt:"4 stories, 9:16, with stickers",p:0,src:["mc"],
+c:"Story 1, poll: \"Boxing Day plans?\" Sales / Sofa\nStory 2, quiz: \"Average UK household debt?\" £17k / £42k / £67k (correct)\nStory 3, reveal: \"£67,802. The best deal is not owing.\"\nStory 4, link sticker: \"Get your Bayuti Score\" to bayuti.com/download",
+tiles:[T("Quick poll","Boxing Day <u>plans</u>?","Sales  /  Sofa","1 of 4","s","m","1218_ig2.jpg"),T("Quiz","Average household debt?","£17k  /  £42k  /  £67k","2 of 4","s l","m",""),T("The answer","£67,802","The best deal is not owing.","3 of 4","s","",""),T("Your move","A plan, not a loan.","Get your Bayuti Score.","4 of 4","s g","m","")]},
+{id:"cli1",ch:"cli",d:"Sat",t:"12:45",h:"The one thing you cannot buy in a sale",fmt:"Text post with one image",p:1,src:[],
+c:"There is one thing you will never find in a Boxing Day sale: a way into a home without a deposit you cannot reach.\n\nSo we built one.\n\nCrowdtoLive® by Bayuti: the home is bought jointly, part by you and part by investors. You live in it, pay rent only on the share you do not own yet, and buy more of it over time, aiming for full ownership. No interest. Shariah compliant.\n\nThe product you did not know you wanted. Now it exists.\n\n#CrowdtoLive #BoxingDay #FirstHome",
+tiles:[T("CrowdtoLive®","Not in any <u>sale</u>.","A way into a home, built for you.","A home you own, without owing anyone.","","m","1214_li1.jpg")]},
+{id:"cli2",ch:"cli",d:"Sat",t:"18:00",h:"Owning without interest: the questions",fmt:"Text post with one image",p:1,src:[],
+c:"The three questions we hear most about owning without interest:\n\nHow do I pay? Rent on the share of the home you do not own yet.\nHow do I own more? You buy more of it over time.\nWho else owns it? Investors who bought it jointly with you.\n\nWhat would you ask? Comment below and we will answer.\n\n#CrowdtoLive #IslamicFinance #HomeOwnership",
+tiles:[T("CrowdtoLive®","Owning without <u>interest</u>?","Rent on what you do not own. Buy more over time.","Ask us below.","l","m","1218_ctl3.jpg")]},
+{id:"cfb1",ch:"cfb",d:"Sat",t:"13:30",h:"Your deposit plan beats any discount",fmt:"Text post with image",p:0,src:[],
+c:"The best discount this week? Knowing exactly how close you are to your own home.\n\nYour Bayuti Score shows where you stand, from your real deposit, income and local prices, and gives you a monthly plan.\n\nWe are here for you. bayuti.com/download",
+tiles:[T("CrowdtoLive®","Better than any <u>discount</u>","Know how close you are.","bayuti.com/download","g","m","1214_ctl3.jpg")]},
+{id:"cfb2",ch:"cfb",d:"Sat",t:"20:30",h:"Holiday check in",fmt:"Text post with image",p:0,src:[],
+c:"How are you doing this week? Holidays can be lovely and also expensive and tiring.\n\nIf money is on your mind, you are not alone. Ask us anything about buying a home below, no judgement.",
+tiles:[T("CrowdtoLive®","How are you <u>doing</u>?","Ask us anything, no judgement.","We are here for you.","","m","1218_ig2.jpg")]},
+{id:"ctl1",ch:"cig",d:"Sat",t:"14:00",h:"Chapter 1: The receipt",fmt:"Carousel",p:0,src:[],
+c:"Chapter 1: The receipt.\n\nThe sales were good. The receipt was long. On the way home you pass a house with a sold sign and think: what would it take?\n\nChapter 2 tonight.\n\n#CrowdtoLive",
+tiles:[T("CrowdtoLive® story","Chapter 1: The receipt","A sold sign. What would it take?","Chapter 2 tonight","","m","li1.jpg")]},
+{id:"ctl2",ch:"cig",d:"Sat",t:"19:00",h:"Chapter 2: What it takes",fmt:"Carousel",p:1,src:[],
+c:"Chapter 2: What it takes.\n\nLess than you think, if you do it together.\n\nCrowdtoLive® by Bayuti: the home is bought jointly, part by you and part by investors. You live in it, pay rent only on the share you do not own yet, and buy more of it over time, aiming for full ownership. No interest. Shariah compliant.\n\nA home you own, without owing anyone.\n\n#CrowdtoLive #HalalHome",
+tiles:[T("CrowdtoLive® story","Chapter 2: Less than you <u>think</u>","Buy together. Own more over time.","A home you own, without owing anyone.","g","m","ctl4.jpg")]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const IMGDIR='img/';
 const VER=Date.now().toString(36).slice(0,6);
-const STORE='https://script.google.com/macros/s/AKfycbwp6Wj4OUJUKb7ujMp9NoaxSN4EpbG3rJcUoOoFMO3HmbmlRGQqlToFV0IIbyo3E9m7pg/exec',COL='newsboard',DAY='20261225',PREV_DAY='20261224',PREV_PATH='archive/2026-12-24/';
+const STORE='https://script.google.com/macros/s/AKfycbwp6Wj4OUJUKb7ujMp9NoaxSN4EpbG3rJcUoOoFMO3HmbmlRGQqlToFV0IIbyo3E9m7pg/exec',COL='newsboard',DAY='20261226',PREV_DAY='20261225',PREV_PATH='archive/2026-12-25/';
 window.__BOARD={P,DAY};
 let ST={posts:{}},ro=false,editing=null,loaded=false,pending=null;const drafts={};
 const me=()=>{try{return localStorage.getItem('ctl-me')||''}catch(e){return ''}};
@@ -243,7 +243,7 @@ function effTiles(p){const g=gs(p.id);if(!g.tile)return p.tiles||null;const t=g.
 function live(){const L=P.filter(p=>!gs(p.id).del).map(p=>Object.assign({},p,{tiles:effTiles(p),isNew:0}));Object.keys(ST.posts).forEach(id=>{const g=ST.posts[id];if(g&&g.custom&&!g.del){const q=Object.assign({id,p:0,src:[],c:'',tiles:null,fmt:'',isNew:1},g.custom);L.push(Object.assign(q,{tiles:effTiles(q)}))}});const di=d=>DAYS.indexOf(d);return L.sort((a,b)=>CH_ORDER.indexOf(a.ch)-CH_ORDER.indexOf(b.ch)||di(a.d)-di(b.d)||a.t.localeCompare(b.t))}
 const findPost=id=>live().find(p=>p.id===id)||P.find(p=>p.id===id);
 const deleted=()=>P.filter(p=>gs(p.id).del).concat(Object.keys(ST.posts).filter(id=>ST.posts[id].custom&&ST.posts[id].del).map(id=>Object.assign({id,p:0,src:[],tiles:null},ST.posts[id].custom)));
-const pos=(d,t)=>{const[h,m]=t.split(':').map(Number);let mins=h*60+m-720;if(d==='Sat')mins+=1440;return mins/1440*100};
+const pos=(d,t)=>{const[h,m]=t.split(':').map(Number);let mins=h*60+m-720;if(d==='Sun')mins+=1440;return mins/1440*100};
 const tile=(x,id,i)=>x.live||id[0]==='x'?`<span class="tlink">`+tileIn(x,id,i)+`</span>`:`<a class="tlink" href="${IMGDIR}${id}_${i+1}.png?v=${VER}" download="${id}_${i+1}.png" title="Download this image">`+tileIn(x,id,i)+`</a>`;
 const tileIn=(x,id,i)=>`<div class="tile ${x.c}" data-png="${id}_${i+1}"${x.up&&IMG[x.up]?` style="--ph:url(${IMG[x.up]})"`:x.img?` style="--ph:url(img/photos/${x.img})"`:''}><span class="bk"></span><div class="k">${esc(x.k)}</div><div class="bg ${x.m}">${esc(x.b).replace(/&lt;u&gt;(.*?)&lt;\/u&gt;/,"<u>$1</u>")}</div><div><div class="ln">${esc(x.l)}</div><div class="ft" style="margin-top:10px"><span>${esc(x.f)}</span></div></div></div>`;
 document.getElementById('hooks').innerHTML=H.map(h=>`<div class="hook"><b>${h[0]}</b><p>${esc(h[1])}</p><a href="${S[h[2]][1]}">${esc(S[h[2]][0])}</a></div>`).join('');
