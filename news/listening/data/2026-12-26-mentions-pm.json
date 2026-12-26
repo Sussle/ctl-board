@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-26",
+ "kind": "mentions",
+ "note": "Evening scan. Searched Bayuti, CrowdtoLive®, Crowd to Live, Elite Capital and Management Services, ECMS, Amana, Wakala, Namyia and Taddart by Bayuti, the App Store and Google Play listings, Trustpilot, the certifier register, Companies House, news, forums and halal and fractional property conversations. One new item: an old Seedrs interview with Anouar on CrowdtoLive®, not logged before, uses regulation wording we would not use today. Still open: the certifier register (copy read 26 December) still shows the main Bayuti certificate expired on 23 December with no renewal, and Bayuti Home still under review pending, so the 24 December risk and its action stay open until SJ confirms the renewal. Unchanged: the App Store UK copy we can read still shows version 9.3 with from £50 and the full risk warning; Trustpilot and Companies House could only be read from older stored copies, so whether the Elite Capital and Management Services accounts due by 31 October were filed is still not confirmed. A Musaffa guide to halal real estate, two Kandoo halal home finance guides and a SourceForge list of UK fractional platforms do not name us. No new news, Reddit, forum or social posts named us; other results were unrelated companies with similar names.",
+ "items": [
+  {
+   "title": "Old Seedrs interview says CrowdtoLive® is directly licensed by the FCA and the only equity finance marketplace",
+   "source": "Seedrs Insights",
+   "date": "undated (about 2022)",
+   "url": "https://www.seedrs.com/insights/?p=13777",
+   "sentiment": "risk",
+   "summary": "An interview with Anouar from the 2021 to 2022 raise, still public and showing in searches for CrowdtoLive®, describes the shared ownership model and quotes old Moneyfacts and Savills figures. It calls CrowdtoLive® directly licensed by the FCA and the only equity finance marketplace on the market. That regulation wording is loose and not how we describe our FCA status today, the uniqueness claim is out of date, and the piece does not say CrowdtoLive® is now part of Bayuti. No returns or minimums are stated.",
+   "action": "Low priority: ask SJ for the exact approved FCA status line, then ask Republic Europe (which now runs Seedrs) to add a short dated note or take the interview down, in the same batch as the Republic campaign page and Crowdfund Insider fixes. Do not repeat the licensed or only marketplace wording in any of our copy."
+  }
+ ]
+}
