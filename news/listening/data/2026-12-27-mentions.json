@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-27",
+ "kind": "mentions",
+ "note": "Morning scan. Searched Bayuti, CrowdtoLive®, Crowd to Live, Elite Capital and Management Services, ECMS, Amana, Wakala, Namyia and Taddart by Bayuti, the App Store and Google Play listings, Trustpilot, the certifier register, Companies House, directories, scam checkers, news, forums and halal and fractional property conversations. One small change, no new risks: the Google Play review count went up by one. Still open: the certifier register (copy read 26 December) still shows the main Bayuti certificate expired on 23 December with no renewal and Bayuti Home review pending, so the 24 December risk and its action stay open until SJ confirms the renewal. Unchanged: Islamic Finance Guru halal investments table (still says Wakala fees not listed), halalinvesting.eu and Other Finance profiles, App Store UK copy (version 9.3, from £50, full risk warning). Trustpilot and Companies House could only be read from older stored copies, so whether the Elite Capital and Management Services accounts due by 31 October were filed is still not confirmed. No new news, Reddit, forum or social posts named us; other results were unrelated companies with similar names.",
+ "items": [
+  {
+   "title": "Google Play listing now shows 29 reviews, one more than last logged",
+   "source": "Google Play",
+   "date": "2026-12-27",
+   "url": "https://play.google.com/store/apps/details?id=com.workable.bayuti&hl=en",
+   "sentiment": "neutral",
+   "summary": "The listing (updated 23 December) still says invest from £50, home buying from a 5% deposit, and carries the full risk warning. The rating is about 4 stars; the header now counts 29 reviews and the reviews section 27, up from 28 and 26. The new rating has no visible text yet; the newest written review shown is still from October and is positive about halal home buying.",
+   "action": "Check the Play Console for the new rating and reply if it has text, using the app review replies guidance. No copy change needed."
+  }
+ ]
+}
