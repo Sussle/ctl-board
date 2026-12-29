@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>What to send</title>
+<!-- DRAFT. Not approved for publication. Needs Anouar, then SJ. See README.md. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#000F96}a:hover{color:#00754A}
+a:focus-visible,button:focus-visible{outline:3px solid #00A569;outline-offset:3px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="view">
+<div style="background: #ffffff; color: #1A1A2E; font-family: Figtree, system-ui, sans-serif; font-size: 17px; line-height: 1.5">
+<header style="background: #000F96">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+<img src="img/bayuti-logo-white.png" alt="Bayuti" style="display: block; width: 96px; height: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 380px; font-weight: 500; font-size: 16px">
+<a href="index.html" style="color: #ffffff; text-decoration: none; padding: 10px 0">For brokers</a>
+<a href="calculator.html" style="color: #ffffff; text-decoration: none; padding: 10px 0">Calculator</a>
+<a href="what-to-send.html" aria-current="page" style="color: #2BE08F; text-decoration: none; padding: 10px 0">What to send</a>
+</div>
+<div style="display: flex; gap: 12px; font-weight: 600; font-size: 16px"><a href="portal.html" style="color: #ffffff; text-decoration: none; padding: 10px 16px">Log in</a><a href="register.html" style="background: #2BE08F; color: #000A66; text-decoration: none; padding: 10px 20px; border-radius: 8px">Register</a></div>
+</nav>
+</header>
+<main style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 10px"><h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15">What to send with your client</h1><p style="margin: 0; max-width: 640px">Pick how your client earns and we'll show only what we need. A complete pack means fewer questions later.</p></div>
+<div role="group" aria-label="How your client earns" style="display: flex; flex-wrap: wrap; gap: 10px"><sc-for list="{{ tabs }}" as="t"><button type="button" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}" style="font: inherit; font-weight: 600; min-height: 48px; padding: 10px 20px; border-radius: 8px; border: 2px solid #000F96; cursor: pointer; background: {{ t.bg }}; color: {{ t.fg }}">{{ t.label }}</button></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 24px">
+<section style="background: #000F96; color: #ffffff; border-radius: 14px; padding: 32px"><h2 style="margin: 0 0 14px; font-size: 24px">Proof of income</h2><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px"><sc-for list="{{ income }}" as="i"><li>{{ i.t }}</li></sc-for></ul></section>
+<section style="background: #F0F1FA; border-radius: 14px; padding: 32px"><h2 style="margin: 0 0 14px; font-size: 24px">Every client</h2><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px"><li>Passport or UK photo driving licence</li><li>Proof of address</li><li>Bank statements</li><li>Proof of where the home deposit comes from</li></ul></section>
+<section style="background: #F0F1FA; border-radius: 14px; padding: 32px"><h2 style="margin: 0 0 14px; font-size: 24px">When they find a home</h2><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px"><li>Link to the property listing</li><li>Estate agent's contact details</li><li>Their solicitor's quote and contact details</li></ul></section>
+</div>
+<section style="border-top: 6px solid #00A569; padding-top: 24px; display: flex; flex-direction: column; gap: 18px"><h2 style="margin: 0; font-size: 24px">Before you upload</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 20px 32px"><li><strong>Same name everywhere.</strong> It should match their ID, middle names too.</li><li><strong>Whole pages.</strong> All four corners and every page of a statement.</li><li><strong>Easy to read.</strong> No blur, glare or covered details.</li><li><strong>Client's own contacts.</strong> Their phone and email, not yours.</li></ul></section>
+<p style="margin: 0; font-size: 15px; color: #4B4B63">Draft list. Bayuti Operations to confirm how many months of each document we need.</p>
+</main>
+<footer style="background: #000A66; color: #ffffff; padding: 32px 24px; font-size: 14px"><div style="max-width: 1200px; margin: 0 auto">For FCA authorised intermediaries. Not for use with customers. CrowdtoLive® is a trading name of Bayuti. Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the FCA (FRN 822039).</div></footer>
+</div>
+</template>
+<script src="lib/react.production.min.js"></script>
+<script src="lib/react-dom.production.min.js"></script>
+<script src="lib/view.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'Employed' }; }
+  renderVals() {
+    const s = this.state, lists = {
+      'Employed': ['Recent payslips', 'Latest P60', 'Proof of regular bonus or overtime, if you want it counted'],
+      'Self employed': ['Two years of accounts', 'Tax calculations and tax year overviews for the same years', "Accountant's contact details"],
+      'Company director': ['Two years of company accounts', 'Personal tax calculations showing salary and dividends', 'Proof of the share of the company they own'],
+      'Two buyers': ['Proof of income for each buyer, by how each one earns', 'ID and proof of address for both', 'How they plan to split the home deposit']
+    };
+    return { tabs: Object.keys(lists).map((k) => ({ label: k, on: s.tab === k, bg: s.tab === k ? '#000F96' : '#ffffff', fg: s.tab === k ? '#ffffff' : '#000F96', pick: () => this.setState({ tab: k }) })), income: lists[s.tab].map((t) => ({ t })) };
+  }
+}
+mountView(Component, {});
+</script>
+</body>
+</html>

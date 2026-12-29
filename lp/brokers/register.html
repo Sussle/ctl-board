@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Broker registration</title>
+<!-- DRAFT. Not approved for publication. Needs Anouar, then SJ. See README.md. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#000F96}a:hover{color:#00754A}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #00A569;outline-offset:3px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="view">
+<div style="min-height: 900px; background: #000F96; color: #1A1A2E; font-family: Figtree, system-ui, sans-serif; font-size: 17px; line-height: 1.5">
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 64px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px"><img src="img/bayuti-logo-white.png" alt="Bayuti" style="display: block; width: 96px; height: 32px"><a href="index.html" style="color: #ffffff; padding: 10px 0">Back to brokers page</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<div style="flex: 1 1 340px; min-width: 0; color: #ffffff; display: flex; flex-direction: column; gap: 28px">
+<h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15">Register once, then send clients in minutes.</h1>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{ steps }}" as="s"><li style="display: flex; gap: 14px; align-items: center"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 3px; background: {{ s.fill }}; border: 2px solid #2BE08F; box-sizing: border-box; flex: none"></span><span style="font-weight: {{ s.weight }}">{{ s.label }}</span></li></sc-for>
+</ol>
+<p style="margin: 0">We check your firm on the FCA Register, then call you to help with your first referral.</p>
+<img src="img/broker.jpg" alt="Illustration of a confident broker in a blue suit, arms folded" style="display: block; width: 100%; height: 400px; object-fit: cover; object-position: center 12%; border-radius: 14px">
+</div>
+
+<div style="flex: 1 1 520px; min-width: 0; background: #ffffff; border-radius: 14px; padding: clamp(24px, 4vw, 44px); box-sizing: border-box">
+<sc-if value="{{ is1 }}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<h2 style="margin: 0; font-size: 26px">About you</h2>
+<sc-for list="{{ you }}" as="f"><div style="display: flex; flex-direction: column; gap: 8px"><label for="{{ f.id }}" style="font-weight: 600">{{ f.label }}</label><input id="{{ f.id }}" type="{{ f.kind }}" autocomplete="{{ f.auto }}" value="{{ f.val }}" onChange="{{ f.set }}" style="height: 50px; box-sizing: border-box; font: inherit; padding: 0 14px; border: 1px solid #8386A8; border-radius: 6px"></div></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ is2 }}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<h2 style="margin: 0; font-size: 26px">Your firm</h2>
+<sc-for list="{{ firm }}" as="f"><div style="display: flex; flex-direction: column; gap: 8px"><label for="{{ f.id }}" style="font-weight: 600">{{ f.label }}</label><input id="{{ f.id }}" type="{{ f.kind }}" autocomplete="{{ f.auto }}" value="{{ f.val }}" onChange="{{ f.set }}" style="height: 50px; box-sizing: border-box; font: inherit; padding: 0 14px; border: 1px solid #8386A8; border-radius: 6px"></div></sc-for>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 4px"><legend style="font-weight: 600; padding: 0; margin-bottom: 6px">Can your firm advise on home purchase plans?</legend>
+<sc-for list="{{ perms }}" as="p"><label style="display: flex; gap: 12px; align-items: center; min-height: 44px"><input type="radio" name="perm" checked="{{ p.on }}" onChange="{{ p.pick }}" style="width: 20px; height: 20px; accent-color: #00A569; margin: 0">{{ p.label }}</label></sc-for>
+</fieldset>
+</div>
+</sc-if>
+<sc-if value="{{ is3 }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 26px">Check and agree</h2>
+<div style="background: #F0F1FA; border-radius: 10px; padding: 18px 20px; overflow-wrap: anywhere"><strong>{{ name }}</strong><br>{{ firmName }}, FCA number {{ frn }}<br>{{ email }}</div>
+<sc-for list="{{ agrees }}" as="a"><label style="display: flex; gap: 12px; align-items: flex-start; min-height: 44px"><input type="checkbox" checked="{{ a.on }}" onChange="{{ a.flip }}" style="width: 22px; height: 22px; accent-color: #00A569; margin: 2px 0 0; flex: none"><span>{{ a.label }}</span></label></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ is4 }}">
+<div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
+<h2 style="margin: 0; font-size: 30px; line-height: 1.2">Thank you, {{ name }}</h2>
+<p style="margin: 0">We are checking {{ firmName }} on the FCA Register. Once that is done, we will email {{ email }} a link to set your password, and your Bayuti contact will call you.</p>
+<a href="portal.html" style="background: #000F96; color: #ffffff; font-weight: 600; text-decoration: none; padding: 15px 26px; border-radius: 8px">See the portal</a>
+</div>
+</sc-if>
+<sc-if value="{{ open }}">
+<div style="display: flex; flex-direction: column; gap: 14px; margin-top: 28px">
+<sc-if value="{{ err }}"><div role="alert" style="background: #FFE08A; color: #4A3500; padding: 12px 16px; border-radius: 8px; font-weight: 600">{{ err }}</div></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 14px"><button type="button" onClick="{{ next }}" style="background: #000F96; color: #ffffff; border: 0; font: inherit; font-weight: 600; padding: 14px 28px; border-radius: 8px; min-height: 52px; cursor: pointer">{{ nextText }}</button><sc-if value="{{ canBack }}"><button type="button" onClick="{{ back }}" style="background: #ffffff; color: #000F96; border: 2px solid #000F96; font: inherit; font-weight: 600; padding: 12px 24px; border-radius: 8px; min-height: 52px; cursor: pointer">Back</button></sc-if></div>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</div>
+</template>
+<script src="lib/react.production.min.js"></script>
+<script src="lib/react-dom.production.min.js"></script>
+<script src="lib/view.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 1, err: '', name: '', email: '', phone: '', firmName: '', frn: '', network: '', perm: '', a1: false, a2: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const f = (k, label, kind, auto) => ({ id: 'r-' + k, label, kind, auto, val: s[k], set: (e) => this.setState({ [k]: e.target.value, err: '' }) });
+    const check = () => {
+      if (s.step === 1) return !s.name.trim() ? 'Please add your name.' : !/^\S+@\S+\.\S+$/.test(s.email.trim()) ? 'Please add a valid work email.' : !s.phone.trim() ? 'Please add a phone number so we can call you.' : '';
+      if (s.step === 2) return !s.firmName.trim() ? 'Please add your firm name.' : !/^\d{6,7}$/.test(s.frn.trim()) ? 'Your FCA number has 6 or 7 digits.' : !s.perm ? 'Please choose one option about home purchase plans.' : '';
+      return s.a1 && s.a2 ? '' : 'Please tick both boxes to finish.';
+    };
+    return {
+      steps: ['About you', 'Your firm', 'Check and agree'].map((label, i) => ({ label, fill: s.step > i + 1 ? '#2BE08F' : 'transparent', weight: s.step === i + 1 ? 700 : 400 })),
+      you: [f('name', 'Full name', 'text', 'name'), f('email', 'Work email', 'email', 'email'), f('phone', 'Phone number', 'tel', 'tel')],
+      firm: [f('firmName', 'Firm name', 'text', 'organization'), f('frn', 'FCA firm reference number', 'text', 'off'), f('network', 'Network or club (optional)', 'text', 'off')],
+      perms: ['Yes, we can advise', 'No, we would introduce only', 'Not sure'].map((label) => ({ label, on: s.perm === label, pick: () => this.setState({ perm: label, err: '' }) })),
+      agrees: [{ label: 'I will only send client details with their consent.', on: s.a1, flip: () => this.setState({ a1: !s.a1, err: '' }) }, { label: 'I agree to the Bayuti broker terms and privacy notice.', on: s.a2, flip: () => this.setState({ a2: !s.a2, err: '' }) }],
+      name: s.name, email: s.email, firmName: s.firmName, frn: s.frn, err: s.err,
+      is1: s.step === 1, is2: s.step === 2, is3: s.step === 3, is4: s.step === 4, open: s.step < 4, canBack: s.step > 1,
+      nextText: s.step === 3 ? 'Send my registration' : 'Continue',
+      next: () => { const err = check(); this.setState(err ? { err } : { err: '', step: s.step + 1 }); }, back: () => this.setState({ step: s.step - 1, err: '' })
+    };
+  }
+}
+mountView(Component, {});
+</script>
+</body>
+</html>

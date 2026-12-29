@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Broker calculator</title>
+<!-- DRAFT. Not approved for publication. Needs Anouar, then SJ. See README.md. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#000F96}a:hover{color:#00754A}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #00A569;outline-offset:3px}
+input[type=range]{accent-color:#00A569}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="view">
+<div style="background: #F0F1FA; color: #1A1A2E; font-family: Figtree, system-ui, sans-serif; font-size: 17px; line-height: 1.5">
+<header style="background: #000F96">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+<img src="img/bayuti-logo-white.png" alt="Bayuti" style="display: block; width: 96px; height: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 380px; font-weight: 500; font-size: 16px">
+<a href="index.html" style="color: #ffffff; text-decoration: none; padding: 10px 0">For brokers</a>
+<a href="calculator.html" aria-current="page" style="color: #2BE08F; text-decoration: none; padding: 10px 0">Calculator</a>
+<a href="what-to-send.html" style="color: #ffffff; text-decoration: none; padding: 10px 0">What to send</a>
+</div>
+<div style="display: flex; gap: 12px; font-weight: 600; font-size: 16px">
+<a href="portal.html" style="color: #ffffff; text-decoration: none; padding: 10px 16px">Log in</a>
+<a href="register.html" style="background: #2BE08F; color: #000A66; text-decoration: none; padding: 10px 20px; border-radius: 8px">Register</a>
+</div>
+</nav>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 10px"><h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15">What could it look like for your client?</h1><p style="margin: 0; max-width: 640px">Enter their numbers to see the share they own on day one, the rent on the rest, and how their share can grow.</p></div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<form style="flex: 1 1 420px; min-width: 0; background: #ffffff; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 26px">
+<sc-for list="{{ fields }}" as="f">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px"><label for="{{ f.id }}" style="font-weight: 600">{{ f.label }}</label>
+<div style="display: flex; align-items: center; gap: 6px"><span>£</span><input id="{{ f.id }}" type="number" inputmode="numeric" min="{{ f.min }}" max="{{ f.max }}" step="{{ f.step }}" value="{{ f.raw }}" onChange="{{ f.type }}" onBlur="{{ f.settle }}" style="width: 124px; box-sizing: border-box; height: 44px; font: inherit; font-weight: 600; padding: 0 10px; border: 1px solid #8386A8; border-radius: 6px; color: #1A1A2E; background: #ffffff"></div></div>
+<input type="range" aria-label="{{ f.label }} slider" min="{{ f.min }}" max="{{ f.max }}" step="{{ f.step }}" value="{{ f.val }}" onChange="{{ f.slide }}" style="width: 100%; height: 28px; margin: 0">
+<div style="font-size: 15px; color: #4B4B63">{{ f.hint }}</div>
+</div>
+</sc-for>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="ptype" style="font-weight: 600">Type of home</label><select id="ptype" value="{{ ptype }}" onChange="{{ setType }}" style="height: 48px; font: inherit; padding: 0 10px; border: 1px solid #8386A8; border-radius: 6px; background: #ffffff; color: #1A1A2E"><option value="house">Freehold house</option><option value="lease">Leasehold house</option><option value="flat">Flat or maisonette</option><option value="offplan">Off plan new build</option><option value="shared">Shared ownership</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="where" style="font-weight: 600">Where is it?</label><select id="where" value="{{ where }}" onChange="{{ setWhere }}" style="height: 48px; font: inherit; padding: 0 10px; border: 1px solid #8386A8; border-radius: 6px; background: #ffffff; color: #1A1A2E"><option value="eng">England</option><option value="other">Scotland, Wales or NI</option></select></div>
+</div>
+</form>
+
+<section aria-live="polite" style="flex: 1 1 480px; min-width: 0; background: #000F96; color: #ffffff; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end">
+<div style="flex: 1 1 200px; min-width: 0"><div>Monthly rent to start</div><div style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 46px; line-height: 1.15; color: #2BE08F">{{ rent }}</div><div style="font-size: 15px">{{ incomeLine }}</div></div>
+<div style="flex: 0 1 190px" role="img" aria-label="{{ houseLabel }}">
+<svg viewBox="0 0 500 130" aria-hidden="true" style="display: block; width: 100%"><path d="M250 6 L496 124 H4 Z" fill="#2BE08F"></path><path d="M250 6 L496 124 H250 Z" fill="#00A569"></path></svg>
+<div style="margin: 0 7%; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; padding-top: 3px"><sc-for list="{{ bricks }}" as="b"><div style="height: 9px; border-radius: 1px; background: {{ b.c }}"></div></sc-for></div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 20px; border-top: 1px solid #4A5BE6; padding-top: 24px">
+<div><div style="font-size: 15px">Your client owns on day one</div><div style="font-size: 28px; font-weight: 700">{{ own }}</div></div>
+<div><div style="font-size: 15px">Investors put in</div><div style="font-size: 28px; font-weight: 700">{{ share }}</div></div>
+<div><div style="font-size: 15px">Your client owns after 5 years</div><div style="font-size: 28px; font-weight: 700">{{ own5 }}</div></div>
+<div><div style="font-size: 15px">Monthly rent after 5 years</div><div style="font-size: 28px; font-weight: 700">{{ rent5 }}</div></div>
+</div>
+<sc-if value="{{ fits }}"><div style="background: #2BE08F; color: #000A66; border-radius: 10px; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between"><strong style="flex: 1 1 200px">This looks like a home we can consider.</strong><a href="register.html" style="background: #000F96; color: #ffffff; font-weight: 600; text-decoration: none; padding: 12px 20px; border-radius: 8px">Refer this client</a></div></sc-if>
+<sc-if value="{{ noFit }}"><div style="background: #FFE08A; color: #4A3500; border-radius: 10px; padding: 18px 20px"><strong>We can't help with this home yet.</strong> {{ why }}</div></sc-if>
+<p style="margin: 0; font-size: 14px">Illustration only, not an offer. It uses rent of {{ rateText }} a year on the investors' share, a steady home value and shares bought every three months. Real rent is set for each home. Survey, legal and other buying costs are not included.</p>
+</section>
+</div>
+</main>
+<footer style="background: #000A66; color: #ffffff; padding: 32px 24px; font-size: 14px"><div style="max-width: 1200px; margin: 0 auto">For FCA authorised intermediaries. Not for use with customers. CrowdtoLive® is a trading name of Bayuti. Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the FCA (FRN 822039).</div></footer>
+</div>
+</template>
+<script src="lib/react.production.min.js"></script>
+<script src="lib/react-dom.production.min.js"></script>
+<script src="lib/view.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { price: 250000, dep: 25000, income: 62000, extra: 300, draft: {}, ptype: 'house', where: 'eng' };
+  }
+  renderVals() {
+    const s = this.state, rate = Number(this.props.rate ?? 8);
+    const gbp = (n) => '£' + Math.round(n).toLocaleString('en-GB');
+    const pct = (n) => (Math.round(n * 10) / 10) + '%';
+    const lim = (k, st) => ({ price: [100000, 600000, 5000], dep: [Math.ceil(st.price * 0.05), Math.round(st.price * 0.6), 250], income: [15000, 200000, 1000], extra: [0, 2000, 25] })[k];
+    const fix = (st) => { for (const k of ['price', 'dep', 'income', 'extra']) { const [a, b] = lim(k, st); st[k] = Math.min(b, Math.max(a, Number(st[k]) || 0)); } return st; };
+    const set = (k, v) => this.setState((p) => fix({ ...p, [k]: v, draft: {} }));
+    const mk = (k, id, label, hint) => { const [min, max, step] = lim(k, s); return { id, label, hint, min, max, step: k === 'dep' ? 1 : step, val: s[k], raw: s.draft[k] ?? s[k],
+      type: (e) => { const v = e.target.value, n = Number(v); if (v !== '' && n >= min && n <= max) this.setState((p) => fix({ ...p, [k]: n, draft: { [k]: v } })); else this.setState({ draft: { [k]: v } }); },
+      settle: () => { if (s.draft[k] !== undefined) set(k, s.draft[k] === '' ? s[k] : s.draft[k]); }, slide: (e) => set(k, Number(e.target.value)) }; };
+    const own = s.dep / s.price, share = s.price - s.dep, rent = share * rate / 1200;
+    const paid = Math.min(s.price, s.dep + s.extra * 60), own5 = paid / s.price, rent5 = (s.price - paid) * rate / 1200;
+    const whys = { lease: 'We only work with freehold homes.', flat: 'Flats and maisonettes are outside our criteria.', offplan: 'The home needs to be built.', shared: 'Shared ownership homes are outside our criteria.' };
+    const why = s.where !== 'eng' ? 'We only buy homes in England for now.' : (whys[s.ptype] || '');
+    const n = Math.round(own * 100), bricks = [];
+    for (let i = 0; i < 100; i++) bricks.push({ c: i >= 100 - n ? '#2BE08F' : '#4A5BE6' });
+    return {
+      fields: [
+        mk('price', 'price', 'Price of the home', 'From £100,000 to £600,000 in this calculator'),
+        mk('dep', 'dep', 'Home deposit', pct(own * 100) + ' of the price. The minimum is 5%.'),
+        mk('income', 'income', 'Household income a year, before tax', 'Add both incomes if two people are buying'),
+        mk('extra', 'extra', 'Extra a month to buy more of the home', 'Optional. Used to buy a bigger share every three months.')
+      ],
+      ptype: s.ptype, where: s.where, setType: (e) => this.setState({ ptype: e.target.value }), setWhere: (e) => this.setState({ where: e.target.value }),
+      rent: gbp(rent), incomeLine: pct(rent * 1200 / s.income) + ' of household income before tax', own: pct(own * 100), share: gbp(share), own5: pct(own5 * 100), rent5: gbp(rent5),
+      fits: !why, noFit: !!why, why, bricks, houseLabel: 'Home in 100 bricks, ' + n + ' owned by your client', rateText: rate + '%'
+    };
+  }
+}
+mountView(Component, {"rate": 8.0});
+</script>
+</body>
+</html>
