@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Broker lead flow</title>
+<!-- INTERNAL PLAN. Delete this page before the broker pages launch. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F0F1FA;color:#1A1A2E;font:16px/1.45 Figtree,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #00A569;outline-offset:2px}
+.in{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+h1{margin:0;font:800 clamp(32px,4.2vw,54px)/1.05 Unbounded,sans-serif;text-wrap:balance}
+h2{margin:0;font:700 clamp(22px,2.2vw,28px)/1.15 Unbounded,sans-serif;color:#000F96}
+h3{margin:0;font-size:20px;line-height:1.25}
+p{margin:0}
+.hero{background:#000F96;color:#fff;padding:44px 0 0}
+.hero p{margin-top:12px;max-width:680px;font-size:18px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:32px}
+.tabs button{background:#0A1BAE;color:#fff;border:0;border-radius:12px 12px 0 0;padding:16px;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:96px}
+.tabs strong{font-size:18px;line-height:1.2}.tabs span{font-size:15px;margin-top:auto}
+.tabs button[aria-pressed=true]{background:#2BE08F;color:#000A66}
+.step{padding:36px 0 8px}
+.hd{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.hd b{flex:none;width:40px;height:40px;border-radius:6px;background:#2BE08F;color:#000A66;display:grid;place-items:center;font:800 18px Unbounded,sans-serif}
+.hd p{color:#4B4B63}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.card{background:#fff;border:1px solid #C9CDE8;border-radius:12px;padding:16px;text-align:left;width:100%;display:flex;flex-direction:column;gap:8px;min-height:44px}
+.card:hover{border-color:#000F96}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.tag{border-radius:5px;padding:3px 8px;font-weight:700;font-size:13px}
+.when{font-weight:600;color:#4B4B63}
+.card strong{font-size:17px;line-height:1.25}
+.card em{font-style:normal;color:#4B4B63;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.open{font-weight:700;color:#000F96;font-size:15px;margin-top:auto}
+.land{background:#fff;border:1px solid #C9CDE8;border-radius:14px;overflow:hidden;display:flex;flex-wrap:wrap}
+.land img{flex:1 1 380px;min-width:0;width:100%;max-width:520px;object-fit:cover;object-position:left top;max-height:300px}
+.land div{flex:1 1 340px;min-width:0;padding:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.url{background:#F0F1FA;border-radius:6px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere;width:100%}
+.btn{border:0;background:#000F96;color:#fff;font-weight:700;border-radius:8px;padding:11px 18px;min-height:44px;text-decoration:none;display:inline-block}
+.paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+.path{border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.path .q{font-size:15px}
+.path .stop{font-size:15px;border-top:1px solid rgba(0,0,0,.25);padding-top:10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;padding:40px 0 64px}
+.box{background:#fff;border-radius:14px;padding:26px}
+.box h3{margin-bottom:12px}.box ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+code{font:600 14px ui-monospace,Menlo,monospace;color:#000F96;overflow-wrap:anywhere}
+dialog{border:0;border-radius:16px;padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 32px);color:#1A1A2E}
+dialog::backdrop{background:rgba(0,10,60,.6)}
+.dh{position:sticky;top:0;background:#000F96;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dh button{background:#0A1BAE;border:0;color:#fff;border-radius:8px;min-width:44px;min-height:44px;font-weight:700;padding:0 14px}
+.dl{padding:18px 22px;background:#F0F1FA;font-size:15px;display:flex;flex-direction:column;gap:4px}
+.db{padding:24px 22px;display:flex;flex-direction:column;gap:14px;font-size:17px;white-space:pre-line}
+.db .cta{align-self:flex-start;background:#2BE08F;color:#000A66;font-weight:700;border-radius:8px;padding:12px 20px}
+.df{padding:0 22px 24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:1000px){.paths{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs{display:flex;overflow-x:auto;padding-bottom:0}.tabs button{flex:0 0 180px}}
+@media(max-width:620px){.paths{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!-- REVIEW BAR: delete before launch -->
+<nav aria-label="Review" style="background: #FFD84D; color: #1A1A2E; font: 15px/1.4 Figtree, system-ui, sans-serif; padding: 0 24px; display: flex; gap: 22px; align-items: center; overflow-x: auto"><strong style="white-space: nowrap">Draft for review</strong><a href="index.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Landing page</a><a href="lead-flow.html" style="color: #000A66; font-weight: 700; padding: 11px 0; white-space: nowrap" aria-current="page">Lead flow and emails</a><a href="calculator.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Calculator</a><a href="what-to-send.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">What to send</a><a href="register.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Registration</a><a href="portal.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Portal</a></nav>
+<!-- /REVIEW BAR -->
+<header class="hero"><div class="in">
+<h1>How we get broker leads</h1>
+<p>Pick where they come from. See what we post or send, where they land, and which emails follow. Tap any card for the full words.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Where brokers come from"></div>
+</div></header>
+
+<main class="in">
+<section class="step"><div class="hd"><b>1</b><div><h2 id="t1"></h2><p id="d1"></p></div></div><div class="row" id="src"></div></section>
+<section class="step"><div class="hd"><b>2</b><div><h2>They land on the broker page</h2><p>One page for every source. The code on the link tells us where they came from.</p></div></div>
+<div class="land"><img src="img/landing-preview.jpg" alt="The broker landing page, with the headline Own together. Owe no one."><div><h3>One button: Refer your first client</h3><p>It takes them to registration. The calculator is the second door.</p><p class="url" id="url"></p><a class="btn" href="index.html">Open the page</a></div></div></section>
+<section class="step"><div class="hd"><b>3</b><div><h2>What did they do?</h2><p>Four answers, four paths. Each path stops as soon as they take the next step.</p></div></div><div class="paths" id="paths"></div></section>
+<section class="step"><div class="hd"><b>4</b><div><h2>They sent a client. Now keep them.</h2><p>This is where the next client comes from.</p></div></div><div class="row" id="keep"></div></section>
+
+<div class="two">
+<section class="box"><h3>What starts each path in Customer.io</h3><ul>
+<li><code>broker_registered</code> starts BR-1 to BR-5. Stops on <code>client_referred</code>.</li>
+<li><code>registration_started</code> with no <code>broker_registered</code> in 1 hour starts BR-6 and BR-7.</li>
+<li><code>calculator_emailed</code> starts BR-8 to BR-10. Stops on <code>broker_registered</code>.</li>
+<li><code>client_referred</code> sends BR-11.</li>
+<li><code>case_stage_changed</code> sends BR-12. <code>document_needed</code> sends BR-13.</li>
+<li><code>case_completed</code> sends BR-14, then BR-15 a week later.</li>
+<li>No referral for 30 days sends BR-16, once.</li>
+</ul></section>
+<section class="box"><h3>Before anything goes out</h3><ul>
+<li>Anouar approves first, then SJ.</li>
+<li>Emails only go to brokers who registered, asked for their numbers, or spoke to us. A LinkedIn connection is not permission to email.</li>
+<li>Cold email needs SJ's OK first. Sole traders and some partnerships must agree before we email them.</li>
+<li>Every Customer.io email carries the company line and an unsubscribe link.</li>
+<li>No client names in subject lines. Use the case number.</li>
+<li>Fill the square brackets: broker fee, calendar link and phone number.</li>
+<li>Still to build: the "Email me these numbers" box on the calculator.</li>
+</ul></section>
+</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><strong id="dt"></strong><button type="button" id="x">Close</button></div><div class="dl" id="dl"></div><div class="db" id="db"></div><div class="df"><button type="button" class="btn" id="copy">Copy the words</button><span id="ok" role="status"></span></div></dialog>
+
+<script>
+{
+const T={post:['LinkedIn post','#D9DCF7','#000A66'],ad:['LinkedIn ad','#FFE08A','#4A3500'],msg:['LinkedIn message','#D9DCF7','#000A66'],call:['Phone call','#FFD9C7','#6B2600'],one:['Personal email','#CFF7E3','#004D31'],cio:['Customer.io email','#000F96','#ffffff'],text:['WhatsApp','#CFF7E3','#004D31']};
+// id: type, when, title or subject, preview, body, button
+const M={
+'LI-1':['post','Week 1, Tuesday 08:00','What do you say to the client who won\'t take a mortgage?','',`Every broker has had this client.
+
+Good job. Good income. Home deposit ready.
+And they won't take a mortgage, because they won't pay interest.
+
+Most of the time that conversation ends with "sorry, I can't help".
+
+It doesn't have to.
+
+With CrowdtoLive® by Bayuti, investors buy the home with your client. Your client lives in it, pays rent on the investors' share, and buys more over time.
+
+No loan. No interest.
+
+What do you say to that client today? I'd love to know.`],
+'LI-2':['post','Week 2, Tuesday 08:00','The offer is the quick bit','',`18 days to get a mortgage offer.
+Then 87 days to get the keys.
+(Averages from Mojo Mortgages customer data.)
+
+Nobody talks about the 87.
+
+You call the agent. The agent calls the seller. The seller calls the solicitor. The solicitor says they answered last week.
+
+We think a broker should be told when a case moves, not have to ask.
+
+How many calls did you make on your last case?`],
+'LI-3':['post','Week 3, Tuesday 08:00','8 in 10','',`8 in 10 British Muslims say their faith limits their home finance choices.
+(Muslim Census survey for Offa, February 2026.)
+
+Some of them are already in your inbox.
+
+If you'd like to know what you can offer them, comment BROKER and I'll send you the page.`],
+'LI-4':['ad','Always on, to UK mortgage brokers','Got a client who won\'t take a mortgage?','',`Headline: Got a client who won't take a mortgage?
+
+Text: Investors buy the home with them. No loan. No interest. You send the client, we do the work.
+
+Picture: the broker in the blue suit
+
+Button: Learn more`],
+'LI-5':['ad','To people who saw the page and left','Still thinking about that one client?','',`Headline: Still thinking about that one client?
+
+Text: Put their numbers in. It takes a minute and you don't need to register.
+
+Picture: the couple on the doorstep
+
+Button: Try the calculator (goes to the calculator page)`],
+'LI-6':['msg','Day 0, connection request','Hi [first name], quick one','',`Hi [first name], I look after home buyers at Bayuti. We help people buy a home without a loan or interest. I'm connecting with brokers in [city] who meet clients like that. Good to know you either way.`],
+'LI-7':['msg','Day 1, after they accept','Do you ever get this client?','',`Thanks for connecting, [first name].
+
+Do you ever get clients with a good income and a home deposit who won't take a mortgage because of the interest?
+
+That's who we help. Here's how it works, and what you get for sending them: [link]
+
+If you've got someone in mind, I'm happy to talk it through.
+
+Alex`],
+'LI-8':['msg','Day 4, only if they didn\'t reply','Last one from me','',`Hi [first name], last one from me.
+
+If a client ever says no to interest, put their numbers in here and see what it looks like. No registration needed: [calculator link]
+
+Have a great week.
+
+Alex`],
+'SC-1':['call','Weekday mornings, 10:00 to 12:00','The first call','',`"Hi [first name], it's Alex from Bayuti. Have you got one minute?
+
+I'm calling brokers in [city] with one question. What do you do with a client who won't take a mortgage because of the interest?
+
+[Let them answer]
+
+That's who we help. Investors buy the home with them. No loan, no interest. You send us the client, we do the work, and you get a fee when they complete.
+
+Have you had anyone like that this year?"
+
+IF YES: "Shall we run their numbers together now? It takes two minutes."
+IF NO: "No problem. Can I email you one page, so you have it when it happens?"
+IF NOT INTERESTED: "Thanks for your time." Mark it and don't call again.`],
+'SC-2':['one','Same day, if they said yes to an email','The one page I promised','For the client who says no to interest',`Hi [first name],
+
+Good to talk today. Here's the page I promised.
+
+The short version: if a client won't take a mortgage, investors can buy the home with them. They pay rent on the investors' share and buy more over time.
+
+It works for freehold houses in England, with a home deposit from 5%.
+
+If someone comes to mind, reply with their price range and home deposit. I'll tell you if it's worth a conversation.
+
+Alex
+[phone number]`,'See how it works'],
+'SC-3':['one','Day 5, only if no reply','Did anyone come to mind?','Two minutes is all it takes',`Hi [first name],
+
+Did anyone come to mind after we spoke?
+
+If you're not sure whether they'd fit, put their numbers in the calculator. It shows the rent and the share they'd own on day one.
+
+And if now isn't the time, just tell me. I won't keep asking.
+
+Alex`,'Try the calculator'],
+'NC-1':['one','To the network\'s lender or partner manager','A home option for clients who won\'t pay interest','Could we talk to your brokers?',`Hi [first name],
+
+Your brokers will all have met a client who won't take a mortgage because of the interest. Most have nothing to offer them.
+
+We do. With CrowdtoLive® by Bayuti, investors buy the home with the client. No loan and no interest.
+
+Could we do one of these with you?
+
+1. A 20 minute online session for your brokers, with questions
+2. A short piece in your newsletter
+3. A place on your provider list
+
+I'm happy to send whatever your compliance team needs first.
+
+Alex
+Head of Sales, Home Buyers, Bayuti`,'See the broker page'],
+'NC-2':['one','For their newsletter, week 2','The client you had to say no to','',`THE CLIENT YOU HAD TO SAY NO TO
+
+They have the income. They have the home deposit. They won't take a mortgage, because they won't pay interest.
+
+CrowdtoLive® by Bayuti gives you something to offer them. Investors buy the home with your client. Your client pays rent on the investors' share and buys more over time.
+
+It works for freehold houses in England, for clients of every faith and none.
+
+See how it works and refer a client: [link]`],
+'NC-3':['one','Morning after the online session','Your questions from yesterday','And the page to keep',`Hi [first name],
+
+Thanks for coming yesterday. Here's what people asked most.
+
+Is it a loan? No. Your client and our investors own the home together.
+Which homes? Freehold houses in England.
+How much do they need? A home deposit from 5%.
+How long before I hear back on a home? Usually within 24 hours.
+
+Got someone in mind? Register once and send them over.
+
+Alex`,'Register as a broker'],
+'BB-1':['call','On the first call with every buyer','Ask every buyer one question','',`Add this to the first call with every home buyer:
+
+"Has a mortgage broker been helping you?"
+
+IF YES: "Would you like us to let them know you're buying with us, so they can stay involved? What's their name and email?"
+
+Write down that the buyer said yes, with the date. Without a yes, we don't contact the broker.`],
+'BB-2':['one','Same day, only with the buyer\'s yes','One of your clients is buying with us','They asked us to let you know',`Hi [first name],
+
+One of your clients is buying a home with CrowdtoLive® by Bayuti, and asked us to let you know.
+
+I won't put their details in an email. Call me on [phone number] and I'll bring you up to speed.
+
+If you have other clients who won't take a mortgage, this page shows how we work with brokers.
+
+Alex`,'See how we work with brokers'],
+'BB-3':['one','Day 4, only if no reply','Shall I keep you in the loop?','A yes or no is fine',`Hi [first name],
+
+Would you like to hear how your client's home purchase goes? A yes or no is fine.
+
+If it's a yes, register once and we'll email you each time it moves.
+
+Alex`,'Register as a broker'],
+'RB-1':['call','The week their client gets the keys','The thank you call','',`"Hi [first name], [client first name] has the keys. Thank you for sending them to us.
+
+How was it from your side? Anything we should fix?
+
+[Listen first]
+
+Who else in your office meets clients like this? Would you mind passing them my number?"`],
+'RB-2':['text','Straight after the call, if they said yes','A message they can forward','',`Hi, this is the company I used for a client who wouldn't take a mortgage. Investors buy the home with them, no loan and no interest. Alex is the person to call, [phone number]. Broker page: [link]`],
+'BR-1':['cio','Straight away','You\'re in. Who\'s first?','Here\'s what happens next',`Hi [first name],
+
+[SOURCE]
+
+Here's what happens now:
+
+1. We check your firm on the FCA Register.
+2. I call you, usually within one working day.
+3. You send your first client. We can do it together on the phone.
+
+Already have someone in mind? Pick a time and bring their numbers.
+
+Alex
+Your contact at Bayuti`,'Pick a time with Alex'],
+'BR-2':['cio','Day 1, if no call is booked','Got one client in mind?','Bring a price and a home deposit',`Hi [first name],
+
+Think of the last client who said no to a mortgage.
+
+What was their price range? How much home deposit did they have?
+
+That's all we need to start. Put it in the calculator, or reply to this email and I'll do it for you.
+
+Alex`,'Try the calculator'],
+'BR-3':['cio','Day 3','What to say to them','Two sentences you can use',`Hi [first name],
+
+The hard part is often the first sentence. Try this one:
+
+"You don't have to borrow. Investors can buy the home with you, and you buy their share over time."
+
+Then they'll ask what it costs. Tell them they pay rent on the share they don't own, and that it's set for each home.
+
+If they want to know more, send them to us and we'll take it from there.
+
+Alex`,'Refer a client'],
+'BR-4':['cio','Day 7','What we say no to','So you never waste a client\'s time',`Hi [first name],
+
+A fast no is better than a slow one. We can't help with these yet:
+
+Flats and maisonettes
+Leasehold and shared ownership
+Off plan and auction homes
+Homes outside England
+Homes that need renovation
+
+If it's a freehold house in England that's ready to live in, send it over. You'll usually hear back within 24 hours.
+
+Alex`,'Refer a client'],
+'BR-5':['cio','Day 14, last one','Shall I leave it with you?','No more emails after this one',`Hi [first name],
+
+I haven't heard from you, so I'll leave it with you.
+
+Your account stays open. When a client says "I don't want to pay interest", you know where we are.
+
+Alex
+[phone number]`,'Refer a client'],
+'BR-6':['cio','1 hour after they stop','You were nearly done','It takes about a minute to finish',`Hi [first name],
+
+You started registering and didn't get to the end. It happens. The phone rings.
+
+There's about a minute left. You'll need your FCA firm number.
+
+Alex`,'Finish registering'],
+'BR-7':['cio','Day 2, last one','Did something get in the way?','Reply and I\'ll do it for you',`Hi [first name],
+
+If something on the form didn't work, reply and tell me. I'll set you up myself.
+
+If you changed your mind, that's fine too. This is the last reminder.
+
+Alex`,'Finish registering'],
+'BR-8':['cio','Straight away','Your client\'s numbers','Rent, share and what comes next',`Hi [first name],
+
+Here are the numbers you ran:
+
+Home price: [price]
+Home deposit: [home deposit]
+Your client owns on day one: [share]
+Rent to start: [rent] a month
+
+This is an illustration, not an offer. The real rent is set for each home, and buying costs are extra.
+
+Want to know if we can do it? Register and send them over.
+
+Alex`,'Register and refer them'],
+'BR-9':['cio','Day 2','The bit a calculator can\'t tell you','Is this client a yes?',`Hi [first name],
+
+The calculator shows the numbers. It can't tell you if your client is a yes.
+
+I can. Reply with three things:
+
+1. How they earn: employed, self employed or both
+2. The home deposit they have ready
+3. Where they want to live
+
+No names needed at this stage.
+
+Alex`,'Reply to Alex'],
+'BR-10':['cio','Day 6, last one','Is it still on your desk?','One minute to register',`Hi [first name],
+
+Is that client still looking?
+
+If they are, it takes a minute to register and a few more to send them over. If they've found another way, I'm glad.
+
+This is the last email about these numbers.
+
+Alex`,'Register as a broker'],
+'BR-11':['cio','Straight away','We\'ve got your client','Case [case number]',`Hi [first name],
+
+Thank you. Your client is with us, and their case number is [case number].
+
+What happens next: we call them within one working day and check their numbers. Then you get a yes or a next step from me.
+
+You don't need to chase. I'll email you every time it moves.
+
+Alex`,'See the case'],
+'BR-12':['cio','Every time the stage changes','It\'s moved: case [case number]','Now at [stage]',`Hi [first name],
+
+Case [case number] has moved to: [stage]
+
+Who has it now: [who we are waiting on]
+What happens next: [next step]
+
+Nothing for you to do.
+
+Alex`,'See the case'],
+'BR-13':['cio','When we need something','One thing we need: case [case number]','[document]',`Hi [first name],
+
+We need one thing to keep case [case number] moving:
+
+[document]
+
+Please upload it through the secure link, not by email. The sooner we have it, the sooner it moves.
+
+Alex`,'Upload it securely'],
+'BR-14':['cio','The day they get the keys','Keys handed over','And your fee is on its way',`Hi [first name],
+
+Case [case number] is complete. Your client has the keys.
+
+Your fee of [YOUR BROKER FEE] will be paid by [date].
+
+Thank you for trusting us with them.
+
+Alex`,'See the case'],
+'BR-15':['cio','7 days later','Who else is stuck?','The next one is quicker',`Hi [first name],
+
+One down. Who else have you met this year who won't take a mortgage?
+
+You're already registered, so it's just the short form.
+
+And if a colleague has a client like this, forward them this email.
+
+Alex`,'Refer another client'],
+'BR-16':['cio','After 30 days with no new client, once','What\'s on your desk this month?','One question',`Hi [first name],
+
+One question: has anyone told you this month that they don't want to pay interest?
+
+If yes, reply "yes" and I'll call you.
+If no, have a good month.
+
+Alex`,'Refer a client']
+};
+const S=[
+{k:'linkedin',n:'LinkedIn',v:15,t:'We show up on LinkedIn',d:'Alex posts and messages. Ads run to brokers. Nobody goes on an email list until they register or ask for their numbers.',c:['LI-1','LI-2','LI-3','LI-6','LI-7','LI-8','LI-4','LI-5'],l:'Thanks for coming over from LinkedIn. Your registration is in.'},
+{k:'sales_call',n:'Sales calls',v:30,t:'We call brokers in our cities',d:'Bradford, Birmingham, London and Manchester. One question, one minute. Email only if they say yes.',c:['SC-1','SC-2','SC-3'],l:'Good to talk to you the other day. Your registration is in.'},
+{k:'network',n:'Networks and clubs',v:20,t:'We go through their network',d:'One yes from a network reaches many brokers at once. It takes longer, so start this first.',c:['NC-1','NC-2','NC-3'],l:'Thanks for finding us through your network. Your registration is in.'},
+{k:'buyer',n:'Our buyers\' brokers',v:10,t:'We ask the buyers we already have',d:'The warmest route. The broker already has a client with us.',c:['BB-1','BB-2','BB-3'],l:'Thanks for staying involved with your client. Your registration is in.'},
+{k:'broker_referral',n:'Brokers telling brokers',v:5,t:'Happy brokers bring the next one',d:'Starts after the first client gets the keys. Small now, bigger every month.',c:['RB-1','RB-2'],l:'Welcome. A colleague spoke well of you, and your registration is in.'}];
+const P=[
+{h:'They registered',q:'Best result. Get to a first client in 14 days.',bg:'#2BE08F',c:['BR-1','BR-2','BR-3','BR-4','BR-5'],s:'Stops when they send a client. Alex also calls on day 1 and day 3.'},
+{h:'They started, then stopped',q:'They gave an email but didn\'t finish.',bg:'#FFD84D',c:['BR-6','BR-7'],s:'Stops when they finish. Then they join the first path.'},
+{h:'They used the calculator',q:'They asked us to email the numbers.',bg:'#C3CBFF',c:['BR-8','BR-9','BR-10'],s:'Stops when they register. Then they join the first path.'},
+{h:'They left',q:'No email address, so no emails.',bg:'#DADCE8',c:['LI-5'],s:'They see this ad for 30 days, then we stop.'}];
+const $=i=>document.getElementById(i),esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cur=S[0],openId='';
+const card=i=>{const m=M[i],t=T[m[0]];return `<button type="button" class="card" data-m="${i}"><span class="meta"><span class="tag" style="background:${t[1]};color:${t[2]}">${t[0]}</span><span>${i}</span></span><span class="when">${esc(m[1])}</span><strong>${esc(m[2])}</strong>${m[3]?`<em>${esc(m[3])}</em>`:''}<span class="open">Read it</span></button>`};
+const draw=()=>{
+$('tabs').innerHTML=S.map(s=>`<button type="button" data-s="${s.k}" aria-pressed="${s===cur}"><strong>${esc(s.n)}</strong><span>${s.v} clients a month</span></button>`).join('');
+$('t1').textContent=cur.t;$('d1').textContent=cur.d;$('src').innerHTML=cur.c.map(card).join('');
+$('url').textContent='bayuti.com/brokers?utm_source='+cur.k+'&utm_campaign=brokers&utm_content='+cur.c[0]};
+$('paths').innerHTML=P.map(p=>`<div class="path" style="background:${p.bg}"><h3>${p.h}</h3><p class="q">${p.q}</p>${p.c.map(card).join('')}<p class="stop">${p.s}</p></div>`).join('');
+$('keep').innerHTML=['BR-11','BR-12','BR-13','BR-14','BR-15','BR-16'].map(card).join('');
+const body=i=>M[i][4].replace('[SOURCE]',cur.l);
+const show=i=>{const m=M[i],mail=m[0]==='cio'||m[0]==='one';openId=i;$('dt').textContent=i+'  '+T[m[0]][0];
+$('dl').innerHTML=(mail?`<span><b>From:</b> Alex at Bayuti</span><span><b>Subject:</b> ${esc(m[2])}</span>${m[3]?`<span><b>Preview:</b> ${esc(m[3])}</span>`:''}`:`<b>${esc(m[2])}</b>`)+`<span><b>When:</b> ${esc(m[1])}</span>`+(i==='BR-1'?`<span><b>First line changes by source.</b> This is the one for ${esc(cur.n)}.</span>`:'');
+$('db').innerHTML=`<div>${esc(body(i))}</div>${m[5]?`<span class="cta">${esc(m[5])}</span>`:''}${m[0]==='cio'?'<div style="font-size:14px;color:#4B4B63">CrowdtoLive® is a trading name of Bayuti. Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the FCA (FRN 822039). Unsubscribe</div>':''}`;
+$('ok').textContent='';$('dlg').showModal();$('dlg').scrollTop=0};
+document.addEventListener('click',e=>{const m=e.target.closest('[data-m]'),s=e.target.closest('[data-s]');if(m)show(m.dataset.m);if(s){cur=S.find(x=>x.k===s.dataset.s);draw();document.querySelector('[data-s="'+cur.k+'"]').focus()}if(e.target===$('dlg'))$('dlg').close()});
+$('x').onclick=()=>$('dlg').close();
+$('copy').onclick=async()=>{const m=M[openId],mail=m[0]==='cio'||m[0]==='one',t=(mail?'Subject: '+m[2]+(m[3]?'\nPreview: '+m[3]:'')+'\n\n':'')+body(openId)+(m[5]?'\n\nButton: '+m[5]:'');
+try{await navigator.clipboard.writeText(t);$('ok').textContent='Copied'}catch{$('ok').textContent='Select the words above and copy them'}};
+draw();
+}
+</script>
+</body>
+</html>

@@ -11,7 +11,7 @@ Draft landing page, calculator, registration and portal for mortgage brokers (Cr
 | What to send | `what-to-send.html` |
 | Registration | `register.html` |
 | Broker portal | `portal.html` |
-| Journey map (internal, delete before launch) | `journey-map.html` |
+| Lead flow and emails (internal, delete before launch) | `lead-flow.html` |
 
 Open `index.html` through any web server. There is no build step.
 
@@ -31,8 +31,14 @@ Open `index.html` through any web server. There is no build step.
 - Confirm the document list with Operations.
 - Compliance to confirm these pages can run without the FCA risk warning.
 - Check the comparison figures again. They were gathered on 29 December 2026.
-- Delete `journey-map.html` and the yellow review bar in `index.html`.
+- Delete `lead-flow.html`, `journey-map.html` (a redirect) and the yellow review bar in `index.html`.
 - Remove the `noindex` tag from each page.
+
+## Still to build for the lead flow
+
+- An "Email me these numbers" box on the calculator, firing `calculator_emailed`.
+- Save the `utm_` values from the link with each registration, so the source is known.
+- The events listed at the bottom of `lead-flow.html`.
 
 ## Notes for developers
 
