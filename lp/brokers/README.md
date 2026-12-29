@@ -11,6 +11,7 @@ Draft landing page, calculator, registration and portal for mortgage brokers (Cr
 | What to send | `what-to-send.html` |
 | Registration | `register.html` |
 | Broker portal | `portal.html` |
+| Journey map (internal, delete before launch) | `journey-map.html` |
 
 Open `index.html` through any web server. There is no build step.
 
@@ -30,6 +31,7 @@ Open `index.html` through any web server. There is no build step.
 - Confirm the document list with Operations.
 - Compliance to confirm these pages can run without the FCA risk warning.
 - Check the comparison figures again. They were gathered on 29 December 2026.
+- Delete `journey-map.html` and the yellow review bar in `index.html`.
 - Remove the `noindex` tag from each page.
 
 ## Notes for developers
