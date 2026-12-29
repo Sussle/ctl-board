@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Broker portal</title>
+<!-- DRAFT. Not approved for publication. Needs Anouar, then SJ. See README.md. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#000F96}a:hover{color:#00754A}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #00A569;outline-offset:2px}
+.cases{border-collapse:separate;border-spacing:0;overflow:clip}
+.cases td,.cases th{border-bottom:1px solid #D5D7EA}
+.cases tbody tr:last-child td,.cases tbody tr:last-child th{border-bottom:0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="view">
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; background: #F0F1FA; color: #1A1A2E; font-family: Figtree, system-ui, sans-serif; font-size: 16px; line-height: 1.45">
+<nav aria-label="Portal" style="flex: 1 1 220px; background: #000F96; color: #ffffff; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<img src="img/bayuti-logo-white.png" alt="Bayuti" style="display: block; width: 96px; height: 32px; margin-left: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px; font-weight: 600">
+<button type="button" onClick="{{ goCases }}" style="text-align: left; font: inherit; border: 0; border-radius: 8px; padding: 12px; min-height: 46px; cursor: pointer; color: #ffffff; background: {{ casesBg }}">My cases</button>
+<button type="button" onClick="{{ goRefer }}" style="text-align: left; font: inherit; border: 0; border-radius: 8px; padding: 12px; min-height: 46px; cursor: pointer; color: #ffffff; background: {{ referBg }}">Refer a client</button>
+<a href="calculator.html" style="color: #ffffff; text-decoration: none; padding: 12px">Calculator</a>
+<a href="what-to-send.html" style="color: #ffffff; text-decoration: none; padding: 12px">What to send</a>
+<a href="index.html" style="color: #ffffff; text-decoration: none; padding: 12px">Log out</a>
+</div>
+<div style="background: #0A1BAE; border-radius: 10px; padding: 16px; font-size: 15px"><strong style="display: block">Your Bayuti contact</strong>[NAME]<br>[PHONE AND EMAIL]</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 32px clamp(16px, 3vw, 40px) 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<sc-if value="{{ onCases }}">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center"><div><h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 28px; line-height: 1.2">My cases</h1><div style="font-size: 14px; color: #4B4B63; margin-top: 4px">Sample clients and dates for illustration</div></div><button type="button" onClick="{{ goRefer }}" style="background: #000F96; color: #ffffff; border: 0; font: inherit; font-weight: 600; padding: 12px 22px; border-radius: 8px; min-height: 46px; cursor: pointer">Refer a client</button></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><sc-for list="{{ filters }}" as="f"><button type="button" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}" style="font: inherit; font-weight: 600; min-height: 44px; padding: 8px 16px; border-radius: 8px; border: 2px solid #000F96; cursor: pointer; background: {{ f.bg }}; color: {{ f.fg }}">{{ f.label }}</button></sc-for></div>
+<div style="overflow-x: auto; background: #ffffff; border-radius: 12px">
+<table class="cases" style="width: 100%; min-width: 640px; text-align: left">
+<thead><tr><th scope="col" style="width: 24%; padding: 14px 20px; font-size: 14px; color: #4B4B63">Client</th><th scope="col" style="width: 26%; padding: 14px 12px; font-size: 14px; color: #4B4B63">Stage</th><th scope="col" style="width: 30%; padding: 14px 12px; font-size: 14px; color: #4B4B63">Waiting on</th><th scope="col" style="width: 20%; padding: 14px 20px 14px 12px; font-size: 14px; color: #4B4B63">Last update</th></tr></thead>
+<tbody><tr data-for="rows" data-as="r"><th scope="row" style="padding: 8px 20px; background: {{ r.bg }}"><button type="button" onClick="{{ r.open }}" style="font: inherit; font-weight: 700; color: #000F96; background: transparent; border: 0; padding: 10px 0; min-height: 44px; text-decoration: underline; cursor: pointer; text-align: left">{{ r.name }}</button></th><td style="padding: 8px 12px; background: {{ r.bg }}">{{ r.stageName }}</td><td style="padding: 8px 12px; background: {{ r.bg }}"><span style="display: inline-block; background: {{ r.chip }}; color: {{ r.chipText }}; font-weight: 600; font-size: 15px; padding: 4px 12px; border-radius: 6px">{{ r.wait }}</span></td><td style="padding: 8px 20px 8px 12px; background: {{ r.bg }}">{{ r.when }}</td></tr></tbody>
+</table>
+</div>
+
+<section style="background: #ffffff; border-radius: 12px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px"><div><h2 style="margin: 0; font-size: 26px; line-height: 1.2">{{ c.name }}</h2><div style="color: #4B4B63; margin-top: 4px">{{ c.home }}</div></div><div style="background: {{ c.chip }}; color: {{ c.chipText }}; border-radius: 8px; padding: 10px 16px; align-self: flex-start"><strong>Next: </strong>{{ c.next }}</div></div>
+<ol aria-label="Case progress" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px"><sc-for list="{{ track }}" as="t"><li style="font-size: 14px; line-height: 1.3; font-weight: {{ t.weight }}"><div style="height: 14px; border-radius: 3px; margin-bottom: 8px; background: {{ t.bg }}"></div>{{ t.label }}<div style="color: #4B4B63; font-weight: 400">{{ t.note }}</div></li></sc-for></ol>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 32px">
+<div><h3 style="margin: 0 0 8px; font-size: 20px">Documents</h3><ul style="margin: 0; padding: 0; list-style: none"><sc-for list="{{ docs }}" as="d"><li style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; border-bottom: 1px solid #D5D7EA"><span>{{ d.label }}</span><sc-if value="{{ d.ok }}"><span style="color: #00663F; font-weight: 600">Received</span></sc-if><sc-if value="{{ d.need }}"><button type="button" onClick="{{ d.add }}" style="font: inherit; font-weight: 600; background: #2BE08F; color: #000A66; border: 0; border-radius: 6px; padding: 8px 16px; min-height: 44px; cursor: pointer">Upload</button></sc-if></li></sc-for></ul></div>
+<div><h3 style="margin: 0 0 8px; font-size: 20px">Solicitor questions</h3>
+<sc-if value="{{ hasQs }}"><ul style="margin: 0; padding: 0; list-style: none"><sc-for list="{{ qs }}" as="q"><li style="padding: 12px 0; border-bottom: 1px solid #D5D7EA"><strong style="font-weight: 600">{{ q.text }}</strong><div style="font-size: 15px; color: #4B4B63">Asked {{ q.asked }}</div><div style="font-size: 15px; font-weight: 600; color: {{ q.col }}">{{ q.reply }}</div></li></sc-for></ul></sc-if>
+<sc-if value="{{ noQs }}"><p style="margin: 8px 0 0; color: #4B4B63">Legal work hasn't started. Questions between solicitors will show here with the time they were asked and answered.</p></sc-if></div>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ onRefer }}">
+<div style="max-width: 680px; display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 28px; line-height: 1.2">Refer a client</h1>
+<div style="background: #ffffff; border-radius: 12px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 20px">
+<sc-for list="{{ form }}" as="f"><div style="display: flex; flex-direction: column; gap: 6px"><label for="{{ f.id }}" style="font-weight: 600">{{ f.label }}</label><input id="{{ f.id }}" type="{{ f.kind }}" value="{{ f.val }}" onChange="{{ f.set }}" style="height: 48px; box-sizing: border-box; font: inherit; padding: 0 12px; border: 1px solid #8386A8; border-radius: 6px"></div></sc-for>
+<label style="display: flex; gap: 12px; align-items: flex-start; min-height: 44px"><input type="checkbox" checked="{{ consent }}" onChange="{{ flipConsent }}" style="width: 22px; height: 22px; accent-color: #00A569; margin: 0; flex: none"><span>My client has agreed that I can share these details with Bayuti.</span></label>
+<sc-if value="{{ err }}"><div role="alert" style="background: #FFE08A; color: #4A3500; padding: 12px 16px; border-radius: 8px; font-weight: 600">{{ err }}</div></sc-if>
+<button type="button" onClick="{{ send }}" style="align-self: flex-start; background: #000F96; color: #ffffff; border: 0; font: inherit; font-weight: 600; padding: 14px 28px; border-radius: 8px; min-height: 50px; cursor: pointer">Send referral</button>
+</div>
+</div>
+</sc-if>
+</main>
+</div>
+</template>
+<script src="lib/react.production.min.js"></script>
+<script src="lib/react-dom.production.min.js"></script>
+<script src="lib/view.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const d = (label, ok) => ({ label, ok });
+    this.state = { view: 'cases', filter: 'All', sel: 1, err: '', consent: false, f: { name: '', phone: '', income: '', dep: '', city: '' }, cases: [
+      { id: 1, name: 'Amira K', home: '3 bed terrace, Bradford, £215,000', stage: 5, who: "Seller's solicitor", when: '18 Dec', next: "Seller's solicitor to send the loft certificate", dates: ['24 Nov', '26 Nov', '30 Nov', '8 Dec', '11 Dec', 'Now', ''], docs: [d('Photo ID', true), d('Proof of address', true), d('Payslips', true), d('Bank statements', true)], qs: [{ text: 'Is there a certificate for the loft conversion?', asked: '14 Dec, 10:12', ans: '' }, { text: 'Who owns the boundary wall?', asked: '14 Dec, 10:12', ans: '16 Dec, 15:40' }, { text: 'Are any fixtures excluded from the sale?', asked: '11 Dec, 14:05', ans: '15 Dec, 09:20' }] },
+      { id: 2, name: 'Daniel O', home: '2 bed semi, Manchester, £240,000', stage: 1, who: 'You', when: '22 Dec', next: 'Upload bank statements and proof of address', dates: ['21 Dec', 'Now', '', '', '', '', ''], docs: [d('Photo ID', true), d('Proof of address', false), d('Payslips', true), d('Bank statements', false)], qs: [] },
+      { id: 3, name: 'Sana and Yusuf R', home: '3 bed semi, Birmingham, £285,000', stage: 3, who: 'Bayuti', when: '21 Dec', next: 'Bayuti to review the survey', dates: ['2 Dec', '4 Dec', '10 Dec', 'Now', '', '', ''], docs: [d('Photo ID', true), d('Proof of address', true), d('Two years of accounts', true), d('Bank statements', true)], qs: [] },
+      { id: 4, name: 'Grace M', home: 'Looking in Leeds, up to £230,000', stage: 2, who: 'Client', when: '19 Dec', next: 'Client to send a home they like', dates: ['9 Dec', '11 Dec', 'Now', '', '', '', ''], docs: [d('Photo ID', true), d('Proof of address', true), d('Payslips', true), d('Bank statements', true)], qs: [] }
+    ] };
+  }
+  renderVals() {
+    const s = this.state, stages = ['Referred', 'Approval in principle', 'Home approved', 'Survey and ID', 'Term sheet', 'Legal work', 'Keys'];
+    const look = (w) => w === 'You' ? { chip: '#FFE08A', chipText: '#4A3500' } : w === 'Bayuti' ? { chip: '#000F96', chipText: '#ffffff' } : { chip: '#D9DCF7', chipText: '#000A66' };
+    const pass = { All: () => true, 'Waiting on me': (c) => c.who === 'You', 'With Bayuti': (c) => c.who === 'Bayuti', 'Client or solicitor': (c) => c.who !== 'You' && c.who !== 'Bayuti' };
+    const c = s.cases.find((x) => x.id === s.sel);
+    const add = (label) => () => this.setState((p) => ({ cases: p.cases.map((x) => { if (x.id !== p.sel) return x; const docs = x.docs.map((d) => d.label === label ? { ...d, ok: true } : d), left = docs.filter((d) => !d.ok); return { ...x, docs, when: 'Just now', who: left.length ? 'You' : 'Bayuti', next: left.length ? 'Upload ' + left.map((d) => d.label.toLowerCase()).join(' and ') : 'Bayuti to check the documents' }; }) }));
+    const field = (k, label, kind) => ({ id: 'n-' + k, label, kind, val: s.f[k], set: (e) => { const v = e.target.value; this.setState((p) => ({ f: { ...p.f, [k]: v }, err: '' })); } });
+    return {
+      onCases: s.view === 'cases', onRefer: s.view === 'refer', casesBg: s.view === 'cases' ? '#3446D6' : 'transparent', referBg: s.view === 'refer' ? '#3446D6' : 'transparent',
+      goCases: () => this.setState({ view: 'cases' }), goRefer: () => this.setState({ view: 'refer', err: '' }),
+      filters: Object.keys(pass).map((k) => ({ label: k + ' (' + s.cases.filter(pass[k]).length + ')', on: s.filter === k, bg: s.filter === k ? '#000F96' : '#ffffff', fg: s.filter === k ? '#ffffff' : '#000F96', pick: () => this.setState({ filter: k }) })),
+      rows: s.cases.filter(pass[s.filter]).map((x) => ({ ...x, ...look(x.who), wait: x.who, stageName: stages[x.stage], bg: x.id === s.sel ? '#E3F9EE' : '#ffffff', open: () => this.setState({ sel: x.id }) })),
+      c: { ...c, ...look(c.who) },
+      track: stages.map((label, i) => ({ label, note: c.dates[i], bg: i < c.stage ? '#00A569' : i === c.stage ? '#000F96' : '#D5D7EA', weight: i === c.stage ? 700 : 500 })),
+      docs: c.docs.map((d) => ({ ...d, need: !d.ok, add: add(d.label) })),
+      qs: c.qs.map((q) => ({ ...q, reply: q.ans ? 'Answered ' + q.ans : 'No answer yet', col: q.ans ? '#00663F' : '#8A4B00' })), hasQs: c.qs.length > 0, noQs: c.qs.length === 0,
+      form: [field('name', "Client's full name", 'text'), field('phone', "Client's phone number", 'tel'), field('income', 'Household income a year (£)', 'number'), field('dep', 'Home deposit (£)', 'number'), field('city', 'Where do they want to live?', 'text')],
+      consent: s.consent, flipConsent: () => this.setState({ consent: !s.consent, err: '' }), err: s.err,
+      send: () => {
+        if (!s.f.name.trim() || !s.f.phone.trim()) return this.setState({ err: "Please add your client's name and phone number." });
+        if (!s.consent) return this.setState({ err: 'We need your client to agree before you send their details.' });
+        const id = Math.max(...s.cases.map((x) => x.id)) + 1;
+        this.setState({ view: 'cases', filter: 'All', sel: id, consent: false, err: '', f: { name: '', phone: '', income: '', dep: '', city: '' }, cases: [{ id, name: s.f.name.trim(), home: s.f.city.trim() ? 'Looking in ' + s.f.city.trim() : 'No home chosen yet', stage: 0, who: 'Bayuti', when: 'Just now', next: 'Bayuti to call your client', dates: ['Now', '', '', '', '', '', ''], docs: ['Photo ID', 'Proof of address', 'Proof of income', 'Bank statements'].map((label) => ({ label, ok: false })), qs: [] }, ...s.cases] });
+      }
+    };
+  }
+}
+mountView(Component, {});
+</script>
+</body>
+</html>
