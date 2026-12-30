@@ -22,6 +22,7 @@ button,input,select{font:inherit}
 h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
 a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}.gal .pim{position:relative;display:block;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,15,150,.18);transition:transform .2s}.gal .pim:hover{transform:translateY(-3px)}.gal img{display:block;width:100%;height:auto}.gal .lab{position:absolute;right:8px;top:8px;background:rgba(0,15,150,.85);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px}
 </style>
 </head>
 <body>
@@ -48,7 +49,7 @@ nav.tabs .dot{display:inline-block;margin-left:6px;background:var(--green);color
   <div class="stats" id="stats"></div>
  </div>
  <nav class="tabs" id="tabs">
-  <a href="../">News board</a><a href="#today">Today<span class="dot" id="todaydot" hidden></span></a><a href="#library">Posts</a><a href="#brand">Brand library</a><a href="#schedule">Schedule and process</a><a href="#replies">Reply bank</a><a href="#sj-plan">SJ's LinkedIn plan</a><a href="#rules">Compliance rules</a>
+  <a href="../">News board</a><a href="#today">World news push<span class="dot" id="todaydot" hidden></span></a><a href="#library">Posts</a><a href="#brand">Brand library</a><a href="#schedule">Schedule and process</a><a href="#replies">Reply bank</a><a href="#sj-plan">SJ's LinkedIn plan</a><a href="#rules">Compliance rules</a>
  </nav>
 </header>
 
@@ -139,7 +140,7 @@ ul.clean{margin:0;padding-left:20px}ul.clean li{margin:6px 0}
 .sw i{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);display:block}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 14px;font-weight:600;cursor:pointer}
 @media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}.kv{grid-template-columns:minmax(0,1fr)}.kv .btn{grid-column:1;grid-row:auto}}
-.pw{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:start;margin:12px 16px}
+.pw{display:grid;grid-template-columns:340px minmax(0,1fr);gap:14px;align-items:start;margin:12px 16px}
 .pw .body{margin:0}
 .pim{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.pim img{display:block;width:100%;height:auto}
 @media(max-width:700px){.pw{grid-template-columns:minmax(0,1fr)}.pim{max-width:320px}}
@@ -147,7 +148,7 @@ ul.clean{margin:0;padding-left:20px}ul.clean li{margin:6px 0}
 </style>
 <main>
 <section class="view" id="v-today">
- <h2 id="todayh">Today's briefing</h2>
+ <h2 id="todayh">World news push</h2>
  <p class="lead">Every weekday morning: the news that matters for buyers, investors and partners, with suggested posts. New posts go to Anouar, then SJ, and can be copied once approved.</p>
  <div class="dates" id="dates" role="group" aria-label="Briefing date"></div>
  <div class="news" id="newslist"></div>
@@ -234,7 +235,7 @@ function statusTag(p){
 function card(p){
  const ok=p.status==='approved';const me=posted[p.id];
  const src=safe(p.news_url);
- return `<article class="post${ok?'':' pend'}"><div class="ph"><div class="fname"><code>${esc(p.id)}</code>${esc(p.title)}</div><div class="tags">${statusTag(p)}${p.warn?'<span class="tag risk">Risk warning included</span>':''}${me?`<span class="tag me">You posted ${esc(fmt(me))}</span>`:''}<span class="tag">${esc(p.owner==='Anyone'?'Anyone on the team':p.owner)}</span><span class="tag">${esc(catName(p.cat))}</span></div></div><div class="use"><b>When to use:</b> ${esc(p.use)}${src?` <b>Source:</b> <a href="${esc(src)}" target="_blank" rel="noopener">${esc(p.news_outlet||'news story')}</a>`:''}</div><div class="pw"><a class="pim" href="img/${esc(p.id)}.jpg" target="_blank" rel="noopener"><img src="img/${esc(p.id)}.jpg" loading="lazy" width="1080" height="1350" alt="Image for post ${esc(p.id)}: ${esc(p.title)}"></a><div class="body">${hl(p.text)}</div></div><div class="pf"><a class="btn ghost" href="img/${esc(p.id)}.jpg" download="Bayuti-${esc(p.id)}.jpg">Download image</a>${ok?`<button class="btn copy" data-copy="${esc(p.id)}">Copy post</button>`:`<button class="btn ghost" data-copy="${esc(p.id)}">Copy draft</button>`}<a class="btn ghost" href="${LI}" target="_blank" rel="noopener">Open LinkedIn</a>${ok?`<button class="btn ghost" data-posted="${esc(p.id)}">${me?'Undo posted':'Mark as posted'}</button>`:''}<span class="chars">${p.text.length.toLocaleString()} of 3,000 characters</span></div></article>`;
+ return `<article class="post${ok?'':' pend'}"><div class="ph"><div class="fname"><code>${esc(p.id)}</code>${esc(p.title)}</div><div class="tags">${statusTag(p)}${p.warn?'<span class="tag risk">Risk warning included</span>':''}${me?`<span class="tag me">You posted ${esc(fmt(me))}</span>`:''}<span class="tag">${esc(p.owner==='Anyone'?'Anyone on the team':p.owner)}</span><span class="tag">${esc(catName(p.cat))}</span></div></div><div class="use"><b>When to use:</b> ${esc(p.use)}${src?` <b>Source:</b> <a href="${esc(src)}" target="_blank" rel="noopener">${esc(p.news_outlet||'news story')}</a>`:''}</div><div class="pw"><div class="gal"><a class="pim" href="img/${esc(p.id)}.jpg" target="_blank" rel="noopener"><img src="img/${esc(p.id)}.jpg" loading="lazy" width="1080" height="1350" alt="Cover image for post ${esc(p.id)}: ${esc(p.title)}"><span class="lab">Cover</span></a><a class="pim" href="img/${esc(p.id)}_i.jpg" target="_blank" rel="noopener"><img src="img/${esc(p.id)}_i.jpg" loading="lazy" width="1080" height="1350" alt="Infographic for post ${esc(p.id)}"><span class="lab">Infographic</span></a></div><div class="body">${hl(p.text)}</div></div><div class="pf"><a class="btn ghost" href="img/${esc(p.id)}.jpg" download="Bayuti-${esc(p.id)}-cover.jpg">Download cover</a><a class="btn ghost" href="img/${esc(p.id)}_i.jpg" download="Bayuti-${esc(p.id)}-infographic.jpg">Download infographic</a>${ok?`<button class="btn copy" data-copy="${esc(p.id)}">Copy post</button>`:`<button class="btn ghost" data-copy="${esc(p.id)}">Copy draft</button>`}<a class="btn ghost" href="${LI}" target="_blank" rel="noopener">Open LinkedIn</a>${ok?`<button class="btn ghost" data-posted="${esc(p.id)}">${me?'Undo posted':'Mark as posted'}</button>`:''}<span class="chars">${p.text.length.toLocaleString()} of 3,000 characters</span></div></article>`;
 }
 const match=p=>(!owner||p.owner===owner||p.owner==='Anyone')&&(!stat||(stat==='unposted'?p.status==='approved'&&!posted[p.id]:p.status===stat));
 function tree(){
@@ -251,7 +252,7 @@ function list(){
 function today(){
  const b=D.news.find(n=>n.date===newsDate);
  $('dates').innerHTML=D.news.map(n=>`<button data-d="${esc(n.date)}" aria-pressed="${n.date===newsDate}">${esc(new Date(n.date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}))}</button>`).join('');
- if(!b){$('todayh').textContent="Today's briefing";$('newslist').innerHTML='<div class="empty" style="grid-column:1/-1">The first briefing arrives on the next weekday morning. Approved posts are already in the Posts tab.</div>';$('newsposts').innerHTML='';return}
+ if(!b){$('todayh').textContent="World news push";$('newslist').innerHTML='<div class="empty" style="grid-column:1/-1">The next world news push arrives tomorrow morning. Approved posts are already in the Posts tab.</div>';$('newsposts').innerHTML='';return}
  $('todayh').textContent='Briefing for '+new Date(b.date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
  $('newslist').innerHTML=b.items.map(i=>{const u=safe(i.url);return `<article class="ni"><div class="tags">${i.for?`<span class="tag">For ${esc(i.for)}</span>`:''}</div><h4>${esc(i.headline)}</h4><div class="meta">${esc(i.outlet||'')}${i.published?' · '+esc(i.published):''}</div><div>${esc(i.summary||'')}</div>${i.angle?`<div class="angle"><b>Angle:</b> ${esc(i.angle)}</div>`:''}${u?`<a class="src" href="${esc(u)}" target="_blank" rel="noopener">Read the source</a>`:''}</article>`}).join('');
  const np=all.filter(p=>p.source==='news'&&p.added===b.date);
