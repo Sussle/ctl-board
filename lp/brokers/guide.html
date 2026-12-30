@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Free broker booklet</title>
+<!-- DRAFT. Not approved for publication. Needs Anouar, then SJ. See README.md. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#000F96}a:hover{color:#00754A}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2BE08F;outline-offset:3px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="view">
+<div style="min-height: 900px; background: #00124A; color: #ffffff; font-family: Figtree, system-ui, sans-serif; font-size: 18px; line-height: 1.45">
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 72px; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px"><img src="img/bayuti-logo-white.png" alt="Bayuti" style="display: block; width: 96px; height: 32px"><a href="index.html" style="color: #ffffff; padding: 10px 0">Back to brokers page</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: center">
+<img src="img/booklet-cover.jpg" alt="Cover of the booklet, The client you had to turn away" style="flex: 0 1 400px; min-width: 0; width: 100%; border-radius: 6px">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+<h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.05">Never lose this client again.</h1>
+<p style="margin: 0; font-size: 21px">A free 12 page booklet for brokers. Five minutes to read, one to keep on your desk.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; font-weight: 700"><li style="background: #FFD84D; color: #1A1A2E; padding: 10px 16px; border-radius: 8px">What to say</li><li style="background: #FFD84D; color: #1A1A2E; padding: 10px 16px; border-radius: 8px">What they'll ask</li><li style="background: #FFD84D; color: #1A1A2E; padding: 10px 16px; border-radius: 8px">Who we can help</li><li style="background: #FFD84D; color: #1A1A2E; padding: 10px 16px; border-radius: 8px">What you earn</li></ul>
+<div style="background: #ffffff; color: #1A1A2E; border-radius: 14px; padding: clamp(22px, 3vw, 34px)">
+<sc-if value="{{ ask }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<sc-for list="{{ fields }}" as="f"><div style="display: flex; flex-direction: column; gap: 6px"><label for="{{ f.id }}" style="font-weight: 600">{{ f.label }}</label><input id="{{ f.id }}" type="{{ f.kind }}" autocomplete="{{ f.auto }}" value="{{ f.val }}" onChange="{{ f.set }}" style="height: 52px; box-sizing: border-box; font: inherit; padding: 0 14px; border: 1px solid #8386A8; border-radius: 6px; background: #ffffff; color: #1A1A2E"></div></sc-for>
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 16px; min-height: 44px"><input type="checkbox" checked="{{ yes }}" onChange="{{ flip }}" style="width: 22px; height: 22px; accent-color: #00A569; margin: 0; flex: none"><span>Email me about working with Bayuti. I can stop at any time. (Optional)</span></label>
+<sc-if value="{{ err }}"><div role="alert" style="background: #FFE08A; color: #4A3500; padding: 12px 16px; border-radius: 8px; font-weight: 600">{{ err }}</div></sc-if>
+<button type="button" onClick="{{ send }}" style="background: #2BE08F; color: #000A66; border: 0; font: inherit; font-weight: 700; font-size: 19px; padding: 15px 28px; border-radius: 8px; min-height: 56px; cursor: pointer">Get the booklet</button>
+</div>
+</sc-if>
+<sc-if value="{{ done }}">
+<div role="status" style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start"><h2 style="margin: 0; font-size: 28px; line-height: 1.2">It's yours, {{ first }}</h2><p style="margin: 0">Open it now and save it to your phone. Page 6 has the words to use with your next client.</p><a href="The-client-you-had-to-turn-away.pdf" target="_blank" style="background: #000F96; color: #ffffff; font-weight: 700; text-decoration: none; padding: 15px 26px; border-radius: 8px">Open the booklet</a><a href="register.html" style="font-weight: 600; padding: 8px 0">Got a client already? Register</a></div>
+</sc-if>
+</div>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #C5CCF5">For FCA authorised intermediaries. Not for use with customers. CrowdtoLive® is a trading name of Bayuti. Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the FCA (FRN 822039).</p>
+</div>
+</div>
+</template>
+<script src="lib/react.production.min.js"></script>
+<script src="lib/react-dom.production.min.js"></script>
+<script src="lib/view.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { first: '', email: '', firm: '', yes: false, err: '', done: false }; }
+  renderVals() {
+    const s = this.state, f = (k, label, kind, auto) => ({ id: 'g-' + k, label, kind, auto, val: s[k], set: (e) => this.setState({ [k]: e.target.value, err: '' }) });
+    return {
+      fields: [f('first', 'First name', 'text', 'given-name'), f('email', 'Work email', 'email', 'email'), f('firm', 'Firm name', 'text', 'organization')],
+      yes: s.yes, flip: () => this.setState({ yes: !s.yes }), err: s.err, ask: !s.done, done: s.done, first: s.first.trim(),
+      send: () => {
+        const err = !s.first.trim() ? 'Please add your first name.' : !/^\S+@\S+\.\S+$/.test(s.email.trim()) ? 'Please check your email address.' : !s.firm.trim() ? 'Please add your firm name.' : '';
+        if (err) return this.setState({ err });
+        // Customer.io, once its snippet is on the page. Until then nothing is sent.
+        try {
+          const c = window.cioanalytics, q = new URLSearchParams(location.search), email = s.email.trim().toLowerCase();
+          if (c && c.identify) { c.identify(email, { email, first_name: s.first.trim(), firm_name: s.firm.trim(), audience: 'broker', marketing_consent: s.yes, last_utm_source: q.get('utm_source') || '', last_utm_content: q.get('utm_content') || '' }); c.track('broker_guide_requested', { page: location.pathname }); }
+        } catch (e) {}
+        this.setState({ done: true, err: '' });
+      }
+    };
+  }
+}
+mountView(Component, {});
+</script>
+</body>
+</html>

@@ -10,7 +10,9 @@ Draft landing page, calculator, registration and portal for mortgage brokers (Cr
 | Calculator | `calculator.html` |
 | What to send | `what-to-send.html` |
 | Registration | `register.html` |
-| Broker portal | `portal.html` |
+| Broker portal, with commission and resources | `portal.html` |
+| Free booklet page | `guide.html` |
+| Booklet, 12 pages A5 | `The-client-you-had-to-turn-away.pdf` |
 | Lead flow and emails (internal, delete before launch) | `lead-flow.html` |
 
 Open `index.html` through any web server. There is no build step.
@@ -24,7 +26,9 @@ Open `index.html` through any web server. There is no build step.
 
 ## Before this goes live
 
-- Fill every `[PLACEHOLDER]`: broker fee and Bayuti contact.
+- Fill every `[PLACEHOLDER]`: Bayuti contact and VAT on commission.
+- Confirm the commission: 0.40% of what investors put in, £300 minimum, paid within 10 working days of completion, client linked for 36 months. Taken from the broker portal design of 17 December 2026.
+- Replace the "Draft for review" line on the back page of the booklet.
 - Confirm the rent rate. The calculator and comparison use 8%, which is an assumption. It is set in `calculator.html` in the `mountView` call.
 - Confirm whether brokers can advise or only introduce.
 - Confirm the 24 hour answer, the 5% home deposit and buying more every three months.
@@ -37,6 +41,7 @@ Open `index.html` through any web server. There is no build step.
 ## Still to build for the lead flow
 
 - An "Email me these numbers" box on the calculator, firing `calculator_emailed`.
+- The Customer.io snippet on `guide.html`. The form already calls `identify` and `broker_guide_requested` when the snippet is there.
 - Save the `utm_` values from the link with each registration, so the source is known.
 - The events listed at the bottom of `lead-flow.html`.
 

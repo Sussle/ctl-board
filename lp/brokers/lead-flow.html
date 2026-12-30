@@ -41,7 +41,7 @@ p{margin:0}
 .land div{flex:1 1 340px;min-width:0;padding:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .url{background:#F0F1FA;border-radius:6px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere;width:100%}
 .btn{border:0;background:#000F96;color:#fff;font-weight:700;border-radius:8px;padding:11px 18px;min-height:44px;text-decoration:none;display:inline-block}
-.paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+.paths{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;align-items:start}
 .path{border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
 .path .q{font-size:15px}
 .path .stop{font-size:15px;border-top:1px solid rgba(0,0,0,.25);padding-top:10px}
@@ -63,7 +63,7 @@ dialog::backdrop{background:rgba(0,10,60,.6)}
 </head>
 <body>
 <!-- REVIEW BAR: delete before launch -->
-<nav aria-label="Review" style="background: #FFD84D; color: #1A1A2E; font: 15px/1.4 Figtree, system-ui, sans-serif; padding: 0 24px; display: flex; gap: 22px; align-items: center; overflow-x: auto"><strong style="white-space: nowrap">Draft for review</strong><a href="index.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Landing page</a><a href="lead-flow.html" style="color: #000A66; font-weight: 700; padding: 11px 0; white-space: nowrap" aria-current="page">Lead flow and emails</a><a href="calculator.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Calculator</a><a href="what-to-send.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">What to send</a><a href="register.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Registration</a><a href="portal.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Portal</a></nav>
+<nav aria-label="Review" style="background: #FFD84D; color: #1A1A2E; font: 15px/1.4 Figtree, system-ui, sans-serif; padding: 0 24px; display: flex; gap: 22px; align-items: center; overflow-x: auto"><strong style="white-space: nowrap">Draft for review</strong><a href="index.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Landing page</a><a href="lead-flow.html" style="color: #000A66; font-weight: 700; padding: 11px 0; white-space: nowrap" aria-current="page">Lead flow and emails</a><a href="guide.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Booklet</a><a href="calculator.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Calculator</a><a href="what-to-send.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">What to send</a><a href="register.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Registration</a><a href="portal.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Portal</a></nav>
 <!-- /REVIEW BAR -->
 <header class="hero"><div class="in">
 <h1>How we get broker leads</h1>
@@ -74,8 +74,8 @@ dialog::backdrop{background:rgba(0,10,60,.6)}
 <main class="in">
 <section class="step"><div class="hd"><b>1</b><div><h2 id="t1"></h2><p id="d1"></p></div></div><div class="row" id="src"></div></section>
 <section class="step"><div class="hd"><b>2</b><div><h2>They land on the broker page</h2><p>One page for every source. The code on the link tells us where they came from.</p></div></div>
-<div class="land"><img src="img/landing-preview.jpg" alt="The broker landing page, with the headline Own together. Owe no one."><div><h3>One button: Refer your first client</h3><p>It takes them to registration. The calculator is the second door.</p><p class="url" id="url"></p><a class="btn" href="index.html">Open the page</a></div></div></section>
-<section class="step"><div class="hd"><b>3</b><div><h2>What did they do?</h2><p>Four answers, four paths. Each path stops as soon as they take the next step.</p></div></div><div class="paths" id="paths"></div></section>
+<div class="land"><img src="img/landing-preview.jpg" alt="The broker landing page, with the headline Own together. Owe no one."><div><h3>One button: Refer your first client</h3><p>It takes them to registration. The calculator is the second door. The free booklet is the third, for brokers with no client in mind yet.</p><p class="url" id="url"></p><a class="btn" href="index.html">Open the page</a></div></div></section>
+<section class="step"><div class="hd"><b>3</b><div><h2>What did they do?</h2><p>Five answers, five paths. Each path stops as soon as they take the next step.</p></div></div><div class="paths" id="paths"></div></section>
 <section class="step"><div class="hd"><b>4</b><div><h2>They sent a client. Now keep them.</h2><p>This is where the next client comes from.</p></div></div><div class="row" id="keep"></div></section>
 
 <div class="two">
@@ -83,6 +83,7 @@ dialog::backdrop{background:rgba(0,10,60,.6)}
 <li><code>broker_registered</code> starts BR-1 to BR-5. Stops on <code>client_referred</code>.</li>
 <li><code>registration_started</code> with no <code>broker_registered</code> in 1 hour starts BR-6 and BR-7.</li>
 <li><code>calculator_emailed</code> starts BR-8 to BR-10. Stops on <code>broker_registered</code>.</li>
+<li><code>broker_guide_requested</code> sends BR-17. BR-18 and BR-19 only go to people who ticked yes. Stops on <code>broker_registered</code>.</li>
 <li><code>client_referred</code> sends BR-11.</li>
 <li><code>case_stage_changed</code> sends BR-12. <code>document_needed</code> sends BR-13.</li>
 <li><code>case_completed</code> sends BR-14, then BR-15 a week later.</li>
@@ -90,11 +91,11 @@ dialog::backdrop{background:rgba(0,10,60,.6)}
 </ul></section>
 <section class="box"><h3>Before anything goes out</h3><ul>
 <li>Anouar approves first, then SJ.</li>
-<li>Emails only go to brokers who registered, asked for their numbers, or spoke to us. A LinkedIn connection is not permission to email.</li>
+<li>Emails only go to brokers who registered, asked for their numbers, took the booklet and ticked yes, or spoke to us. A LinkedIn connection is not permission to email.</li>
 <li>Cold email needs SJ's OK first. Sole traders and some partnerships must agree before we email them.</li>
 <li>Every Customer.io email carries the company line and an unsubscribe link.</li>
 <li>No client names in subject lines. Use the case number.</li>
-<li>Fill the square brackets: broker fee, calendar link and phone number.</li>
+<li>Fill the square brackets: calendar link and phone number. Finance to confirm VAT on commission.</li>
 <li>Still to build: the "Email me these numbers" box on the calculator.</li>
 </ul></section>
 </div>
@@ -152,12 +153,31 @@ Text: Put their numbers in. It takes a minute and you don't need to register.
 Picture: the couple on the doorstep
 
 Button: Try the calculator (goes to the calculator page)`],
+'LI-9':['ad','Always on, to UK mortgage brokers','Free booklet: the client you had to turn away','',`Headline: Free booklet: the client you had to turn away
+
+Text: They won't take a mortgage because of the interest. Here's what to say next. 12 pages, five minutes.
+
+Picture: the booklet cover
+
+Button: Download (goes to the booklet page)`],
+'LI-10':['post','Week 4, Tuesday 08:00','I wrote down what to say','',`Brokers keep asking me the same thing.
+
+"What do I actually say to a client who won't take a mortgage?"
+
+So we put it in a booklet. Twelve pages.
+
+What to say.
+What they'll ask you.
+Who we can help, and who we can't.
+What you earn.
+
+It's free. The link is in the comments.`],
 'LI-6':['msg','Day 0, connection request','Hi [first name], quick one','',`Hi [first name], I look after home buyers at Bayuti. We help people buy a home without a loan or interest. I'm connecting with brokers in [city] who meet clients like that. Good to know you either way.`],
 'LI-7':['msg','Day 1, after they accept','Do you ever get this client?','',`Thanks for connecting, [first name].
 
 Do you ever get clients with a good income and a home deposit who won't take a mortgage because of the interest?
 
-That's who we help. Here's how it works, and what you get for sending them: [link]
+That's who we help. You send them to us, and you're paid 0.40% of what the investors put in when they complete. Here's how it works: [link]
 
 If you've got someone in mind, I'm happy to talk it through.
 
@@ -175,7 +195,7 @@ I'm calling brokers in [city] with one question. What do you do with a client wh
 
 [Let them answer]
 
-That's who we help. Investors buy the home with them. No loan, no interest. You send us the client, we do the work, and you get a fee when they complete.
+That's who we help. Investors buy the home with them. No loan, no interest. You send us the client, we do the work, and you're paid 0.40% of what the investors put in when they complete.
 
 Have you had anyone like that this year?"
 
@@ -207,12 +227,12 @@ Alex`,'Try the calculator'],
 
 Your brokers will all have met a client who won't take a mortgage because of the interest. Most have nothing to offer them.
 
-We do. With CrowdtoLive® by Bayuti, investors buy the home with the client. No loan and no interest.
+We do. With CrowdtoLive® by Bayuti, investors buy the home with the client. No loan and no interest. Brokers are paid 0.40% of what the investors put in, £300 minimum, when the client completes.
 
 Could we do one of these with you?
 
 1. A 20 minute online session for your brokers, with questions
-2. A short piece in your newsletter
+2. A short piece in your newsletter, with a free booklet for your brokers
 3. A place on your provider list
 
 I'm happy to send whatever your compliance team needs first.
@@ -227,7 +247,9 @@ CrowdtoLive® by Bayuti gives you something to offer them. Investors buy the hom
 
 It works for freehold houses in England, for clients of every faith and none.
 
-See how it works and refer a client: [link]`],
+You're paid 0.40% of what the investors put in when your client completes.
+
+Take the free booklet, The client you had to turn away: [booklet link]`],
 'NC-3':['one','Morning after the online session','Your questions from yesterday','And the page to keep',`Hi [first name],
 
 Thanks for coming yesterday. Here's what people asked most.
@@ -236,6 +258,7 @@ Is it a loan? No. Your client and our investors own the home together.
 Which homes? Freehold houses in England.
 How much do they need? A home deposit from 5%.
 How long before I hear back on a home? Usually within 24 hours.
+What do I earn? 0.40% of what the investors put in, £300 minimum, paid within 10 working days of completion.
 
 Got someone in mind? Register once and send them over.
 
@@ -278,7 +301,7 @@ Who else in your office meets clients like this? Would you mind passing them my 
 Here's what happens now:
 
 1. We check your firm on the FCA Register.
-2. I call you, usually within one working day.
+2. That takes up to two working days. Then I call you.
 3. You send your first client. We can do it together on the phone.
 
 Already have someone in mind? Pick a time and bring their numbers.
@@ -380,7 +403,7 @@ Alex`,'Register as a broker'],
 
 Thank you. Your client is with us, and their case number is [case number].
 
-What happens next: we call them within one working day and check their numbers. Then you get a yes or a next step from me.
+What happens next: we contact them within two working days and check their numbers. Then you get a yes or a next step from me.
 
 You don't need to chase. I'll email you every time it moves.
 
@@ -404,11 +427,11 @@ We need one thing to keep case [case number] moving:
 Please upload it through the secure link, not by email. The sooner we have it, the sooner it moves.
 
 Alex`,'Upload it securely'],
-'BR-14':['cio','The day they get the keys','Keys handed over','And your fee is on its way',`Hi [first name],
+'BR-14':['cio','The day they get the keys','Keys handed over','And your commission is on its way',`Hi [first name],
 
 Case [case number] is complete. Your client has the keys.
 
-Your fee of [YOUR BROKER FEE] will be paid by [date].
+Your commission of [amount] will be with you within 10 working days.
 
 Thank you for trusting us with them.
 
@@ -429,10 +452,40 @@ One question: has anyone told you this month that they don't want to pay interes
 If yes, reply "yes" and I'll call you.
 If no, have a good month.
 
-Alex`,'Refer a client']
+Alex`,'Refer a client'],
+'BR-17':['cio','Straight away','Your booklet is here','The client you had to turn away',`Hi [first name],
+
+Here's your booklet. It takes about five minutes.
+
+If you only read one page, make it page 6. It has five lines you can use with a client word for word.
+
+Alex
+Bayuti`,'Open the booklet'],
+'BR-18':['cio','Day 2, only if they ticked yes to emails','Did you get to page 6?','One line to try this week',`Hi [first name],
+
+Here's the line from page 6 worth trying first:
+
+"You don't have to borrow. Investors can buy the home with you."
+
+Say it to the next client who doesn't want to pay interest, and see what they ask.
+
+If you'd like to try it with a real client's numbers, the calculator takes a minute.
+
+Alex`,'Try the calculator'],
+'BR-19':['cio','Day 6, only if they ticked yes, last one','What one client is worth','A quick sum',`Hi [first name],
+
+A client buys a £250,000 home with £25,000 down. Investors put in £225,000.
+
+You earn £900 when they complete, paid within 10 working days.
+
+You send six details. We do the rest.
+
+This is the last email about the booklet. When you have someone in mind, you know where we are.
+
+Alex`,'Register as a broker']
 };
 const S=[
-{k:'linkedin',n:'LinkedIn',v:15,t:'We show up on LinkedIn',d:'Alex posts and messages. Ads run to brokers. Nobody goes on an email list until they register or ask for their numbers.',c:['LI-1','LI-2','LI-3','LI-6','LI-7','LI-8','LI-4','LI-5'],l:'Thanks for coming over from LinkedIn. Your registration is in.'},
+{k:'linkedin',n:'LinkedIn',v:15,t:'We show up on LinkedIn',d:'Alex posts and messages. Ads run to brokers. Nobody goes on an email list until they register or ask for their numbers.',c:['LI-1','LI-2','LI-3','LI-10','LI-6','LI-7','LI-8','LI-9','LI-4','LI-5'],l:'Thanks for coming over from LinkedIn. Your registration is in.'},
 {k:'sales_call',n:'Sales calls',v:30,t:'We call brokers in our cities',d:'Bradford, Birmingham, London and Manchester. One question, one minute. Email only if they say yes.',c:['SC-1','SC-2','SC-3'],l:'Good to talk to you the other day. Your registration is in.'},
 {k:'network',n:'Networks and clubs',v:20,t:'We go through their network',d:'One yes from a network reaches many brokers at once. It takes longer, so start this first.',c:['NC-1','NC-2','NC-3'],l:'Thanks for finding us through your network. Your registration is in.'},
 {k:'buyer',n:'Our buyers\' brokers',v:10,t:'We ask the buyers we already have',d:'The warmest route. The broker already has a client with us.',c:['BB-1','BB-2','BB-3'],l:'Thanks for staying involved with your client. Your registration is in.'},
@@ -441,7 +494,8 @@ const P=[
 {h:'They registered',q:'Best result. Get to a first client in 14 days.',bg:'#2BE08F',c:['BR-1','BR-2','BR-3','BR-4','BR-5'],s:'Stops when they send a client. Alex also calls on day 1 and day 3.'},
 {h:'They started, then stopped',q:'They gave an email but didn\'t finish.',bg:'#FFD84D',c:['BR-6','BR-7'],s:'Stops when they finish. Then they join the first path.'},
 {h:'They used the calculator',q:'They asked us to email the numbers.',bg:'#C3CBFF',c:['BR-8','BR-9','BR-10'],s:'Stops when they register. Then they join the first path.'},
-{h:'They left',q:'No email address, so no emails.',bg:'#DADCE8',c:['LI-5'],s:'They see this ad for 30 days, then we stop.'}];
+{h:'They took the booklet',q:'Interested, but no client yet.',bg:'#FFC9DD',c:['BR-17','BR-18','BR-19'],s:'Stops when they register. Then they join the first path.'},
+{h:'They left',q:'No email address, so no emails.',bg:'#DADCE8',c:['LI-9','LI-5'],s:'They see these ads for 30 days, then we stop.'}];
 const $=i=>document.getElementById(i),esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let cur=S[0],openId='';
 const card=i=>{const m=M[i],t=T[m[0]];return `<button type="button" class="card" data-m="${i}"><span class="meta"><span class="tag" style="background:${t[1]};color:${t[2]}">${t[0]}</span><span>${i}</span></span><span class="when">${esc(m[1])}</span><strong>${esc(m[2])}</strong>${m[3]?`<em>${esc(m[3])}</em>`:''}<span class="open">Read it</span></button>`};

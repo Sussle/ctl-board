@@ -25,6 +25,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <div style="display: flex; flex-direction: column; gap: 4px; font-weight: 600">
 <button type="button" onClick="{{ goCases }}" style="text-align: left; font: inherit; border: 0; border-radius: 8px; padding: 12px; min-height: 46px; cursor: pointer; color: #ffffff; background: {{ casesBg }}">My cases</button>
 <button type="button" onClick="{{ goRefer }}" style="text-align: left; font: inherit; border: 0; border-radius: 8px; padding: 12px; min-height: 46px; cursor: pointer; color: #ffffff; background: {{ referBg }}">Refer a client</button>
+<button type="button" onClick="{{ goPay }}" style="text-align: left; font: inherit; border: 0; border-radius: 8px; padding: 12px; min-height: 46px; cursor: pointer; color: #ffffff; background: {{ payBg }}">Commission</button>
+<button type="button" onClick="{{ goRes }}" style="text-align: left; font: inherit; border: 0; border-radius: 8px; padding: 12px; min-height: 46px; cursor: pointer; color: #ffffff; background: {{ resBg }}">Resources</button>
 <a href="calculator.html" style="color: #ffffff; text-decoration: none; padding: 12px">Calculator</a>
 <a href="what-to-send.html" style="color: #ffffff; text-decoration: none; padding: 12px">What to send</a>
 <a href="index.html" style="color: #ffffff; text-decoration: none; padding: 12px">Log out</a>
@@ -68,6 +70,31 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 </div>
 </div>
 </sc-if>
+<sc-if value="{{ onPay }}">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div><h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 28px; line-height: 1.2">Commission</h1><div style="font-size: 14px; color: #4B4B63; margin-top: 4px">Sample clients, dates and amounts for illustration</div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px">
+<sc-for list="{{ tiles }}" as="t"><div style="background: {{ t.bg }}; color: {{ t.fg }}; border-radius: 12px; padding: 22px"><div style="font-weight: 600">{{ t.k }}</div><div style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 34px; line-height: 1.2; margin: 6px 0">{{ t.v }}</div><div style="font-size: 15px">{{ t.n }}</div></div></sc-for>
+</div>
+<div style="overflow-x: auto; background: #ffffff; border-radius: 12px">
+<table class="cases" style="width: 100%; min-width: 640px; text-align: left">
+<thead><tr><th scope="col" style="width: 28%; padding: 14px 20px; font-size: 14px; color: #4B4B63">Client</th><th scope="col" style="width: 20%; padding: 14px 12px; font-size: 14px; color: #4B4B63">You earn</th><th scope="col" style="width: 22%; padding: 14px 12px; font-size: 14px; color: #4B4B63">Investors put in</th><th scope="col" style="width: 30%; padding: 14px 20px 14px 12px; font-size: 14px; color: #4B4B63">Payment</th></tr></thead>
+<tbody><tr data-for="pays" data-as="y"><th scope="row" style="padding: 16px 20px">{{ y.name }}</th><td style="padding: 16px 12px"><strong>{{ y.fee }}</strong></td><td style="padding: 16px 12px">{{ y.amt }}</td><td style="padding: 16px 20px 16px 12px"><span style="display: inline-block; background: {{ y.bg }}; color: {{ y.fg }}; font-weight: 600; font-size: 15px; padding: 4px 12px; border-radius: 6px">{{ y.st }}</span></td></tr></tbody>
+</table>
+</div>
+<section style="background: #ffffff; border-radius: 12px; padding: 26px; display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 20px">How it works</h2><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px"><li>0.40% of what investors put in, with a £300 minimum</li><li>Paid within 10 working days of completion</li><li>Your client stays linked to you for 36 months</li><li>Home purchases only. No commission on investment products</li><li>[VAT: FINANCE TO CONFIRM]</li></ul></section>
+</div>
+</sc-if>
+
+<sc-if value="{{ onRes }}">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<div><h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 28px; line-height: 1.2">Resources</h1><p style="margin: 6px 0 0; max-width: 620px">Everything you need to talk to a client, and things you can pass on to them.</p></div>
+<sc-for list="{{ groups }}" as="g">
+<section style="display: flex; flex-direction: column; gap: 14px"><div><h2 style="margin: 0; font-size: 22px">{{ g.h }}</h2><p style="margin: 2px 0 0; color: #4B4B63">{{ g.d }}</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px"><sc-for list="{{ g.items }}" as="r"><div style="background: #ffffff; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 600; color: #4B4B63">{{ r.type }}</span><strong style="font-size: 19px; line-height: 1.25">{{ r.t }}</strong><span>{{ r.d }}</span><div style="margin-top: auto; padding-top: 8px"><sc-if value="{{ r.href }}"><a href="{{ r.href }}" style="display: inline-block; background: #2BE08F; color: #000A66; font-weight: 700; text-decoration: none; padding: 11px 18px; border-radius: 8px">Open</a></sc-if><sc-if value="{{ r.soon }}"><span style="display: inline-block; background: #F0F1FA; font-weight: 600; font-size: 15px; padding: 8px 14px; border-radius: 6px">Coming soon</span></sc-if></div></div></sc-for></div></section>
+</sc-for>
+</div>
+</sc-if>
 </main>
 </div>
 </template>
@@ -94,6 +121,15 @@ class Component extends DCLogic {
     const add = (label) => () => this.setState((p) => ({ cases: p.cases.map((x) => { if (x.id !== p.sel) return x; const docs = x.docs.map((d) => d.label === label ? { ...d, ok: true } : d), left = docs.filter((d) => !d.ok); return { ...x, docs, when: 'Just now', who: left.length ? 'You' : 'Bayuti', next: left.length ? 'Upload ' + left.map((d) => d.label.toLowerCase()).join(' and ') : 'Bayuti to check the documents' }; }) }));
     const field = (k, label, kind) => ({ id: 'n-' + k, label, kind, val: s.f[k], set: (e) => { const v = e.target.value; this.setState((p) => ({ f: { ...p.f, [k]: v }, err: '' })); } });
     return {
+      onPay: s.view === 'pay', onRes: s.view === 'res', payBg: s.view === 'pay' ? '#3446D6' : 'transparent', resBg: s.view === 'res' ? '#3446D6' : 'transparent',
+      goPay: () => this.setState({ view: 'pay' }), goRes: () => this.setState({ view: 'res' }),
+      tiles: [{ k: 'Paid this year', v: '£1,970', n: '2 completed homes', bg: '#2BE08F', fg: '#000A66' }, { k: 'If your open cases complete', v: '£1,800', n: 'Not owed until they do', bg: '#ffffff', fg: '#1A1A2E' }, { k: 'Your rate', v: '0.40%', n: '£300 minimum', bg: '#000F96', fg: '#ffffff' }],
+      pays: [['Fatima A', '£180,000', '£720', 'Paid 27 Aug', 1], ['James T', '£312,500', '£1,250', 'Paid 22 Oct', 1], ['Amira K', '£193,500', '£774', 'When it completes', 0], ['Sana and Yusuf R', '£256,500', '£1,026', 'When it completes', 0]].map(([name, amt, fee, st, ok]) => ({ name, amt, fee, st, bg: ok ? '#D3F8E5' : '#D9DCF7', fg: ok ? '#00472C' : '#000A66' })),
+      groups: [
+        { h: 'For you', d: 'Keep these to yourself. They are written for brokers.', items: [['Booklet', 'The client you had to turn away', 'What to say, what they ask, and what you earn.', 'guide.html'], ['Tool', 'Client calculator', 'Rent, share and your commission in a minute.', 'calculator.html'], ['Checklist', 'What to send', 'Documents by how your client earns.', 'what-to-send.html'], ['One page', 'Is it a yes?', 'Our criteria on one sheet for your desk.', ''], ['One page', 'How to tell a client you are paid', 'The exact words to use.', ''], ['One page', 'Shariah terms in plain English', 'Musharaka, Ijara and what they mean.', '']] },
+        { h: 'Short videos', d: 'Under ten minutes each.', items: [['4 minutes', 'Introduce a client in three minutes', 'The form, start to finish.', ''], ['8 minutes', 'How co ownership works', 'Written so you can share it with a client.', ''], ['5 minutes', 'What the RICS valuation means', 'Timing, and what happens if it comes in low.', '']] },
+        { h: 'To give your clients', d: 'Use these exactly as they are. They need sign off before anyone changes them.', items: [['A5 leaflet', 'Client leaflet', 'How it works, with your code on it.', ''], ['Email', 'Email for past clients', 'For people you have already had to turn away.', ''], ['Web page', 'Your own page', 'Clients apply and stay linked to you.', ''], ['A3 poster', 'QR poster for your office', 'One scan opens your page.', '']] }
+      ].map((g) => ({ ...g, items: g.items.map(([type, t, d, href]) => ({ type, t, d, href, soon: !href })) })),
       onCases: s.view === 'cases', onRefer: s.view === 'refer', casesBg: s.view === 'cases' ? '#3446D6' : 'transparent', referBg: s.view === 'refer' ? '#3446D6' : 'transparent',
       goCases: () => this.setState({ view: 'cases' }), goRefer: () => this.setState({ view: 'refer', err: '' }),
       filters: Object.keys(pass).map((k) => ({ label: k + ' (' + s.cases.filter(pass[k]).length + ')', on: s.filter === k, bg: s.filter === k ? '#000F96' : '#ffffff', fg: s.filter === k ? '#ffffff' : '#000F96', pick: () => this.setState({ filter: k }) })),
