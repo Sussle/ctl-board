@@ -1,0 +1,182 @@
+{
+ "day": "20261230",
+ "posts": {
+  "li1": {
+   "verdict": "fix",
+   "issues": [
+    "Headline 'Homes got cheaper' is not supported: the only source (Moneyfacts) is about mortgage rates, and Lloyds (2 Oct 2026) shows average prices ROSE 0.5% to £299,131. Misleading.",
+    "'For most buyers, the biggest cost of a home is not the home. It is the interest.' and tile 'The home is not the expensive part.' are unsourced and overstated (at around 6% over 25 years, total interest is usually less than the amount borrowed). Not fair, clear and not misleading.",
+    "Figures checked OK: 5.91% (up from 5.89%), highest since November 2023; 2 and 5 year fixes 5.97%/5.98%, more than one point higher than a year ago."
+   ],
+   "suggested": "Headline: \"Mortgage rates went up. Again.\" | Replace 'So the price tag on the house wobbles. The price tag on the money does not.\\n\\nHere is the part nobody puts in the brochure: for most buyers, the biggest cost of a home is not the home. It is the interest.' with 'The price tag on the house gets the headlines. The price tag on the money gets the monthly payment.\\n\\nHere is the part nobody puts in the brochure: over a 25 year mortgage, the interest can add up to tens of thousands of pounds on top of the price of the home.' | Tile big line: \"The money got more <u>expensive</u>.\""
+  },
+  "li2": {
+   "verdict": "fix",
+   "issues": [
+    "'the price can fall and the bill can still go up': Lloyds says average prices rose 0.5% to £299,131; the ratio fell because earnings rose 4.5%. Prices did not fall.",
+    "All other figures checked OK: ratio 7.3 down from 7.6, lowest since 2015; repayment £1,100 to £1,157 (+£57). Source dated 2 Oct 2026, so not new news; fine as stated."
+   ],
+   "suggested": "Replace 'That is the trick of a system built on borrowing: the price can fall and the bill can still go up.' with 'That is the trick of a system built on borrowing: homes can get more affordable against pay and the monthly bill can still go up.'"
+  },
+  "li3": {
+   "verdict": "fix",
+   "issues": [
+    "Misattribution: Resolution Foundation splits growth between the young person's own benefit unit (them and any partner) and 'the rest of the household'. The 50% (and 86% for 20 to 24s) is from the rest of the household, so it does not include partners. Copy says 'people other than the young person' and 'parents, partners or flatmates'."
+   ],
+   "suggested": "Replace 'came from people other than the young person' with 'came from other people in the household, not from the young person or their partner'. Replace 'It belongs to the parents, partners or flatmates they live with.' with 'It comes from the parents, relatives or flatmates they live with.' Tile small line: \"50% of household income growth for 20 to 29s came from others in the household.\""
+  },
+  "li4": {
+   "verdict": "pass",
+   "issues": [
+    "All figures match Bird & Co via Financial Reporter (6 Jul 2026): almost 3.8m 20 to 34s, highest since 1996; close to three in ten vs roughly one in five; population up less than 4%, living at home grew more than ten times as quickly. Poll is fair."
+   ],
+   "suggested": ""
+  },
+  "fb1": {
+   "verdict": "pass",
+   "issues": [
+    "Figures match MaPS: one in three UK adults turn down wedding events (stag/hen, engagement) due to cost; 40% of 25 to 34s; guests spend £613 on average (down 11% from £692). Tone supportive, no pressure."
+   ],
+   "suggested": ""
+  },
+  "fb2": {
+   "verdict": "pass",
+   "issues": [
+    "51% and 66% match Barclays/Opinium via ITV (2,000 UK adults, 27 Nov to 1 Dec). Survey was about Christmas/Boxing Day sales; copy applying it to January sales is reasonable. BNPL caution is good practice."
+   ],
+   "suggested": ""
+  },
+  "fb3": {
+   "verdict": "fix",
+   "issues": [
+    "Misstated figure: Resolution Foundation's 4% is the housing cost burden of the household as a whole (parents often charge little or no rent), not the share of the young person's own income. Headline, copy and tile present it as the young person's own spend.",
+    "32% for 20 to 24 private renters, 2022 to 24, checked OK."
+   ],
+   "suggested": "Headline: \"Living at home? Your household's housing costs may be just 4% of its income. Use the gap\" | Copy: replace 'Those living with their parents spend about 4% (Resolution Foundation, 2022 to 24).' with 'For those living with their parents, the whole household spends about 4% of its income on housing (Resolution Foundation, 2022 to 24).' | Tile small line: \"Housing costs as a share of income, ages 20 to 24: renting privately vs the household when living with parents.\""
+  },
+  "fb4": {
+   "verdict": "pass",
+   "issues": [
+    "44% matches Simply Business via Property118 ('nearly half of renters (44%) have taken on a pet' since the Act came into force in May). Sample size not given by the source. Practical tips are fair (tenants have the right to request a pet; landlords cannot unreasonably refuse)."
+   ],
+   "suggested": ""
+  },
+  "ig1": {
+   "verdict": "pass",
+   "issues": [
+    "£20,604, £278 per guest and 41% under 60 guests all match Bridebook."
+   ],
+   "suggested": ""
+  },
+  "ig2": {
+   "verdict": "pass",
+   "issues": [
+    "Rightmove: Law Castle, West Kilbride, Ayrshire, 6 bed, offers over £900,000; Lancashire farm (Rossendale, OIEO £775,000); Georgian mansion in Dunfermline (Fife). Meme is first person 'me', no real person implied."
+   ],
+   "suggested": ""
+  },
+  "ig3": {
+   "verdict": "pass",
+   "issues": [
+    "30.4 vs EU 26.2 (2024, Bank of Spain) and 44.3% of 26 to 34s (2025, official figures) match Khaleej Times. Note: the 44.3% is a 2025 figure while the reveal says 2024; the source name (Bank of Spain) is not on the story tiles, only in the source list. S label names INE, which the article does not name; consider 'Bank of Spain and official figures via Khaleej Times'. Story 4 'Own a home without owing anyone' is a CTA, not the standard line."
+   ],
+   "suggested": ""
+  },
+  "ig4": {
+   "verdict": "pass",
+   "issues": [
+    "Moneyfacts: 95% LTV deals 474 to 513 month on month; average LTV record 79.42%. Caution about bigger loans is balanced."
+   ],
+   "suggested": ""
+  },
+  "cli1": {
+   "verdict": "fix",
+   "issues": [
+    "Barclays figures checked OK (22%, 24%, 30%, 25%).",
+    "'rent pays for a home you will never own' is an absolute, overstated claim (many renters go on to buy). Fair comparison rule.",
+    "CrowdtoLive® explanation includes the rent can change disclosure; p:1 correct; investors mentioned without invitation (allowed)."
+   ],
+   "suggested": "Replace 'rent pays for a home you will never own.' with 'rent pays for a home you do not own.'"
+  },
+  "cli2": {
+   "verdict": "pass",
+   "issues": [
+    "28 months and 'can approach three years' in London match Bird & Co. Rent can change disclosed, p:1 correct. Sign off note: 'changes the starting line' implies the deposit problem is solved; buying a share still needs money up front, so Anouar/SJ should confirm this is fair for the product's minimum share."
+   ],
+   "suggested": ""
+  },
+  "cli3": {
+   "verdict": "fix",
+   "issues": [
+    "31% and 35.4% (2026 to date) match Barclays Property Insights.",
+    "'you never really finish negotiating' is overstated: a mortgage ends when it is repaid. Also CrowdtoLive® rent can change too, so contrast with 'Same house, new bill' needs care; the disclosure is present, keep it."
+   ],
+   "suggested": "Replace 'That is the hidden cost of owning with a loan: you never really finish negotiating.' with 'That is the hidden cost of owning with a loan: you keep coming back to the negotiating table until the loan is paid off.'"
+  },
+  "cli4": {
+   "verdict": "fix",
+   "issues": [
+    "GfK figures OK: major purchase index minus 19, down 2 on November, 8 lower than last December.",
+    "'What is missing is the confidence to take on that much debt' presents an inference as if GfK showed it; GfK's index is about big purchases generally, not homes or debt."
+   ],
+   "suggested": "Replace 'Plenty of people still want to own a home. What is missing is the confidence to take on that much debt.' with 'Plenty of people still want to own a home. For many, taking on that much debt in this mood is a big ask.'"
+  },
+  "cfb1": {
+   "verdict": "pass",
+   "issues": [
+    "First time buyer ratio 5.9, down from 6.1 matches Lloyds (published 2 Oct 2026). Explainer includes rent can change disclosure; p:1 correct; Shariah compliant used about CrowdtoLive® only."
+   ],
+   "suggested": ""
+  },
+  "cfb2": {
+   "verdict": "pass",
+   "issues": [
+    "15% (one in seven) Gen Z plan to buy in 2027 matches Barclays Property Insights (22 Dec 2026). Rent change disclosed; p:1 correct. Sign off to confirm the Bayuti Score description and 'we explain how before you start' are accurate."
+   ],
+   "suggested": ""
+  },
+  "cfb3": {
+   "verdict": "pass",
+   "issues": [
+    "Eurofound: 'just 40% of young people living with their parents state they would choose that arrangement if given an alternative' matches (Eurofound cites no underlying source or age range). Rent change disclosed; p:1 correct."
+   ],
+   "suggested": ""
+  },
+  "cfb4": {
+   "verdict": "pass",
+   "issues": [
+    "£575 a month (students who pay rent) and 61% struggle at least some of the time match Save the Student 2026. Tone gentle, no pressure. Rent change disclosed; p:1 correct."
+   ],
+   "suggested": ""
+  },
+  "ctl1": {
+   "verdict": "pass",
+   "issues": [
+    "'Around three in five adults aged 18 to 40 have lived with parents or relatives to save for their first home' matches OneFamily (about 3,000 adults). No product explanation, p:0 fine."
+   ],
+   "suggested": ""
+  },
+  "ctl2": {
+   "verdict": "pass",
+   "issues": [
+    "No figures. Explains CrowdtoLive® with rent can change disclosure; p:1 correct; investors mentioned without invitation."
+   ],
+   "suggested": ""
+  },
+  "ctl3": {
+   "verdict": "pass",
+   "issues": [
+    "No figures. App and Bayuti Score product claims, p:1 correct; sign off to confirm the Score inputs (deposit, income, local prices) are accurate. Rent change disclosed."
+   ],
+   "suggested": ""
+  },
+  "ctl4": {
+   "verdict": "pass",
+   "issues": [
+    "No figures. Product explanation with rent can change disclosure; p:1 correct; standard line exact."
+   ],
+   "suggested": ""
+  }
+ },
+ "summary": "24 posts reviewed; all 15 source URLs opened. 17 pass, 7 fix, 0 hold. No investment invitations; every CrowdtoLive® explainer has the rent on the unowned share can change disclosure and p:1; standard line exact wherever used; no dash symbols in copy (only in URLs); ® present everywhere except hashtags (#CrowdtoLive, unavoidable). Fixes: li1 (headline 'Homes got cheaper' contradicts Lloyds, prices rose 0.5%; interest 'biggest cost' claim overstated), li2 (prices did not fall), li3 (RF 'rest of household' excludes partners), fb3 (RF 4% is the household's housing cost burden, not the young person's), cli1 ('never own' absolute), cli3 ('never finish negotiating' overstated), cli4 (debt inference attributed to GfK). Facebook posts are all Page posts. Hooks H checked: all match sources."
+}
