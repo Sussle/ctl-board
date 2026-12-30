@@ -54,3 +54,15 @@ The boards for those 8 days already exist as news/xmas-YYYY-MM-DD.html (images i
 3. Delete only the PNGs directly inside news/img/, then run python3 news/tools/export_visuals.py (default page and folder) and push.
 4. In the summary, say how many of the day's posts are already approved by SJ, and only flag news that makes a prepared post wrong or insensitive.
 Keep the "Christmas week" tab in the board nav until the cycle starting 28 December has ended, then remove it on 29 December.
+
+## CrowdtoLive® account playbook (Fofee, 30 Dec 2026)
+Why: the CrowdtoLive® LinkedIn posts from 22 to 24 Dec got 4 to 18 impressions and 0 or 1 click each. Every post opened with a statistic and a source in brackets, then explained the product step by step. That reads like a report, and nobody stops for it. From now on every CrowdtoLive® post (cli, cfb, cig) follows these rules. They override the CrowdtoLive® channel lines above wherever they disagree.
+- Open with a person, a feeling or a moment, never a statistic. The first line is under 12 words and should make a renter nod, smile or wince, for example "Your landlord had a better year than you." or "Nobody dreams of a bigger box room."
+- Talk to our people: renters aged 25 to 40, families saving for a deposit, Muslim households who want a home without interest, adults back living with their parents. Use "you", their words and their moments: the landlord's WhatsApp, the viewing with 30 other people, the box room, hosting Eid or Christmas in someone else's house, the deposit savings that keep getting raided.
+- At most one statistic per post, placed in the middle as the punchline. Move the source to a last line ("Source: Barclays") instead of brackets mid sentence.
+- Use formats that get replies: this or that, fill in the blank ("The first thing I will do in my own home is ___"), myth versus fact, a five line mini story, a swipe carousel (a LinkedIn document post), a poll with funny but fair options, "things nobody tells you about buying". End every post with an easy question that takes two seconds to answer.
+- The product is the payoff in one or two lines, not a four step explainer every time. The full "how CrowdtoLive® works" explainer appears at most once per board per account, and keeps p:1.
+- Images: faces and real moments (keys in a hand, moving boxes, a child's drawing on a fridge, a front door), and a short big line of 7 words or fewer. No figure on the image unless the figure is the joke.
+- Cut corporate words: affordability, solution, proposition, journey, leverage, unlock. Three hashtags at most.
+- Reach: add this cc note to every CrowdtoLive® LinkedIn card: ['fix','Reach: ask Alex, Anouar and three teammates to like and leave a real comment within the first hour, and reshare from their own profiles.'] Small company pages are shown to very few people unless the first hour brings reactions.
+- Do not reuse an opener, joke or statistic from the last 3 archived boards.
