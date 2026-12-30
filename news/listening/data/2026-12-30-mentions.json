@@ -1,0 +1,25 @@
+{
+ "date": "2026-12-30",
+ "kind": "mentions",
+ "note": "Morning scan. Searched Bayuti, CrowdtoLive®, Crowd to Live, Elite Capital and Management Services, ECMS, Amana, Wakala, Namyia and Taddart by Bayuti, the Google Play and Trustpilot listings, the certifier register, news, scam and complaint searches, forums, and halal and fractional property conversations. Two new low priority mentions, both neutral. Still open: the certifier register page for Bayuti (stored copy) still shows the main Bayuti certificate as expired on 23 December and Bayuti Home as review pending, with no renewal; the register list now shows the Bayuti entry as review pending. The 24 December risk and its action stay open until SJ confirms the renewal. Google Play still shows 29 reviews in the header (27 in the ratings section), last updated 23 December, with the £50 wording. Trustpilot still shows 4.5 from 63 reviews, newest from 16 December, and the October one star review still has no reply. The old crowdtolive.com address now redirects to our CrowdtoLive® page on bayuti.com. Other results were items already logged or unrelated companies with similar names (Bayut, CrowdLIVE, Elite Capital & Co). No new news, Reddit or social posts named us.",
+ "items": [
+  {
+   "title": "Barakah Hub article on home buying options lists CrowdtoLive® among shared ownership providers",
+   "source": "Barakah Hub (repost of a MuslimMatters article)",
+   "date": "2025-08-31",
+   "url": "https://barakahhub.com/to-buy-or-not-to-buy-that-is-the-question-an-analysis-of-possible-ho/",
+   "sentiment": "neutral",
+   "summary": "A long piece weighing up ways for Muslims to buy a home names CrowdtoLive® once, in a list of shared ownership providers next to WayHome, Keyzy and others. It gives no details about us, but says shared ownership products in general are not FCA regulated, cost more than a mortgage or home purchase plan, and can have long waiting lists. It does not mention Bayuti.",
+   "action": "No reply needed. Ask Anouar whether being grouped with general shared ownership is a fair description of CrowdtoLive®; if not, Fofee could ask the author to add a line that CrowdtoLive® is now part of Bayuti, with wording SJ has checked."
+  },
+  {
+   "title": "Other Finance real estate category page carries the Bayuti listing",
+   "source": "Other Finance",
+   "date": "2026-12-30",
+   "url": "https://otherfinance.co.uk/learn/category/real-estate",
+   "sentiment": "neutral",
+   "summary": "The real estate section of Other Finance shows the same Bayuti entry as its directory: Bayuti as a trading name of Elite Capital and Management Services Limited, Shariah compliant home investing from £50, Namyia for homes bought by CrowdtoLive® homebuyers and Taddart for social housing, and a note that investments are not covered by the FSCS. The details match our current wording.",
+   "action": "No action. The fee and FCA points on the main Other Finance review (logged 16 December) are still the ones to correct."
+  }
+ ]
+}
