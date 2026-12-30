@@ -2,6 +2,16 @@
 
 Live link: https://sussle.github.io/ctl-board/news/  (hosted from this folder by GitHub Pages)
 
+## READ THIS FIRST: NO MORE REPORTING (Fofee, 30 Dec 2026)
+The boards still read like a news report. That is now the one thing a post must never be. News is only raw material; no post may simply summarise a report or open with "X found Y%".
+Every board, per account (12 posts each), is this mix:
+- 4 OPINION / HOT TAKES: a strong first person view from Bayuti or CrowdtoLive®, starting "Unpopular opinion:", "Hot take:", "Controversial, but", "Say it with us:" or a blunt statement. One idea, said with attitude.
+- 3 RAGE BAIT: built to start an argument in the comments (see the RAGE BAIT, GENERATION RAGE and AVOCADOS sections below).
+- 3 INFOGRAPHICS: the image IS the post. One huge number, a then versus now, a this versus that, a "what £X buys you in London versus elsewhere", a ranking or a calculator sum. Use carousel tiles for steps; keep the caption short and cheeky. Every number sourced on the card.
+- 2 GOSSIP: our audience loves gossip. Who bought what and where: celebrity and footballer homes, reality TV stars' property moves, royal and billionaire property news, influencer house tours, viral landlord and neighbour dramas, estate agent listings that broke the internet, the most outrageous London rentals. Spin each one back to our reader ("A footballer just paid £Xm for a Hampstead mansion. You just paid £1,900 for a box room in Zone 3."). Gossip rules: only stories already reported by reputable outlets, with the source link on the card; no speculation, no rumours presented as fact, no private individuals, no mocking appearance, faith, family or relationships; the jab is at the price, the system or the absurdity, never a personal attack.
+Tag each post's format in fmt so the mix is visible on the board, starting fmt with "Opinion:", "Rage bait:", "Infographic:" or "Gossip:".
+Research step: run at least 3 searches just for gossip (celebrity property, viral property story UK, London rental listing viral) and at least 2 for infographic data.
+
 Each morning, ready by 08:45 London, for the cycle 12:00 today to 11:59 tomorrow:
 
 1. Archive yesterday: copy news/index.html and news/img/ into news/archive/<yesterday YYYY-MM-DD>/ (keep relative paths working).
