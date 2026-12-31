@@ -16,6 +16,7 @@ Draft landing page, calculator, registration and portal for mortgage brokers (Cr
 | Client page: agree, send documents | `crm/client.html` |
 | Admin console, clickable (internal, delete before launch) | `crm/admin.html` |
 | Every rule and all sample data, for both consoles | `crm/rules.js` |
+| Weekly targets for Marketing and Sales (internal, delete before launch) | `targets.html` |
 | Project plan for the CEO (internal, delete before launch) | `plan.html`, tasks in `plan-data.js` |
 | Free booklet page | `guide.html` |
 | Booklet, 12 pages A5 | `The-client-you-had-to-turn-away.pdf` |
@@ -35,6 +36,9 @@ Open `index.html` through any web server. There is no build step.
 
 ## Before this goes live
 
+- "Book a call" opens an email to brokers@bayuti.com. Swap it for the Sales calendar link, and check the address exists.
+- "Interest free" in the hero needs Compliance.
+
 - Fill every `[PLACEHOLDER]`: Bayuti contact and VAT on commission.
 - Confirm the commission: 0.40% of what investors put in, £300 minimum, paid within 10 working days of completion, client linked for 36 months. Taken from the broker portal design of 17 December 2026.
 - Replace the "Draft for review" line on the back page of the booklet.
@@ -44,7 +48,7 @@ Open `index.html` through any web server. There is no build step.
 - Confirm the document list with Operations.
 - Compliance to confirm these pages can run without the FCA risk warning.
 - Check the comparison figures again. They were gathered on 29 December 2026.
-- Delete `plan.html`, `plan-data.js`, `crm/`, `lead-flow.html`, `journey-map.html` (a redirect) and the yellow review bar in `index.html`.
+- Delete `plan.html`, `targets.html`, `plan-data.js`, `crm/`, `lead-flow.html`, `journey-map.html` (a redirect) and the yellow review bar in `index.html`.
 - Remove the `noindex` tag from each page.
 
 ## Still to build for the lead flow

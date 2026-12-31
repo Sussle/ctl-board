@@ -20,8 +20,10 @@ a:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
 </head>
 <body>
 <!-- REVIEW BAR: delete before launch -->
-<nav aria-label="Review" style="background: #FFD84D; color: #1A1A2E; font: 15px/1.4 Figtree, system-ui, sans-serif; padding: 0 24px; display: flex; gap: 22px; align-items: center; overflow-x: auto"><strong style="white-space: nowrap">Draft for review</strong><a href="index.html" style="color: #000A66; font-weight: 700; padding: 11px 0; white-space: nowrap" aria-current="page">Landing page</a><a href="lead-flow.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Lead flow and emails</a><a href="guide.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Booklet</a><a href="calculator.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Calculator</a><a href="what-to-send.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">What to send</a><a href="register.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Registration</a><a href="crm/verify.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Verification</a><a href="crm/login.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Broker log in</a><a href="crm/broker.html?as=BAY-4471" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Broker portal</a><a href="crm/admin.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Admin console</a><a href="plan.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Project plan</a></nav>
+<nav aria-label="Review" style="background: #FFD84D; color: #1A1A2E; font: 15px/1.4 Figtree, system-ui, sans-serif; padding: 0 24px; display: flex; gap: 22px; align-items: center; overflow-x: auto"><strong style="white-space: nowrap">Draft for review</strong><a href="index.html" style="color: #000A66; font-weight: 700; padding: 11px 0; white-space: nowrap" aria-current="page">Landing page</a><a href="lead-flow.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Lead flow and emails</a><a href="guide.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Booklet</a><a href="calculator.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Calculator</a><a href="what-to-send.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">What to send</a><a href="register.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Registration</a><a href="crm/verify.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Verification</a><a href="crm/login.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Broker log in</a><a href="crm/broker.html?as=BAY-4471" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Broker portal</a><a href="crm/admin.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Admin console</a><a href="plan.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Project plan</a><a href="targets.html" style="color: #1A1A2E; font-weight: 500; padding: 11px 0; white-space: nowrap">Targets</a></nav>
 <!-- /REVIEW BAR -->
+<div id="app"></div>
+<template id="view">
 <div style="background: #000F96; color: #1A1A2E; font-family: Figtree, system-ui, sans-serif; font-size: 18px; line-height: 1.45">
 
 
@@ -29,6 +31,7 @@ a:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
 <nav aria-label="Main" style="max-width: 1280px; margin: 0 auto; padding: 16px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; font-size: 16px">
 <img src="img/bayuti-logo-white.png" alt="Bayuti" style="display: block; width: 96px; height: 32px">
 <div style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 300px; font-weight: 500">
+<a href="#check" style="color: #ffffff; text-decoration: none; padding: 10px 0">Check a deal</a>
 <a href="#different" style="color: #ffffff; text-decoration: none; padding: 10px 0">What's different</a>
 <a href="#process" style="color: #ffffff; text-decoration: none; padding: 10px 0">The process</a>
 <a href="#commission" style="color: #ffffff; text-decoration: none; padding: 10px 0">What you earn</a>
@@ -49,9 +52,34 @@ a:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
 <div style="max-width: 560px; display: flex; flex-direction: column; gap: 26px; align-items: flex-start">
 <p style="margin: 0; font-weight: 600; color: #2BE08F">CrowdtoLive® by Bayuti, for mortgage brokers</p>
 <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(42px, 5.6vw, 72px); line-height: 1.04">Own together. Owe no one.</h1>
-<p style="margin: 0; font-size: 22px; line-height: 1.35; max-width: 440px">The way to buy a home your clients didn't know they had.</p>
-<a href="register.html" style="background: #2BE08F; color: #000A66; text-decoration: none; font-weight: 700; font-size: 19px; padding: 17px 30px; border-radius: 8px">Refer your first client</a>
+<p style="margin: 0; font-size: 22px; line-height: 1.35; max-width: 440px">Interest free home finance for the clients who say no to a mortgage. Check a deal in seconds.</p>
+<a href="#check" style="background: #2BE08F; color: #000A66; text-decoration: none; font-weight: 700; font-size: 19px; padding: 17px 30px; border-radius: 8px">Check a deal</a><a href="mailto:brokers@bayuti.com?subject=Book%20a%20call" style="color: #ffffff; font-weight: 700; padding: 10px 0">Or book a call</a>
 </div>
+</div>
+</section>
+
+<section id="check" style="background: #F0F1FA; padding: 72px clamp(20px, 4vw, 40px)">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div><h2 style="margin: 0; color: #000F96; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05">Got a deal? Check it now.</h2><p style="margin: 12px 0 0; font-size: 21px">Three numbers. Yes or no, straight away. No sign up.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<form style="flex: 1 1 380px; min-width: 0; background: #ffffff; border-radius: 14px; padding: clamp(22px, 3vw, 32px); display: flex; flex-direction: column; gap: 18px">
+<sc-for list="{{ fields }}" as="f"><div style="display: flex; flex-direction: column; gap: 7px"><label for="{{ f.id }}" style="font-weight: 600">{{ f.label }}</label><input id="{{ f.id }}" type="text" inputmode="numeric" autocomplete="off" value="{{ f.show }}" onChange="{{ f.type }}" style="width: 100%; box-sizing: border-box; height: 54px; font: inherit; font-size: 20px; font-weight: 700; padding: 0 14px; border: 1px solid #8386A8; border-radius: 8px; color: #1A1A2E; background: #ffffff"></div></sc-for>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 7px"><label for="ptype" style="font-weight: 600">Type of home</label><select id="ptype" value="{{ ptype }}" onChange="{{ setType }}" style="height: 50px; font: inherit; padding: 0 10px; border: 1px solid #8386A8; border-radius: 8px; background: #ffffff; color: #1A1A2E"><option value="house">Freehold house</option><option value="lease">Leasehold house</option><option value="flat">Flat or maisonette</option><option value="offplan">Off plan new build</option><option value="shared">Shared ownership</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 7px"><label for="where" style="font-weight: 600">Where is it?</label><select id="where" value="{{ where }}" onChange="{{ setWhere }}" style="height: 50px; font: inherit; padding: 0 10px; border: 1px solid #8386A8; border-radius: 8px; background: #ffffff; color: #1A1A2E"><option value="eng">England</option><option value="other">Scotland, Wales or NI</option></select></div>
+</div>
+</form>
+<div aria-live="polite" style="flex: 1 1 460px; min-width: 0"><sc-if value="{{ yes }}"><div style="background: #2BE08F; color: #000A66; border-radius: 14px; padding: clamp(24px, 4vw, 38px); height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; justify-content: center">
+<h3 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.08">Yes. We can look at this deal.</h3>
+<div><div style="font-size: 18px">You earn when they get the keys</div><div style="font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(40px, 5vw, 60px); line-height: 1.1">{{ earn }}</div><div style="font-size: 16px">0.40% of the {{ share }} we fund, £300 minimum</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; font-weight: 700"><a href="register.html" onClick="{{ keep }}" style="background: #000F96; color: #ffffff; text-decoration: none; padding: 15px 26px; border-radius: 8px">Submit this deal</a><a href="mailto:brokers@bayuti.com?subject=Book%20a%20call" style="color: #000A66; padding: 15px 8px">Book a call</a></div></div></sc-if>
+<sc-if value="{{ no }}"><div style="background: #FFD84D; color: #1A1A2E; border-radius: 14px; padding: clamp(24px, 4vw, 38px); height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; justify-content: center">
+<h3 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.08">{{ title }}</h3>
+<p style="margin: 0; font-size: 21px; line-height: 1.35">{{ plan }}</p>
+<div style="background: #ffffff; border-radius: 10px; padding: 16px 18px"><strong style="display: block; font-size: 18px">You can still get paid</strong>They stay linked to you for 36 months. When they buy with us, you earn.</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; font-weight: 700"><a href="register.html" onClick="{{ keep }}" style="background: #000F96; color: #ffffff; text-decoration: none; padding: 15px 26px; border-radius: 8px">Submit them anyway</a><a href="mailto:brokers@bayuti.com?subject=Book%20a%20call" style="color: #000A66; padding: 15px 8px">Book a call</a></div></div></sc-if></div>
+</div>
+<p style="margin: 0; font-size: 15px; color: #4B4B63">A quick guide, not an offer or a decision. We check everything after you submit. <a href="calculator.html">Open the full calculator</a></p>
 </div>
 </section>
 
@@ -71,11 +99,11 @@ a:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
 <div style="flex: 1 1 460px; min-width: 0; box-sizing: border-box; padding: 64px clamp(24px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; gap: 28px">
 <h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(38px, 4.8vw, 60px); line-height: 1.02">What's the process?</h2>
 <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 20px">
-<li style="display: flex; gap: 18px; align-items: flex-start"><span style="font-family: Unbounded, sans-serif; font-weight: 800; font-size: 20px; line-height: 44px; width: 44px; height: 44px; text-align: center; background: #000F96; color: #ffffff; border-radius: 6px; flex: none">1</span><div><strong style="display: block; font-size: 22px; line-height: 1.2">You send us your client</strong><span style="font-size: 18px">One short form, with their consent.</span></div></li>
-<li style="display: flex; gap: 18px; align-items: flex-start"><span style="font-family: Unbounded, sans-serif; font-weight: 800; font-size: 20px; line-height: 44px; width: 44px; height: 44px; text-align: center; background: #000F96; color: #ffffff; border-radius: 6px; flex: none">2</span><div><strong style="display: block; font-size: 22px; line-height: 1.2">We check their numbers</strong><span style="font-size: 18px">You get a yes or a next step.</span></div></li>
-<li style="display: flex; gap: 18px; align-items: flex-start"><span style="font-family: Unbounded, sans-serif; font-weight: 800; font-size: 20px; line-height: 44px; width: 44px; height: 44px; text-align: center; background: #000F96; color: #ffffff; border-radius: 6px; flex: none">3</span><div><strong style="display: block; font-size: 22px; line-height: 1.2">They choose a home</strong><span style="font-size: 18px">You hear back, usually within 24 hours.</span></div></li>
-<li style="display: flex; gap: 18px; align-items: flex-start"><span style="font-family: Unbounded, sans-serif; font-weight: 800; font-size: 20px; line-height: 44px; width: 44px; height: 44px; text-align: center; background: #000F96; color: #ffffff; border-radius: 6px; flex: none">4</span><div><strong style="display: block; font-size: 22px; line-height: 1.2">Survey, ID and term sheet</strong><span style="font-size: 18px">We tell you if anything is missing.</span></div></li>
-<li style="display: flex; gap: 18px; align-items: flex-start"><span style="font-family: Unbounded, sans-serif; font-weight: 800; font-size: 20px; line-height: 44px; width: 44px; height: 44px; text-align: center; background: #000F96; color: #ffffff; border-radius: 6px; flex: none">5</span><div><strong style="display: block; font-size: 22px; line-height: 1.2">Solicitors finish, they get the keys</strong><span style="font-size: 18px">You get paid within 10 working days.</span></div></li>
+<li style="display: flex; gap: 18px; align-items: flex-start"><span style="font-family: Unbounded, sans-serif; font-weight: 800; font-size: 20px; line-height: 44px; width: 44px; height: 44px; text-align: center; background: #000F96; color: #ffffff; border-radius: 6px; flex: none">1</span><div><strong style="display: block; font-size: 22px; line-height: 1.2">Check the deal</strong><span style="font-size: 18px">Three numbers. Yes or no, straight away.</span></div></li>
+<li style="display: flex; gap: 18px; align-items: flex-start"><span style="font-family: Unbounded, sans-serif; font-weight: 800; font-size: 20px; line-height: 44px; width: 44px; height: 44px; text-align: center; background: #000F96; color: #ffffff; border-radius: 6px; flex: none">2</span><div><strong style="display: block; font-size: 22px; line-height: 1.2">Submit it</strong><span style="font-size: 18px">One short form, with your client's consent.</span></div></li>
+<li style="display: flex; gap: 18px; align-items: flex-start"><span style="font-family: Unbounded, sans-serif; font-weight: 800; font-size: 20px; line-height: 44px; width: 44px; height: 44px; text-align: center; background: #000F96; color: #ffffff; border-radius: 6px; flex: none">3</span><div><strong style="display: block; font-size: 22px; line-height: 1.2">Get an approval in principle</strong><span style="font-size: 18px">Usually within 24 hours of us having the documents.</span></div></li>
+<li style="display: flex; gap: 18px; align-items: flex-start"><span style="font-family: Unbounded, sans-serif; font-weight: 800; font-size: 20px; line-height: 44px; width: 44px; height: 44px; text-align: center; background: #000F96; color: #ffffff; border-radius: 6px; flex: none">4</span><div><strong style="display: block; font-size: 22px; line-height: 1.2">We do the chasing</strong><span style="font-size: 18px">Survey, ID, term sheet and solicitors. You watch it move.</span></div></li>
+<li style="display: flex; gap: 18px; align-items: flex-start"><span style="font-family: Unbounded, sans-serif; font-weight: 800; font-size: 20px; line-height: 44px; width: 44px; height: 44px; text-align: center; background: #000F96; color: #ffffff; border-radius: 6px; flex: none">5</span><div><strong style="display: block; font-size: 22px; line-height: 1.2">They get the keys. You get paid</strong><span style="font-size: 18px">Within 10 working days.</span></div></li>
 </ol>
 </div>
 <div style="flex: 1 1 460px; min-width: 0"><img class="pic" src="img/broker.jpg" alt="Illustration of a confident broker in a blue suit, arms folded" style="object-position: center top; max-height: 760px"></div>
@@ -84,7 +112,7 @@ a:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
 <section id="commission" style="background: #FFD84D; color: #1A1A2E; padding: 80px 40px">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: center">
 <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(36px, 4.6vw, 58px); line-height: 1.05; color: #000F96">You send the client. You get paid.</h2>
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(36px, 4.6vw, 58px); line-height: 1.05; color: #000F96">They get the keys. You get paid.</h2>
 <div style="font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(76px, 11vw, 144px); line-height: 0.95; color: #000F96">0.40%</div>
 <p style="margin: 0; font-size: 22px; line-height: 1.35; max-width: 520px">of what our investors put in, paid when your client completes. If investors put in £225,000, you get <strong>£900</strong>.</p>
 </div>
@@ -133,7 +161,7 @@ a:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
 <h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(36px, 4.6vw, 58px); line-height: 1.05; color: #000F96">Four reasons to say yes</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
 <div style="background: #000F96; color: #ffffff; border-radius: 14px; padding: 32px; min-height: 240px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 28px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.12">No more chasing</h3><p style="margin: 0; font-size: 19px">See who has the next move, day or night.</p></div>
-<div style="background: #2BE08F; color: #000A66; border-radius: 14px; padding: 32px; min-height: 240px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 28px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.12">One form, one person</h3><p style="margin: 0; font-size: 19px">Send a client in minutes. Speak to the same person until the keys.</p></div>
+<div style="background: #2BE08F; color: #000A66; border-radius: 14px; padding: 32px; min-height: 240px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 28px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.12">One form, one person</h3><p style="margin: 0; font-size: 19px">Submit a deal in minutes. Speak to the same person until the keys.</p></div>
 <div style="background: #FFD84D; color: #1A1A2E; border-radius: 14px; padding: 32px; min-height: 240px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 28px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.12">Answers in a day</h3><p style="margin: 0; font-size: 19px">Send us a home and hear back, usually within 24 hours.</p></div>
 <div style="background: #00124A; color: #ffffff; border-radius: 14px; padding: 32px; min-height: 240px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 28px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.12">Open to everyone</h3><p style="margin: 0; font-size: 19px">Shariah compliant, and open to every faith and none.</p></div>
 </div>
@@ -156,7 +184,7 @@ a:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
 </tbody>
 </table>
 </div>
-<div style="background: #000F96; color: #ffffff; border-radius: 14px; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between"><p style="margin: 0; font-size: 22px; line-height: 1.3; flex: 1 1 460px"><strong>The honest bit.</strong> If your client is happy with interest, a mortgage may cost them less. We're here for the ones who aren't.</p><a href="calculator.html" style="background: #2BE08F; color: #000A66; text-decoration: none; font-weight: 700; padding: 15px 26px; border-radius: 8px">Run their numbers</a></div>
+<div style="background: #000F96; color: #ffffff; border-radius: 14px; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between"><p style="margin: 0; font-size: 22px; line-height: 1.3; flex: 1 1 460px"><strong>The honest bit.</strong> If your client is happy with interest, a mortgage may cost them less. We're here for the ones who aren't.</p><a href="#check" style="background: #2BE08F; color: #000A66; text-decoration: none; font-weight: 700; padding: 15px 26px; border-radius: 8px">Run their numbers</a></div>
 <p style="margin: 0; font-size: 14px; color: #4B4B63">Mortgage average: Moneyfacts, 18 December 2026. Home purchase plan costs and limits: Gatehouse Bank product guide, 29 October 2026, up to 95% finance. Deposits: Gatehouse Bank, Offa and StrideUp. Rates are not like for like and change often.</p>
 </div>
 </section>
@@ -175,7 +203,7 @@ a:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
 <section style="background: #000F96; color: #ffffff; padding: 80px 40px">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
 <h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(38px, 5vw, 64px); line-height: 1.05">So, who's first?</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; font-weight: 700"><a href="register.html" style="background: #2BE08F; color: #000A66; text-decoration: none; font-size: 19px; padding: 17px 30px; border-radius: 8px">Refer your first client</a><a href="https://crowdtolive.bayuti.com" style="color: #ffffff; padding: 17px 8px">Buying for yourself?</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; font-weight: 700"><a href="#check" style="background: #2BE08F; color: #000A66; text-decoration: none; font-size: 19px; padding: 17px 30px; border-radius: 8px">Check a deal</a><a href="https://crowdtolive.bayuti.com" style="color: #ffffff; padding: 17px 8px">Buying for yourself?</a></div>
 </div>
 </section>
 
@@ -183,5 +211,35 @@ a:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px"><span>For FCA authorised intermediaries. Not for use with customers.</span><span>CrowdtoLive® is a trading name of Bayuti. Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the FCA (FRN 822039).</span></div>
 </footer>
 </div>
+</template>
+<script src="lib/react.production.min.js"></script>
+<script src="lib/react-dom.production.min.js"></script>
+<script src="lib/view.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { price: 250000, dep: 25000, income: 62000, ptype: 'house', where: 'eng' }; }
+  // One check for the landing page and the calculator. Keep them the same.
+  decide(s) {
+    const gbp = (n) => '£' + Math.round(n).toLocaleString('en-GB');
+    const share = Math.max(0, s.price - s.dep), need = share * 0.24, min = Math.max(10000, Math.ceil(s.price * 0.05));
+    let title = '', plan = '';
+    if (s.where !== 'eng') { title = 'Not this home.'; plan = 'We only buy in England for now. Find one there and check again.'; }
+    else if (s.ptype !== 'house') { title = 'Not this home.'; plan = 'We buy freehold houses that are ready to live in. Find one and check again.'; }
+    else if (!s.price || s.dep >= s.price) { title = 'Check the numbers.'; plan = 'The home deposit has to be less than the price of the home.'; }
+    else if (s.dep < min) { title = 'Not yet. They need ' + gbp(min - s.dep) + ' more.'; plan = 'We have a plan to help them build their home deposit. Submit them now and we take it from there.'; }
+    else if (share > 500000) { title = 'Too big for us.'; plan = 'We fund up to £500,000. A bigger home deposit or a lower price would work.'; }
+    else if (s.income < need) { title = 'Not this home, but maybe another.'; plan = 'On this income and home deposit, a home up to about ' + gbp(Math.floor((s.dep + s.income / 0.24) / 1000) * 1000) + ' could work.'; }
+    return { yes: !title, no: !!title, title, plan, share, need, min, gbp, earn: gbp(Math.max(300, share * 0.004)) };
+  }
+  keep() { const s = this.state; try { sessionStorage.setItem('broker-deal', JSON.stringify({ price: s.price, dep: s.dep, income: s.income })); } catch (e) {} }
+  renderVals() {
+    const s = this.state, d = this.decide(s);
+    const f = (k, label) => ({ id: 'q-' + k, label, show: s[k] ? d.gbp(s[k]) : '', type: (e) => this.setState({ [k]: Math.min(5000000, Number(e.target.value.replace(/[^0-9]/g, '')) || 0) }) });
+    return { ...d, share: d.gbp(d.share), keep: () => this.keep(), fields: [f('price', 'Price of the home'), f('dep', 'Home deposit they have'), f('income', 'Household income a year, before tax')],
+      ptype: s.ptype, where: s.where, setType: (e) => this.setState({ ptype: e.target.value }), setWhere: (e) => this.setState({ where: e.target.value }) };
+  }
+}
+mountView(Component, {});
+</script>
 </body>
 </html>
