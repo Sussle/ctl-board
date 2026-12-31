@@ -10,7 +10,10 @@ Draft landing page, calculator, registration and portal for mortgage brokers (Cr
 | Calculator | `calculator.html` |
 | What to send | `what-to-send.html` |
 | Registration | `register.html` |
-| Broker portal, with commission and resources | `portal.html` |
+| Broker portal, clickable | `crm/broker.html` (`portal.html` sends people here) |
+| Admin console, clickable (internal, delete before launch) | `crm/admin.html` |
+| Every rule and all sample data, for both consoles | `crm/rules.js` |
+| Project plan for the CEO (internal, delete before launch) | `plan.html`, tasks in `plan-data.js` |
 | Free booklet page | `guide.html` |
 | Booklet, 12 pages A5 | `The-client-you-had-to-turn-away.pdf` |
 | Lead flow and emails (internal, delete before launch) | `lead-flow.html` |
@@ -21,7 +24,8 @@ Open `index.html` through any web server. There is no build step.
 
 - The calculator, form checks and portal screens work in the browser.
 - Nothing is sent or stored. Registration, referrals and uploads need a backend.
-- Portal clients and dates are made up samples.
+- The two consoles share made up data in the visitor's own browser. The admin console and portal update each other there. Nothing reaches a server.
+- The consoles are frozen on 17 December 2026 so the sample dates make sense.
 - There is no analytics on these pages yet.
 
 ## Before this goes live
@@ -29,13 +33,13 @@ Open `index.html` through any web server. There is no build step.
 - Fill every `[PLACEHOLDER]`: Bayuti contact and VAT on commission.
 - Confirm the commission: 0.40% of what investors put in, £300 minimum, paid within 10 working days of completion, client linked for 36 months. Taken from the broker portal design of 17 December 2026.
 - Replace the "Draft for review" line on the back page of the booklet.
-- Confirm the rent rate. The calculator and comparison use 8%, which is an assumption. It is set in `calculator.html` in the `mountView` call.
+- The rent rate is not on any public page or in the code. Brokers never see it. The calculators use a simple income guide, £24,000 a year for every £100,000 funded, which Operations must confirm.
 - Confirm whether brokers can advise or only introduce.
 - Confirm the 24 hour answer, the 5% home deposit and buying more every three months.
 - Confirm the document list with Operations.
 - Compliance to confirm these pages can run without the FCA risk warning.
 - Check the comparison figures again. They were gathered on 29 December 2026.
-- Delete `lead-flow.html`, `journey-map.html` (a redirect) and the yellow review bar in `index.html`.
+- Delete `plan.html`, `plan-data.js`, `crm/`, `lead-flow.html`, `journey-map.html` (a redirect) and the yellow review bar in `index.html`.
 - Remove the `noindex` tag from each page.
 
 ## Still to build for the lead flow

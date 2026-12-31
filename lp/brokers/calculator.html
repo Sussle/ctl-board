@@ -34,7 +34,7 @@ input[type=range]{accent-color:#00A569}
 </header>
 
 <main style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 10px"><h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15">What could it look like for your client?</h1><p style="margin: 0; max-width: 640px">Enter their numbers to see the share they own on day one, the rent on the rest, and how their share can grow.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15">What could it look like for your client?</h1><p style="margin: 0; max-width: 640px">Enter their numbers to see the share they own on day one, what we fund, and what you earn.</p></div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
 <form style="flex: 1 1 420px; min-width: 0; background: #ffffff; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 26px">
@@ -54,22 +54,20 @@ input[type=range]{accent-color:#00A569}
 
 <section aria-live="polite" style="flex: 1 1 480px; min-width: 0; background: #000F96; color: #ffffff; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 26px">
 <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end">
-<div style="flex: 1 1 200px; min-width: 0"><div>Monthly rent to start</div><div style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 46px; line-height: 1.15; color: #2BE08F">{{ rent }}</div><div style="font-size: 15px">{{ incomeLine }}</div></div>
+<div style="flex: 1 1 200px; min-width: 0"><div>Your client owns on day one</div><div style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 46px; line-height: 1.15; color: #2BE08F">{{ own }}</div><div style="font-size: 15px">{{ incomeLine }}</div></div>
 <div style="flex: 0 1 190px" role="img" aria-label="{{ houseLabel }}">
 <svg viewBox="0 0 500 130" aria-hidden="true" style="display: block; width: 100%"><path d="M250 6 L496 124 H4 Z" fill="#2BE08F"></path><path d="M250 6 L496 124 H250 Z" fill="#00A569"></path></svg>
 <div style="margin: 0 7%; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; padding-top: 3px"><sc-for list="{{ bricks }}" as="b"><div style="height: 9px; border-radius: 1px; background: {{ b.c }}"></div></sc-for></div>
 </div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 20px; border-top: 1px solid #4A5BE6; padding-top: 24px">
-<div><div style="font-size: 15px">Your client owns on day one</div><div style="font-size: 28px; font-weight: 700">{{ own }}</div></div>
 <div><div style="font-size: 15px">Investors put in</div><div style="font-size: 28px; font-weight: 700">{{ share }}</div></div>
 <div><div style="font-size: 15px">Your client owns after 5 years</div><div style="font-size: 28px; font-weight: 700">{{ own5 }}</div></div>
-<div><div style="font-size: 15px">Monthly rent after 5 years</div><div style="font-size: 28px; font-weight: 700">{{ rent5 }}</div></div>
 </div>
 <div style="background: #FFD84D; color: #1A1A2E; border-radius: 10px; padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; justify-content: space-between"><div style="flex: 1 1 220px"><strong style="font-size: 18px">You earn when they complete</strong><div style="font-size: 15px">0.40% of what investors put in, £300 minimum</div></div><div style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 30px">{{ earn }}</div></div>
 <sc-if value="{{ fits }}"><div style="background: #2BE08F; color: #000A66; border-radius: 10px; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between"><strong style="flex: 1 1 200px">This looks like a home we can consider.</strong><a href="register.html" style="background: #000F96; color: #ffffff; font-weight: 600; text-decoration: none; padding: 12px 20px; border-radius: 8px">Refer this client</a></div></sc-if>
 <sc-if value="{{ noFit }}"><div style="background: #FFE08A; color: #4A3500; border-radius: 10px; padding: 18px 20px"><strong>We can't help with this home yet.</strong> {{ why }}</div></sc-if>
-<p style="margin: 0; font-size: 14px">Illustration only, not an offer. It uses rent of {{ rateText }} a year on the investors' share, a steady home value and shares bought every three months. Real rent is set for each home. Survey, legal and other buying costs are not included.</p>
+<p style="margin: 0; font-size: 14px">Illustration only, not an offer. It uses a steady home value and shares bought every three months. We explain the rent to your client on our call. Survey, legal and other buying costs are not included.</p>
 </section>
 </div>
 </main>
@@ -86,35 +84,35 @@ class Component extends DCLogic {
     this.state = { price: 250000, dep: 25000, income: 62000, extra: 300, draft: {}, ptype: 'house', where: 'eng' };
   }
   renderVals() {
-    const s = this.state, rate = Number(this.props.rate ?? 8);
+    const s = this.state;
     const gbp = (n) => '£' + Math.round(n).toLocaleString('en-GB');
     const pct = (n) => (Math.round(n * 10) / 10) + '%';
-    const lim = (k, st) => ({ price: [100000, 600000, 5000], dep: [Math.ceil(st.price * 0.05), Math.round(st.price * 0.6), 250], income: [15000, 200000, 1000], extra: [0, 2000, 25] })[k];
+    const lim = (k, st) => ({ price: [100000, 600000, 5000], dep: [Math.max(10000, Math.ceil(st.price * 0.05)), Math.round(st.price * 0.6), 250], income: [15000, 200000, 1000], extra: [0, 2000, 25] })[k];
     const fix = (st) => { for (const k of ['price', 'dep', 'income', 'extra']) { const [a, b] = lim(k, st); st[k] = Math.min(b, Math.max(a, Number(st[k]) || 0)); } return st; };
     const set = (k, v) => this.setState((p) => fix({ ...p, [k]: v, draft: {} }));
     const mk = (k, id, label, hint) => { const [min, max, step] = lim(k, s); return { id, label, hint, min, max, step: k === 'dep' ? 1 : step, val: s[k], raw: s.draft[k] ?? s[k],
       type: (e) => { const v = e.target.value, n = Number(v); if (v !== '' && n >= min && n <= max) this.setState((p) => fix({ ...p, [k]: n, draft: { [k]: v } })); else this.setState({ draft: { [k]: v } }); },
       settle: () => { if (s.draft[k] !== undefined) set(k, s.draft[k] === '' ? s[k] : s.draft[k]); }, slide: (e) => set(k, Number(e.target.value)) }; };
-    const own = s.dep / s.price, share = s.price - s.dep, rent = share * rate / 1200;
-    const paid = Math.min(s.price, s.dep + s.extra * 60), own5 = paid / s.price, rent5 = (s.price - paid) * rate / 1200;
+    const own = s.dep / s.price, share = s.price - s.dep, need = share * 0.24;
+    const paid = Math.min(s.price, s.dep + s.extra * 60), own5 = paid / s.price;
     const whys = { lease: 'We only work with freehold homes.', flat: 'Flats and maisonettes are outside our criteria.', offplan: 'The home needs to be built.', shared: 'Shared ownership homes are outside our criteria.' };
-    const why = s.where !== 'eng' ? 'We only buy homes in England for now.' : (whys[s.ptype] || '');
+    const why = s.where !== 'eng' ? 'We only buy homes in England for now.' : (whys[s.ptype] || (share > 500000 ? 'We fund up to £500,000.' : ''));
     const n = Math.round(own * 100), bricks = [];
     for (let i = 0; i < 100; i++) bricks.push({ c: i >= 100 - n ? '#2BE08F' : '#4A5BE6' });
     return {
       fields: [
         mk('price', 'price', 'Price of the home', 'From £100,000 to £600,000 in this calculator'),
-        mk('dep', 'dep', 'Home deposit', pct(own * 100) + ' of the price. The minimum is 5%.'),
+        mk('dep', 'dep', 'Home deposit', pct(own * 100) + ' of the price. The minimum is 5%, and at least £10,000.'),
         mk('income', 'income', 'Household income a year, before tax', 'Add both incomes if two people are buying'),
         mk('extra', 'extra', 'Extra a month to buy more of the home', 'Optional. Used to buy a bigger share every three months.')
       ],
       ptype: s.ptype, where: s.where, setType: (e) => this.setState({ ptype: e.target.value }), setWhere: (e) => this.setState({ where: e.target.value }),
-      rent: gbp(rent), incomeLine: pct(rent * 1200 / s.income) + ' of household income before tax', own: pct(own * 100), share: gbp(share), earn: gbp(Math.max(300, share * 0.004)), own5: pct(own5 * 100), rent5: gbp(rent5),
-      fits: !why, noFit: !!why, why, bricks, houseLabel: 'Home in 100 bricks, ' + n + ' owned by your client', rateText: rate + '%'
+      incomeLine: s.income >= need ? 'Their income looks right for this home' : 'Income looks low. A guide for this home is ' + gbp(need) + ' a year', own: pct(own * 100), share: gbp(share), earn: gbp(Math.max(300, share * 0.004)), own5: pct(own5 * 100),
+      fits: !why, noFit: !!why, why, bricks, houseLabel: 'Home in 100 bricks, ' + n + ' owned by your client'
     };
   }
 }
-mountView(Component, {"rate": 8.0});
+mountView(Component, {});
 </script>
 </body>
 </html>
