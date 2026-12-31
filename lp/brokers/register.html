@@ -25,7 +25,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #00A5
 <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
 <sc-for list="{{ steps }}" as="s"><li style="display: flex; gap: 14px; align-items: center"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 3px; background: {{ s.fill }}; border: 2px solid #2BE08F; box-sizing: border-box; flex: none"></span><span style="font-weight: {{ s.weight }}">{{ s.label }}</span></li></sc-for>
 </ol>
-<p style="margin: 0">We check your firm on the FCA Register, then call you to help with your first referral.</p>
+<p style="margin: 0">Next, we confirm your email and phone. Then you log in, and we check your firm while you look around.</p>
 <img src="img/broker.jpg" alt="Illustration of a confident broker in a blue suit, arms folded" style="display: block; width: 100%; height: 400px; object-fit: cover; object-position: center 12%; border-radius: 14px">
 </div>
 
@@ -55,7 +55,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #00A5
 <sc-if value="{{ is4 }}">
 <div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
 <h2 style="margin: 0; font-size: 30px; line-height: 1.2">Thank you, {{ name }}</h2>
-<p style="margin: 0">We are checking {{ firmName }} on the FCA Register. Once that is done, we will email {{ email }} a link to set your password, and your Bayuti contact will call you.</p>
+<p style="margin: 0">Now confirm your email and phone.</p>
 <a href="portal.html" style="background: #000F96; color: #ffffff; font-weight: 600; text-decoration: none; padding: 15px 26px; border-radius: 8px">See the portal</a>
 </div>
 </sc-if>
@@ -95,8 +95,8 @@ class Component extends DCLogic {
       agrees: [{ label: 'I will only send client details with their consent.', on: s.a1, flip: () => this.setState({ a1: !s.a1, err: '' }) }, { label: 'I agree to the Bayuti broker terms and privacy notice.', on: s.a2, flip: () => this.setState({ a2: !s.a2, err: '' }) }],
       name: s.name, email: s.email, firmName: s.firmName, frn: s.frn, err: s.err,
       is1: s.step === 1, is2: s.step === 2, is3: s.step === 3, is4: s.step === 4, open: s.step < 4, canBack: s.step > 1,
-      nextText: s.step === 3 ? 'Send my registration' : 'Continue',
-      next: () => { const err = check(); this.setState(err ? { err } : { err: '', step: s.step + 1 }); }, back: () => this.setState({ step: s.step - 1, err: '' })
+      nextText: s.step === 3 ? 'Register and verify' : 'Continue',
+      next: () => { const err = check(); if (err) return this.setState({ err }); if (s.step === 3) { try { sessionStorage.setItem('broker-reg', JSON.stringify({ name: s.name.trim(), email: s.email.trim(), phone: s.phone.trim(), firmName: s.firmName.trim(), frn: s.frn.trim(), perm: s.perm })); } catch (e) {} location.href = 'crm/verify.html'; return; } this.setState({ err: '', step: s.step + 1 }); }, back: () => this.setState({ step: s.step - 1, err: '' })
     };
   }
 }

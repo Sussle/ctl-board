@@ -11,6 +11,9 @@ Draft landing page, calculator, registration and portal for mortgage brokers (Cr
 | What to send | `what-to-send.html` |
 | Registration | `register.html` |
 | Broker portal, clickable | `crm/broker.html` (`portal.html` sends people here) |
+| Verification after registering: email, phone, password | `crm/verify.html` |
+| Broker log in | `crm/login.html` |
+| Client page: agree, send documents | `crm/client.html` |
 | Admin console, clickable (internal, delete before launch) | `crm/admin.html` |
 | Every rule and all sample data, for both consoles | `crm/rules.js` |
 | Project plan for the CEO (internal, delete before launch) | `plan.html`, tasks in `plan-data.js` |
@@ -24,7 +27,9 @@ Open `index.html` through any web server. There is no build step.
 
 - The calculator, form checks and portal screens work in the browser.
 - Nothing is sent or stored. Registration, referrals and uploads need a backend.
-- The two consoles share made up data in the visitor's own browser. The admin console and portal update each other there. Nothing reaches a server.
+- The two consoles share made up data in the visitor's own browser. The admin console and portal update each other there. Nothing reaches a server. Uploaded files stay in that browser too, so use test files only.
+- Three colour looks can be switched from the top bar. Set the final one in `rules.js` and remove the switch.
+- The codes and passwords on the verification page are pretend. The real ones, and every lock on who sees what, must be on the server.
 - The consoles are frozen on 17 December 2026 so the sample dates make sense.
 - There is no analytics on these pages yet.
 
