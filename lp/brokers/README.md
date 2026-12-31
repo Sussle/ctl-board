@@ -37,7 +37,7 @@ Open `index.html` through any web server. There is no build step.
 
 ## Before this goes live
 
-- "Book a call" opens an email to brokers@bayuti.com. Swap it for the Sales calendar link, and check the address exists.
+- "Book a call" opens https://meetings.hubspot.com/asadiku1. It is one person's calendar, so change it when the team grows.
 - "Interest free" in the hero needs Compliance.
 
 - Fill every `[PLACEHOLDER]`: Bayuti contact and VAT on commission.
