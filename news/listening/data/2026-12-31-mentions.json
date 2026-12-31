@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-31",
+ "kind": "mentions",
+ "note": "Morning scan. Searched Bayuti, CrowdtoLive®, Crowd to Live, Elite Capital and Management Services, ECMS, Amana, Wakala, Namyia and Taddart by Bayuti, Trustpilot, Google Play, the certifier register, news, scam and complaint searches, Reddit as it shows in search, and halal and fractional property conversations. One new mention: the halalinvesting.eu home page now features Bayuti and CrowdtoLive®. Still open: the certifier register (stored copy from 30 December) still shows the main Bayuti certificate as expired on 23 December and Bayuti Home as review pending, with no renewal, so the 24 December risk stays open until SJ confirms the renewal. Google Play is unchanged (29 reviews in the header, 27 in the ratings section, updated 23 December, from £50 wording). Trustpilot could only be read from an older stored copy (October), so no change can be confirmed. Other results were items already logged (Scam Detector, ScamAdviser, Islamic Finance Guru, Halal Options help page, PitchBook, CB Insights, IFN Investor, Niya Summit, AppBrain) or unrelated companies with similar names (Bayut, Elite Capital & Co, CrowdLIVE apps). No news, Reddit, forum or social posts named us.",
+ "items": [
+  {
+   "title": "halalinvesting.eu home page now features Bayuti and CrowdtoLive®",
+   "source": "halalinvesting.eu",
+   "date": "2026-12-31",
+   "url": "https://www.halalinvesting.eu/",
+   "sentiment": "neutral",
+   "summary": "The directory's main page describes Bayuti as a UK Shariah compliant property app with fractional shares from £50, plus CrowdtoLive® co ownership and a deposit builder. It says CrowdtoLive® is now part of Bayuti, starts from a 5% deposit with no mortgage, and marks both as scholar certified and FCA regulated, describing the firm as FCA authorised Elite Capital. No return figures are given.",
+   "action": "Ask SJ to check the regulation wording (FCA regulated and FCA authorised Elite Capital) and whether the scholar certified badge can stay while the main certificate shows expired on the register; if either needs changing, send the site owner a correction through its contact page, together with the certificate number fix already logged on 20 December."
+  }
+ ]
+}
