@@ -11,7 +11,7 @@ const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'
 /* TRIGGERS: name, when, person, details, what it starts, phase one */
 const EV={'On the website (from the browser)':[
 ['broker_affordability_checked','2 seconds after they stop changing the numbers. Once for each new answer','Visitor','result: yes or no, reason, home_price, home_deposit, funding, commission','Nothing. For reports',1],
-['broker_call_clicked','They press Book a call','Visitor','place: hero, yes or no','Nothing. For reports',1],
+['broker_call_clicked','They press Book a call. It opens the HubSpot calendar, so this shows the press, not the booking','Visitor','place: hero, yes or no','Nothing. For reports',1],
 ['broker_guide_requested','They ask for the booklet. Already on the page','Broker','page','BR-17 now. BR-18 and BR-19 only if they said yes to emails',1],
 ['broker_register_started','They finish step 1 of the form, so we have an email','Broker','page','BR-6 after 1 hour, BR-7 on day 2. Stops on broker_registered',1]],
 'Joining (from the server)':[
