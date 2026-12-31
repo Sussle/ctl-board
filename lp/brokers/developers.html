@@ -1,0 +1,128 @@
+<!doctype html><html lang="en-GB" data-look="white"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Broker channel: for developers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Unbounded:wght@600..800&display=swap" rel="stylesheet"><link rel="stylesheet" href="crm/crm.css">
+<style>body{background:#fff}.wrap{max-width:1240px;margin:0 auto;padding:34px 24px 60px;display:grid;gap:26px}.wrap>*,#out>*{min-width:0}#out{display:grid;gap:26px}h1{font-size:clamp(28px,4vw,44px)}.card{background:var(--light);border:0}.card.navy{background:var(--navy);color:#fff}.card.navy h2,.card.navy a{color:#fff}#tabs{position:sticky;top:0;background:#fff;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 0;border-bottom:2px solid var(--navy)}#tabs button{flex:none;border:0;background:none;font:700 16px Figtree,sans-serif;color:var(--navy);padding:11px 15px;border-radius:8px;cursor:pointer;min-height:44px}#tabs [aria-selected=true]{background:var(--navy);color:#fff}
+code{font:600 14px ui-monospace,Menlo,Consolas,monospace;background:#fff;border-radius:5px;padding:2px 7px;overflow-wrap:anywhere}pre{margin:0;background:#0A1450;color:#EEF0FF;border-radius:10px;padding:18px 20px;overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace}pre code{background:none;color:inherit;padding:0;font:inherit;overflow-wrap:normal}td code{white-space:nowrap}.props code{white-space:normal;font-weight:500}ul,ol{display:grid;gap:9px;padding-left:22px}.job{border-top:1px solid var(--ln);display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:14px;padding:18px 0;align-items:start}.job>b{font:700 16px Unbounded,sans-serif;color:var(--navy)}.job h3{font-size:19px;margin-bottom:6px}.job h4{margin:14px 0 6px;font-size:15px}
+@media(max-width:899px){.wrap{padding:24px 16px 50px}.job{grid-template-columns:44px minmax(0,1fr)}.job>.tag{grid-column:2;justify-self:start}td code{white-space:normal}}@media print{#rev,#tabs,.b{display:none}}</style></head><body>
+<!-- REVIEW BAR: delete before launch --><nav id="rev" aria-label="Review"><strong>Draft for review</strong><a href="index.html">Broker website</a><a href="crm/broker.html?as=BAY-4471">Broker portal</a><a href="crm/admin.html">Admin console</a><a href="plan.html">Project plan</a><a href="targets.html">Targets</a><a href="developers.html" aria-current="page">For developers</a></nav><!-- /REVIEW BAR -->
+<main class="wrap"><header><h1>For developers</h1><p style="font-size:20px;margin-top:12px">What to build, in what order, and every trigger that goes to Customer.io.</p></header>
+<div id="tabs" role="tablist" aria-label="Developer guide"></div><div id="out"></div><p class="legal" style="padding:0">Internal. Questions about words go to Marketing. Questions about rules go to Compliance.</p></main><div id="toast" role="status" hidden></div>
+<script>
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),C=(h,b,c='')=>`<section class="card ${c}">${h?`<h2>${h}</h2>`:''}${b}</section>`,T=(h,r)=>`<div class="scroll"><table><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map((y,i)=>`<td data-l="${h[i]}" class="${h[i]=='Details to send'?'props':''}">${y}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,L=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,O=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`,P=(t,i)=>`<pre><code id="${i}">${E(t)}</code></pre><div><button type="button" class="b" data-copy="${i}">Copy the code</button></div>`;
+/* TRIGGERS: name, when, person, details, what it starts, phase one */
+const EV={'On the website (from the browser)':[
+['broker_affordability_checked','2 seconds after they stop changing the numbers. Once for each new answer','Visitor','result: yes or no, reason, home_price, home_deposit, funding, commission','Nothing. For reports',1],
+['broker_call_clicked','They press Book a call','Visitor','place: hero, yes or no','Nothing. For reports',1],
+['broker_guide_requested','They ask for the booklet. Already on the page','Broker','page','BR-17 now. BR-18 and BR-19 only if they said yes to emails',1],
+['broker_register_started','They finish step 1 of the form, so we have an email','Broker','page','BR-6 after 1 hour, BR-7 on day 2. Stops on broker_registered',1]],
+'Joining (from the server)':[
+['broker_registered','The form is saved','Broker','firm_name, source, owner','Tells Compliance and Sales. BR-1 to BR-5 start after broker_terms_accepted',1],
+['broker_account_opened','Email and phone confirmed, password made','Broker','firm_name','Email: your account is open',1],
+['broker_accepted','Compliance accepts the firm','Broker','firm_name, terms_url, accept_by','Email: accept the terms. Reminder after 3 working days',1],
+['broker_not_accepted','Compliance says no','Broker','firm_name','Email: about your application. No reason in it',1],
+['broker_terms_accepted','They tick the terms','Broker','broker_code, terms_version, accepted_at, owner','Email: you are live, with their code. Then BR-1 to BR-5. Stops on deal_submitted',1],
+['broker_document_needed','Compliance asks for a firm document again','Broker','document, reason, upload_url','Email: send it again',1],
+['broker_bank_changed','They change bank details','Broker','firm_name','Tells Finance. Email to the principal: was this you?'],
+['broker_suspended','We switch a login off','Broker','firm_name','Stops every flow for this person']],
+'Deals (from the server)':[
+['deal_submitted','The deal is saved','Broker','deal_ref, funding, commission, owner','BR-11. Tells Sales',1],
+['client_consent_requested','Straight after, and when the broker presses Send','Client','deal_ref, broker_firm, page_url','Email and text: please read and agree. Reminder on day 2',1],
+['client_agreed','The client presses yes','Client','deal_ref, consent_version, agreed_at','Stops the reminder. Starts the 1 day clock for Sales',1],
+['deal_client_agreed','At the same moment','Broker','deal_ref, call_by','Email: your client said yes',1],
+['deal_first_call_done','Sales has called the client','Broker','deal_ref','Email: we have spoken to them'],
+['client_documents_needed','Documents are asked for, or asked for again','Client','deal_ref, documents, reason, page_url','Email and text with the upload link. Reminder on day 2 and day 5',1],
+['deal_document_needed','The same, for the broker','Broker','deal_ref, documents, reason, upload_url','BR-13',1],
+['deal_document_received','A file is uploaded','Broker','deal_ref, document, sent_by','Tells Operations. No email to the broker',1],
+['deal_approved_in_principle','Operations approves affordability','Broker','deal_ref, next_step, due_on','Email: approved in principle'],
+['deal_not_ready','Marked not ready yet','Broker','deal_ref, reason_public, review_on, linked_until','Email: not ready yet, this is not a no. Again on review_on'],
+['deal_declined','We say no','Broker','deal_ref, reason_public','Email with one plain reason. Stops the flows for this deal'],
+['deal_stage_changed','Every time a deal moves','Broker','deal_ref, stage_from, stage_to, next_step, due_on, days_to_keys, silent','BR-12, only when silent is false'],
+['termsheet_sent','The termsheet goes out','Client','deal_ref, page_url, sign_by','Email and text: please read and sign. Reminder on day 3'],
+['valuation_booked','The survey has a date','Client','deal_ref, visit_on','Email with the date. The day before, a text'],
+['deal_completed','The client has the keys','Broker','deal_ref, commission, pay_by','BR-14. BR-15 a week later. Tells Finance'],
+['commission_paid','Finance marks it paid','Broker','deal_ref, commission, paid_on','Email: we have paid you'],
+['question_answered','We answer a broker','Broker','deal_ref, question_id, page_url','Email: we answered. The answer stays in the portal']],
+'Our own team (from the server, every weekday at 08:00)':[
+['team_step_due','A step is due today','Team','team, deal_ref, step, due_on, admin_url','One email a day with the whole list'],
+['team_step_late','A step is past its date','Team','team, deal_ref, step, days_late, admin_url','Email to the person. From 2 days late, to the head of the team too']]};
+const ALL=Object.values(EV).flat(),nP=ALL.filter(e=>e[5]).length;
+const J=[['1','Put the website on the test site','By Wed 6 January',['Take the pages from <code>lp/brokers</code>: landing, calculator, what to send, booklet, register.','Delete the yellow bar. It is marked REVIEW BAR in each file.','Leave out these pages: plan, targets, developers, lead flow, and the <code>crm</code> folder.','Keep the <code>noindex</code> line until launch day.','Add the Customer.io script to every page. See the Setup tab.'],['Works on a phone and a laptop.','5% home deposit on a £250,000 home says yes. £5,000 says not yet.','No page shows a rent rate, also not in the code.']],
+['2','Registration','By Wed 6 January',['Fields: name, work email, phone, firm, FCA number, network, can they advise.','Check the FCA number is 6 or 7 digits and not already registered.','Save it with status <code>not_verified</code>.','Go to the verification page.'],['The same email or FCA number can\'t register twice.','The second person at a firm is told to ask their principal.']],
+['3','Three checks','By Wed 6 January',['Email a 6 digit code. Then text a 6 digit code. Then they make a password.','A code works for 15 minutes and once only. 5 wrong tries, then a new code.','Store only a scrambled copy of the code and the password.','After the third step, status is <code>background_check</code>.'],['An old code does not work.','Pressing "new code" ten times in a row is stopped.']],
+['4','Log in','By Wed 6 January',['Email and password. Ask for a code again on a new device.','Log out after 15 minutes of nothing.','"Forgot password" sends a link that works for 1 hour.'],['A wrong email and a wrong password show the same message.','A broker who types the admin address gets nothing.']],
+['5','Terms and locks','By Fri 15 January',['Before Compliance accepts: they see Getting started, their own documents, the calculator and resources.','After: one tick on the terms. Save who, when, and which version.','Then make the code, <code>BAY-</code> and four numbers, and open their deals.'],['Call the deals address without accepting: the server says no.','The version they accepted can be shown a year later.']],
+['6','Submit a deal','By Fri 15 January',['Save the deal with status <code>received</code> and wait for the client to agree.','Send the client a private link. It asks for a code sent to their phone.','Same client email or phone already in the system: say "already registered" and nothing else.','Fill the form with the numbers from the affordability check.'],['Nobody calls the client before they agree.','Broker A opens broker B\'s deal address: the server says no.']],
+['7','Documents','By Fri 22 January',['PDF, JPG, PNG or HEIC, up to 10 MB.','Scan for viruses. Encrypt. Links stop after 5 minutes.','It shows in admin straight away: open, checked, or ask again with a reason.','Write down every time someone opens a file.'],['A broker can see that a file arrived, but can\'t open it.','A copied file link does not work an hour later.']]];
+const TABS=[['start','Start here'],['build','Step by step'],['events','Triggers'],['setup','Customer.io setup'],['data','Statuses and rules'],['test','Test list']];
+const js1=`// In the browser. The Customer.io script goes in the head of every page first.
+// Customer.io > Integrations > JavaScript gives you that script with the right key.
+function track(name, details) {
+  try { window.cioanalytics && window.cioanalytics.track(name, details); } catch (e) {}
+}
+
+// Only when we have their email (step 1 of the form, or the booklet)
+const id = email.trim().toLowerCase();
+cioanalytics.identify(id, { email: id, first_name, firm_name, audience: 'broker' });
+track('broker_register_started', { page: location.pathname });`;
+const js2=`// On the server. Keep the key in your secrets, never in a page.
+// EU account: https://cdp-eu.customer.io   US account: https://cdp.customer.io
+const HOST = process.env.CIO_HOST;
+const AUTH = 'Basic ' + Buffer.from(process.env.CIO_KEY + ':').toString('base64');
+
+async function send(path, body) {
+  const r = await fetch(HOST + '/v1/' + path, {
+    method: 'POST',
+    headers: { authorization: AUTH, 'content-type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  if (!r.ok) throw new Error('Customer.io ' + r.status); // the queue tries again
+}
+
+// 1. Tell Customer.io who the person is
+await send('identify', { userId: email, traits: {
+  email, first_name: 'Sam', phone: '+447700900123', audience: 'broker',
+  firm_name: 'Sam Homes Ltd', broker_code: 'BAY-4444', broker_status: 'live', owner: 'sales_1'
+}});
+
+// 2. Then tell it what happened
+await send('track', { userId: email, event: 'deal_submitted', properties: {
+  deal_ref: 'BAY-4444-0001', funding: 225000, commission: 900, owner: 'sales_1'
+}});`;
+const js3=`// Codes and password links: the transactional API, not a flow.
+// EU account: https://api-eu.customer.io   US account: https://api.customer.io
+await fetch(process.env.CIO_APP_HOST + '/v1/send/email', {
+  method: 'POST',
+  headers: { authorization: 'Bearer ' + process.env.CIO_APP_KEY, 'content-type': 'application/json' },
+  body: JSON.stringify({
+    transactional_message_id: 'broker_email_code',
+    to: email,
+    identifiers: { id: email },
+    message_data: { code, minutes: 15 },
+    disable_message_retention: true,  // don't keep the code in the history
+    send_to_unsubscribed: true,
+    tracked: false
+  })
+});`;
+const V={
+start:()=>C('In five lines',L(['The screens are done and clickable. Build what they do, with your own code. The code behind the drafts is only for showing.','One system and one database. Broker portal, client page and admin are three doors into it.','<strong>Every email and text goes through Customer.io.</strong> Our system sends the trigger. Customer.io decides what to send and when.','The server decides who sees what. Hiding a button is not enough.','Phase one is steps 1 to 7. The rest is in the project plan.']),'navy')
++C('Open these first',T(['Screen','Link','What to look at'],[['Website','<a href="index.html">Landing page</a>','The affordability check and the yes and no answers'],['Registration','<a href="register.html">Register</a>','Goes straight to the three checks'],['Three checks','<a href="crm/verify.html?f=NEW-L">Verification</a>','Email code, phone code, password'],['Log in','<a href="crm/login.html">Broker log in</a>','Three sample brokers at different points'],['Broker portal','<a href="crm/broker.html?as=BAY-4471">Portal</a>','Submit a deal, Documents, Send to client'],['Client page','<a href="crm/client.html?c=BAY-4471-0020">Client page</a>','Agree, then upload'],['Admin','<a href="crm/admin.html">Admin console</a>','Documents, Compliance, one client from start to paid'],['The plan','<a href="plan.html#first">Phase one</a>','Dates, and what must be true before a real client goes in']]))
++C('We need answers from you on Monday',O(['What can be on the test site on Wednesday 6 January?','How many developers can do only this until 22 January?','Is our Customer.io account in the EU or the US region?','Can Customer.io send texts for us today? If not, what do you need to switch it on?','Which part of the Bayuti admin panel can we use again, such as log in or document storage?']),'yel'),
+build:()=>C('Seven steps for phase one',J.map(j=>`<div class="job"><b>${j[0]}</b><div><h3>${j[1]}</h3><h4>Do this</h4>${O(j[3])}<h4>It works when</h4>${L(j[4])}</div><span class="tag navy">${j[2]}</span></div>`).join(''))+C('How to send us your work',O(['Send one link to the test site. Not files.','Say which steps are ready to check.','We test with the list in the Test tab. You get one list back.','Wrong words? Tell Marketing. Please don\'t change them.'])),
+events:()=>C(`${ALL.length} triggers, ${nP} of them in phase one`,`<p>Copy the names exactly: small letters and underscores. "Broker", "Client" and "Team" say whose record the trigger goes on. BR numbers are the emails on the <a href="lead-flow.html">lead flow page</a>.</p><div class="row"><button type="button" class="b go" id="csv">Download the list</button></div>`)
++Object.entries(EV).map(([h,a])=>C(h,T(['Trigger','When','On','Details to send','What it starts','Phase'],a.map(e=>[`<code>${e[0]}</code>`,e[1],e[2],`<code>${e[3]}</code>`,e[4],e[5]?'<span class="tag navy">One</span>':'<span class="tag">Later</span>'])))).join('')
++C('Where each detail comes from',T(['Detail','Example','Rule'],[['deal_ref','BAY-4471-0022','Broker code, then the number. Use it in subject lines, never the client\'s name'],['owner','sales_1','Who looks after them. Customer.io uses it for the sender name'],['reason','deposit, income, home_type, location, too_big','Only on the affordability check'],['reason_public','Home outside England','One of the approved reasons. A failed check always says "Does not meet our criteria"'],['silent','true or false','True when another trigger already sends an email for this step, so nobody gets two'],['page_url, upload_url','A private link','Stops working after 7 days, and asks for a code'],['commission','900','Pounds, no comma, no £ sign'],['due_on, pay_by, review_on','2027-01-18','Year, month, day'],['step','termsheet','The step names in Statuses and rules']]))
++C('Never send these to Customer.io',L(['Documents, or links to a file','Income, bank details, credit reports','Why a background check or a client check failed','Rent or rent rates','Codes and passwords in a trigger. Codes only go through the transactional message in Setup','Our private notes']),'warn'),
+setup:()=>C('Set it up once',O(['Make a separate workspace called <strong>Brokers</strong> in our account. A broker can also be a home buyer with us, and the two must not mix. <strong>Marketing to confirm before you start.</strong>','Add two integrations in it: JavaScript for the website, and the Customer.io API for the server.','Add the sending address for the new brand, with the three DNS records Customer.io gives you.','Ask Customer.io for access to transactional messages, for the codes.','Turn on "Anonymous event merge" in the workspace settings, so what people did before they registered joins their record.','Give Marketing access to build the emails and flows. You only send the triggers.']))
++C('Who a person is',T(['Person','ID','What we keep on them'],[['Broker','Their work email, small letters','first_name, phone, firm_name, broker_code, broker_status, role, owner, city, source, marketing_consent, last_deal_at, deals_total, linked terms_version'],['Client','Their email, small letters','first_name, phone, audience: client, deal_ref, broker_firm, stage, consent_at'],['Team','Work email','first_name, audience: team, team, is_head']].map(x=>[`<strong>${x[0]}</strong>`,x[1],x[2]]))+'<p class="n">If someone changes their email, update the same person. Don\'t make a new one.</p>')
++C('1. In the browser',P(js1,'c1'))+C('2. On the server',P(js2,'c2')+L(['Save the trigger in your database first, then send it from a queue. If Customer.io is down, nothing is lost.','Send each one once. Give it its own number and check it before you send again.','Always identify first, then track.']))+C('3. Codes by email',P(js3,'c3')+'<p>For codes by text, use a transactional SMS template in the same way, once texts are switched on.</p>')
++C('Not for the cold list','<p>Names collected from websites never go into Customer.io. Its rules ban them, and it can close our account. A broker goes in only after they register, ask for the booklet, or say yes to us.</p>','warn')
++C('Customer.io guides',L(['<a href="https://docs.customer.io/integrations/api/cdp/" target="_blank" rel="noopener">Identify and track</a>','<a href="https://docs.customer.io/messaging/send/transactional/api/" target="_blank" rel="noopener">Transactional messages, for codes</a>','<a href="https://docs.customer.io/messaging/people/anonymous/events" target="_blank" rel="noopener">What people did before they registered</a>'])),
+data:()=>C('Broker statuses',T(['Status','Means','Can they log in?','Can they submit?'],[['not_verified','Registered, codes not done','No','No'],['background_check','Waiting for Compliance','Yes','No'],['terms_sent','Accepted, terms not ticked','Yes','No'],['live','Ready','Yes','Yes'],['suspended','Switched off','No','No'],['declined','Not accepted','No','No']].map(x=>[`<code>${x[0]}</code>`,...x.slice(1)])))
++C('Deal steps, in order',T(['Step','Team','Time','To move on'],[['received','Sales','1 working day','Client agreed, and Sales called'],['documents','Sales','3 working days','Every document is checked'],['affordability','Operations','1 working day','Affordability recorded'],['approved_in_principle','Operations','1 working day','They found a home, and it passes'],['client_checks','Compliance','2 working days','Identity, sanctions, where the deposit comes from'],['termsheet','Operations','5 working days','Sent'],['signing','Operations','5 working days','Signed'],['valuation','Operations','10 working days','Report passed'],['compliance_gate','Compliance','1 working day','Everything cleared'],['legal_work','Operations','10 working days','Keys handed over'],['completed','Finance','10 working days','Commission paid'],['paid','Nobody','None','The end']].map(x=>[`<code>${x[0]}</code>`,...x.slice(1)]))+'<p class="n">Side steps: <code>not_ready</code>, <code>declined</code>, <code>withdrawn</code>. The clock stops while we wait for the client. Count working days and skip bank holidays.</p>')
++C('Numbers',T(['Rule','Value'],[['Commission','0.40% of price less home deposit, at least £300'],['Paid','Within 10 working days of completion, to the firm'],['Home deposit','At least 5%, and at least £10,000'],['Most we fund','£500,000'],['Income guide','Funding x 0.24. Operations is checking this'],['Homes','Freehold houses, England only'],['Client linked to broker','36 months from the day the deal is submitted'],['Keys','60 days, counted down'],['Broker sees','Never the rent, credit, check results or our notes']].map(x=>[`<strong>${x[0]}</strong>`,x[1]]))+'<p>Keep these in settings, not in the code. Some are still being confirmed. The full list is on the Rules page of the admin console.</p>'),
+test:()=>C('Before you send us the link',O(['Go through the whole journey on a phone: check, register, codes, log in, terms, submit, upload.','Do it again on a laptop.','Open the person in Customer.io. Every phase one trigger is there, once, in the right order.','Every detail has a value. No "undefined", no empty prices.','Log in as broker A and type broker B\'s deal address. You get nothing.','Type the admin address as a broker. You get nothing.','Upload a file that is too big, and one that is not a PDF or photo. You get a clear message.','Turn Customer.io off for ten minutes in test, then on. Nothing is lost and nothing is sent twice.','Unsubscribe from marketing. The code to log in still arrives.','Use made up people only.']))
++C('One full test, with the triggers you should see',T(['You do','You see in Customer.io'],[['Check a £250,000 home with £25,000','<code>broker_affordability_checked</code>, result yes, commission 900'],['Fill step 1 of the form','<code>broker_register_started</code>'],['Finish the form','<code>broker_registered</code>'],['Enter both codes and a password','<code>broker_account_opened</code>'],['Accept the firm in admin','<code>broker_accepted</code>'],['Tick the terms','<code>broker_terms_accepted</code>, with a broker code'],['Submit a deal','<code>deal_submitted</code> on the broker, <code>client_consent_requested</code> on the client'],['Press yes as the client','<code>client_agreed</code> and <code>deal_client_agreed</code>'],['Ask for a document','<code>client_documents_needed</code> and <code>deal_document_needed</code>'],['Upload it','<code>deal_document_received</code>']]))};
+const go=()=>{const h=location.hash.slice(1),t=V[h]?h:'start';$('tabs').innerHTML=TABS.map(x=>`<button type="button" role="tab" data-t="${x[0]}" aria-selected="${x[0]==t}">${x[1]}</button>`).join('');$('out').innerHTML=V[t]();const y=$('tabs').offsetTop;if(scrollY>y)scrollTo(0,y);const a=$('tabs').querySelector('[aria-selected=true]');$('tabs').scrollLeft=a.offsetLeft-30};
+let tm;const say=t=>{const o=$('toast');o.textContent=t;o.hidden=false;clearTimeout(tm);tm=setTimeout(()=>o.hidden=true,2500)};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-t]'),c=e.target.closest('[data-copy]');if(t)location.hash=t.dataset.t;if(c)navigator.clipboard.writeText($(c.dataset.copy).textContent).then(()=>say('Copied')).catch(()=>say('Select the code and copy it by hand'));if(e.target.id=='csv'){const r=[['Trigger','Group','When','On','Details to send','What it starts','Phase'],...Object.entries(EV).flatMap(([g,a])=>a.map(x=>[x[0],g,x[1],x[2],x[3],x[4],x[5]?'One':'Later']))],a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+r.map(x=>x.map(y=>`"${y.replace(/"/g,'""')}"`).join(',')).join('\r\n')],{type:'text/csv'}));a.download='broker-triggers.csv';a.click()}});
+addEventListener('hashchange',go);go();
+</script></body></html>

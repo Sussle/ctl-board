@@ -96,7 +96,7 @@ class Component extends DCLogic {
       name: s.name, email: s.email, firmName: s.firmName, frn: s.frn, err: s.err,
       is1: s.step === 1, is2: s.step === 2, is3: s.step === 3, is4: s.step === 4, open: s.step < 4, canBack: s.step > 1,
       nextText: s.step === 3 ? 'Register and verify' : 'Continue',
-      next: () => { const err = check(); if (err) return this.setState({ err }); if (s.step === 3) { try { sessionStorage.setItem('broker-reg', JSON.stringify({ name: s.name.trim(), email: s.email.trim(), phone: s.phone.trim(), firmName: s.firmName.trim(), frn: s.frn.trim(), perm: s.perm })); } catch (e) {} location.href = 'crm/verify.html'; return; } this.setState({ err: '', step: s.step + 1 }); }, back: () => this.setState({ step: s.step - 1, err: '' })
+      next: () => { const err = check(); if (err) return this.setState({ err }); if (s.step === 1) { try { const c = window.cioanalytics, id = s.email.trim().toLowerCase(); if (c) { c.identify(id, { email: id, first_name: s.name.trim().split(' ')[0], audience: 'broker' }); c.track('broker_register_started', { page: location.pathname }); } } catch (e) {} } if (s.step === 3) { try { sessionStorage.setItem('broker-reg', JSON.stringify({ name: s.name.trim(), email: s.email.trim(), phone: s.phone.trim(), firmName: s.firmName.trim(), frn: s.frn.trim(), perm: s.perm })); } catch (e) {} location.href = 'crm/verify.html'; return; } this.setState({ err: '', step: s.step + 1 }); }, back: () => this.setState({ step: s.step - 1, err: '' })
     };
   }
 }
