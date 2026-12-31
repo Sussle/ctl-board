@@ -11,3 +11,7 @@ Illustrated scenes for the CrowdtoLive® account, aimed at Muslim professionals 
 | commuter-dlr-canary-wharf.jpg | Commuter on a DLR platform with Canary Wharf behind | Working professionals, commute, renting near work |
 | key-green-front-door.jpg | Hand turning a key in a green Victorian front door | Ownership, the emotional payoff |
 | prayer-rug-new-living-room.jpg | Two women rolling a prayer rug in a bright new living room | Faith at home, peace, a home without interest |
+| crowded-flat-viewing-hijab.jpg | Woman in navy hijab squeezed into a packed flat viewing, wry smile | The viewing with 30 other people, renting, competition |
+| box-room-sums-prayer-beads.jpg | Man doing sums at a desk in a Zone 2 box room, prayer beads, skyline at dusk | Saving for a deposit, doing the numbers, principles |
+| couple-belgravia-stucco-walk.jpg | Couple, she in a camel hijab, laughing past white stucco Belgravia townhouses | Gossip about super prime homes, dreaming big |
+| friends-laughing-bus-top-deck.jpg | Two women in hijabs laughing at a phone on the top deck of a London bus | Viral stories, gossip, sharing a laugh |

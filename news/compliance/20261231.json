@@ -1,0 +1,191 @@
+{
+ "day": "20261231",
+ "posts": {
+  "li1": {
+   "verdict": "pass",
+   "issues": [
+    "7.2% fall in inner London, 12 months to September 2026, biggest annual fall since August 2009: matches ONS via LBC."
+   ],
+   "suggested": ""
+  },
+  "li2": {
+   "verdict": "pass",
+   "issues": [
+    "Median inheritance ages 58 (1960s), 61 (1980s), 64 (1990s): matches the Moneyfarm table (IFS / ONS / Provira).",
+    "Aimed at the system, explicitly not at parents. 'millions' is loose but not a figure; acceptable."
+   ],
+   "suggested": ""
+  },
+  "li3": {
+   "verdict": "fix",
+   "issues": [
+    "25.2 (K&C, peak 44.0 in 2018), 4.1 (Hyndburn, Hull), ratio about 6: match ONS 2025.",
+    "Headline/hook and tile 1 'Same country. Six times the price.' are inaccurate: it is six times the price to pay RATIO, not six times the price (actual price gap is far larger). Copy body is fine."
+   ],
+   "suggested": "Tile 1 big line and h: replace 'Same country. Six times the <u>price</u>.' with 'Same country. Six times the years of <u>pay</u>.'"
+  },
+  "li4": {
+   "verdict": "fix",
+   "issues": [
+    "Figures match Gulf News, 7 Nov 2026: Farnborough Park, Orpington, 7 bed, £10.5m asking, about £2.7m in 2008; 10.5/2.7 = 3.9, 18 years. Public figure, reputable outlet, jab at the system ('No shade to Rio').",
+    "The purchase price is a reported claim and should be framed as reported. £10.5m is an asking price, not a sale; copy says 'listed', OK."
+   ],
+   "suggested": "Replace 'He bought it for about £2.7 million in 2008 (Gulf News).' with 'He reportedly bought it for about £2.7 million in 2008 (Gulf News).'"
+  },
+  "fb1": {
+   "verdict": "pass",
+   "issues": [
+    "London FTB age 37 in 2025 to 26 vs 33 a decade earlier: matches Knight Frank (EHS). Supportive, no pressure."
+   ],
+   "suggested": ""
+  },
+  "fb2": {
+   "verdict": "pass",
+   "issues": [
+    "£536,220 London (down 3.8%), £168,230 North East, October 2026: match HM Land Registry. 536,220 / 168,230 = 3.19, so 3.2 correct."
+   ],
+   "suggested": ""
+  },
+  "fb3": {
+   "verdict": "pass",
+   "issues": [
+    "£4.52 London coffee (Finder 2026, from Expatistan/Numbeo); £40,000 = 10% of £400,000 London median FTB price (Reallymoving). 40,000 / 4.52 = 8,850; / 365 = 24.2 years. Sums correct.",
+    "Mocks the advice, not people."
+   ],
+   "suggested": ""
+  },
+  "fb4": {
+   "verdict": "pass",
+   "issues": [
+    "No figures. Checker WARN on 'earn' is a false positive ('Learn'). No pressure."
+   ],
+   "suggested": ""
+  },
+  "ig1": {
+   "verdict": "pass",
+   "issues": [
+    "£439 a week, up 11.7%, biggest rise since records began in 2008: matches Knight Frank (EHS). 439 x 52 = 22,828; x 5 = 114,140 correct."
+   ],
+   "suggested": ""
+  },
+  "ig2": {
+   "verdict": "fix",
+   "issues": [
+    "Figures match Hola (citing Page Six and the Daily Mail): five bedrooms, listed £9m, reported £8.25m, £750,000 off. Not confirmed by the couple; copy says 'reportedly', good. No address given, good.",
+    "'Even Hollywood haggles.' states as fact that they negotiated; the source only reports a price below asking. Joke should stay framed as reported.",
+    "Source is a secondary celebrity site; better to also link Page Six directly on the card."
+   ],
+   "suggested": "Replace 'Even Hollywood haggles. £750,000 off.' with 'Even Hollywood gets money off, reportedly £750,000 of it.' (tile and h may keep 'Even Hollywood haggles?' only with a question mark)"
+  },
+  "ig3": {
+   "verdict": "pass",
+   "issues": [
+    "£229,291 average FTB price, Great Britain, October 2026: matches HM Land Registry. Quiz options fair; poll not misleading."
+   ],
+   "suggested": ""
+  },
+  "ig4": {
+   "verdict": "pass",
+   "issues": [
+    "No figures. Mocks the advice, not people."
+   ],
+   "suggested": ""
+  },
+  "cli1": {
+   "verdict": "fix",
+   "issues": [
+    "13 years (156 months) and £47,692 (£40,000 10% deposit plus £7,692 moving costs incl. stamp duty) for a solo London FTB: match Reallymoving via Mortgage Solutions.",
+    "Faith content respectful, aims at the system, does not shame anyone with a mortgage.",
+    "Closing question 'What would you do with 13 years back?' implies CrowdtoLive® gives those 13 years back, an unsupported product claim (a share still has to be bought).",
+    "Reach note stays as the standard CrowdtoLive® LinkedIn cc note."
+   ],
+   "suggested": "Replace 'What would you do with 13 years back?' with 'Be honest: how many years have you been saving so far?'"
+  },
+  "cli2": {
+   "verdict": "fix",
+   "issues": [
+    "p:1 set correctly; rent can change disclosed.",
+    "'You are serious. You just have principles and a calculator.' can read as saying people who took a mortgage lack principles; guardrail: never shame Muslims who have a mortgage.",
+    "Reach note stays as the standard CrowdtoLive® LinkedIn cc note."
+   ],
+   "suggested": "Replace 'You are serious. You just have principles and a calculator.' with 'You are serious. You just want a different way in.'"
+  },
+  "cli3": {
+   "verdict": "fix",
+   "issues": [
+    "London 10.6 (ONS 2025, corrected 13 May 2026) correct; 10.6 x 10 = 106 years correct.",
+    "Tile 3 and copy make CrowdtoLive® product claims ('co ownership, no interest', 'without a loan'); COMPLIANCE.md A says product claims are always p:1. Set p:1. No wording change.",
+    "Reach note stays as the standard CrowdtoLive® LinkedIn cc note."
+   ],
+   "suggested": ""
+  },
+  "cli4": {
+   "verdict": "fix",
+   "issues": [
+    "£38m Belgravia apartment, January to November 2026, no buyer named: matches The National (Beauchamp).",
+    "'the priciest home sold' is NOT supported: the article only says 'an apartment sold for £38 million' and never calls it the most expensive. Same issue in the tile subline and in hook H '£38m'.",
+    "Reach note stays as the standard CrowdtoLive® LinkedIn cc note."
+   ],
+   "suggested": "Replace 'It was a Belgravia apartment, the priciest home sold in London\\'s Platinum Triangle of Mayfair, Belgravia and Knightsbridge in 2026 so far.' with 'It was an apartment in Belgravia, one of the sales in London\\'s Platinum Triangle of Mayfair, Belgravia and Knightsbridge between January and November 2026.' | Tile subline: 'A Belgravia apartment, sold in 2026.' | Hook H: 'One Belgravia apartment sold for this in London\\'s Platinum Triangle, January to November 2026.'"
+  },
+  "cfb1": {
+   "verdict": "pass",
+   "issues": [
+    "No figures. The one full explainer, p:1, rent can change disclosed, investors mentioned without invitation, Shariah compliant used only about CrowdtoLive®, no scholar claim. Standard line exact. Product details still need Anouar then SJ."
+   ],
+   "suggested": ""
+  },
+  "cfb2": {
+   "verdict": "fix",
+   "issues": [
+    "Figures match Knight Frank: new prime London rental listings down 9% (Rightmove data), new tenants registering up 9% (Knight Frank data), year to November.",
+    "Last paragraph makes a product claim ('co own your own, without interest'); product claims are always p:1. Set p:1. No wording change."
+   ],
+   "suggested": ""
+  },
+  "cfb3": {
+   "verdict": "pass",
+   "issues": [
+    "Shark House, Headington, 25 foot fibreglass shark, item 1 of Rightmove's 25 years of viral homes: matches Property Reporter. No private individual named. Story is from Oct 2025, so not news, but true."
+   ],
+   "suggested": ""
+  },
+  "cfb4": {
+   "verdict": "pass",
+   "issues": [
+    "No figures. Warm to parents, aimed at the system, no age mocking."
+   ],
+   "suggested": ""
+  },
+  "ctl1": {
+   "verdict": "fix",
+   "issues": [
+    "Warm, no ruling, does not shame mortgage holders.",
+    "'change the subject to the biryani' ties the audience to one ethnic cuisine; the target audience of Muslim Londoners is ethnically diverse. Minor CAP stereotyping risk, easy to neutralise."
+   ],
+   "suggested": "Replace 'You smile. You change the subject to the biryani.' with 'You smile. You change the subject to dessert.'"
+  },
+  "ctl2": {
+   "verdict": "pass",
+   "issues": [
+    "22.5% of England's private renters live in London: matches Knight Frank (EHS)."
+   ],
+   "suggested": ""
+  },
+  "ctl3": {
+   "verdict": "pass",
+   "issues": [
+    "No figures. Provokes the system."
+   ],
+   "suggested": ""
+  },
+  "ctl4": {
+   "verdict": "pass",
+   "issues": [
+    "p:1, rent can change disclosed, standard line exact. Product claims (one app, London, aiming for full ownership) need Anouar then SJ."
+   ],
+   "suggested": ""
+  }
+ },
+ "summary": "All 24 posts checked; every source opened. All figures match their sources apart from one: cli4 calls the £38m Belgravia apartment 'the priciest' Platinum Triangle sale, which the source does not support (same claim in hook H £38m). li3's headline 'Six times the price' gets the ratio wrong. Gossip posts: li4 and ig2 need reported framing tightened; cfb3 is fine. Faith: cli1, cli2 and ctl1 need small wording fixes (an implied product claim, a line that could shame mortgage holders, a mild ethnic stereotype); cfb1 passes. cli3 and cfb2 make product claims and should be p:1. No holds. No investment invitations. No dashes in the suggested wording. Mechanical checker: 0 errors."
+}
