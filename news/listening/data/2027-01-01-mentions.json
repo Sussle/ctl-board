@@ -1,0 +1,16 @@
+{
+  "date": "2027-01-01",
+  "kind": "mentions",
+  "note": "Morning scan. Searched Bayuti, CrowdtoLive®, Crowd to Live, Elite Capital and Management Services, ECMS, Amana, Wakala, Namyia and Taddart by Bayuti, the App Store, Google Play and Trustpilot listings, the certifier register, news, scam and complaint searches, Reddit as it shows in search, and halal and fractional property conversations. One new low priority mention, neutral: a Kompass business directory page for Bayuti SPV 10 Limited. Still open: the certifier register (stored copy from the evening of 31 December) still shows the main Bayuti certificate as expired on 23 December and Bayuti Home as review pending, with no renewal, so the 24 December risk stays open until SJ confirms the renewal. Google Play is unchanged (29 reviews in the header, 27 in the ratings section, updated 23 December, from £50 wording and the full risk warning, newest review from October). Trustpilot and the UK App Store could only be read from older stored copies (October and early December), so no change can be confirmed there. Other results were items already logged (Islamic Finance Guru CrowdtoLive® review, Halal Options help pages, the old Seedrs campaign address that now redirects to Republic Europe, Peninsula Qatar, Riba Free, Other Finance, halalinvesting.eu, PitchBook, CB Insights, Companies House, FindGlocal) or unrelated companies with similar names (Bayut, CrowdLIVE, Crowdcast, CrowdComms, Elite Capital & Co). A StrideUp event page, an IHRC housing article and a Skool halal investing post came up in halal home finance searches but do not name us. No news, Reddit, forum or social posts named us.",
+  "items": [
+    {
+      "title": "Kompass business directory lists Bayuti SPV 10 Limited",
+      "source": "Kompass UK",
+      "date": "2027-01-01",
+      "url": "https://gb.kompass.com/c/bayuti-spv-10-limited/gbcsx1643694/",
+      "sentiment": "neutral",
+      "summary": "An automated directory page for one of our property SPVs gives the Solar House address in Stratford, a 2026 incorporation and a generic real estate description built from the company's SIC code. No product, return or regulation claims are made.",
+      "action": "No action needed. Optionally ask Finance to check the registration number against Companies House; the page can be claimed and corrected through its update link if anything is wrong."
+    }
+  ]
+}
