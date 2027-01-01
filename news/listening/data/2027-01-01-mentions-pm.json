@@ -1,0 +1,16 @@
+{
+  "date": "2027-01-01",
+  "kind": "mentions",
+  "note": "Evening scan. Searched Bayuti, CrowdtoLive®, Crowd to Live, Elite Capital and Management Services, ECMS, Amana, Wakala, Namyia and Taddart by Bayuti, the App Store and Trustpilot listings, the certifier register, news, scam and complaint searches, Reddit as it shows in search, and halal and fractional property conversations. One new low priority mention, neutral: an Other Finance real estate asset class page that lists Bayuti correctly. Still open: the certifier register could only be read from the stored copy of the evening of 31 December, which still shows the main Bayuti certificate as expired on 23 December and Bayuti Home as review pending, so the 24 December risk stays open until SJ confirms the renewal. Trustpilot (October) and the UK App Store (early December) could only be read from older stored copies, so no change can be confirmed there; Google Play did not come up in search this evening. Other results were items already logged (Islamic Finance Guru CrowdtoLive® review and forum thread, Halal Options help pages, halalinvesting.eu, IFN Investor, CB Insights, Gridinsoft, iPhoneAddict) or unrelated companies with similar names (Bayut, Baytukum, CrowdLIVE, Crowdcast, Elite Capital Services, Elite Capital & Co). A StrideUp event page and a Pauzible article came up in halal home finance searches but do not name us. No news, Reddit, forum or social posts named us.",
+  "items": [
+    {
+      "title": "Other Finance real estate asset class page lists Bayuti with current details",
+      "source": "Other Finance",
+      "date": "2026-09-01",
+      "url": "https://otherfinance.co.uk/asset-classes/real-estate",
+      "sentiment": "neutral",
+      "summary": "A guide to real estate investing for UK private investors, marked as updated in September 2026, lists Bayuti as a UK Shariah compliant residential property investment platform run by Elite Capital and Management Services Limited with its FRN, from £50, equity category, FCA authorised, with CrowdtoLive® named as one of our products. No return or fee claims are made.",
+      "action": "No action needed; the details match our current copy. Keep it in mind when the open Other Finance directory correction (Wakala fee and FCA permission wording, logged 16 December) is sent, so both pages stay consistent, and ask SJ whether FCA authorised is the wording we want listed."
+    }
+  ]
+}
