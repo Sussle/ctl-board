@@ -1,0 +1,190 @@
+{
+ "day": "20270101",
+ "posts": {
+  "li1": {
+   "verdict": "fix",
+   "issues": [
+    "BoE MPC 16 Dec 2026 (published 17 Dec): held at 4%, 5 to 4, four members for 4.25%: matches BoE.",
+    "'millions of borrowers came to a dearer start' is loose: a Bank Rate rise hits tracker and variable borrowers directly; fixed rate borrowers only at renewal. Make it precise."
+   ],
+   "suggested": "Replace 'One vote. That is how close millions of borrowers came to a dearer start to 2027.' with 'One vote. That is how close everyone on a tracker or variable rate came to a dearer start to 2027.'"
+  },
+  "li2": {
+   "verdict": "pass",
+   "issues": [
+    "Savills with Insight Advantage via Mortgage Solutions: 53% of all first time buyers given family money, 12% used government buying schemes, £11bn gifted in total: all match. Source gives no period for £11bn; copy gives none either, fine.",
+    "Aimed at the system, warm to parents."
+   ],
+   "suggested": ""
+  },
+  "li3": {
+   "verdict": "pass",
+   "issues": [
+    "Nationwide (and ITV, 30 Dec 2026): London 191% of UK average now, 230% in 2016; London Q4 2026 annual change -1.2% (£522,785): match.",
+    "Note: the ITV source URL path reads 2027-12-30 but the article is dated 30 Dec 2026; the link works."
+   ],
+   "suggested": ""
+  },
+  "li4": {
+   "verdict": "pass",
+   "issues": [
+    "The National, 9 Jun 2026: The Holme, Regent's Park, about £139m end 2024, about £195m, about £56m profit, under two years: match. 56,000,000 / 270,693 (Nationwide Dec 2026 UK average) = 206.9, so 'about 207' correct.",
+    "Seller not identified; copy names nobody. 'Profit' is The National's word and framed as reported; it is a gross figure before costs."
+   ],
+   "suggested": ""
+  },
+  "fb1": {
+   "verdict": "fix",
+   "issues": [
+    "ONS: UK average private rent £1,411 in October 2026, up 3.8% (provisional): match.",
+    "'Fourth month in a row' is NOT on the linked Nationwide page (it gives only December -0.4% and November -0.2%). It is in the ITV News report of Nationwide's figures (itv source), which is not in this post's src."
+   ],
+   "suggested": "Replace '(Nationwide)' after 'fell for the fourth month in a row in December' with '(Nationwide, via ITV News)' and add 'itv' to src."
+  },
+  "fb2": {
+   "verdict": "pass",
+   "issues": [
+    "ONS Oct 2026: London £2,350, North East £793: match. 2,350 / 793 = 2.96 ('nearly three times' fair). 2,350 x 12 = £28,200; 793 x 12 = £9,516: correct.",
+    "Explicitly does not tell anyone to move; no pressure."
+   ],
+   "suggested": ""
+  },
+  "fb3": {
+   "verdict": "pass",
+   "issues": [
+    "MSE Sep 2026: Netflix Standard no ads £13.99 a month; x 12 = £167.88. Nationwide London Q4 2026 £522,785 x 10% = £52,278.50, rounded £52,279. 52,279 / 167.88 = 311.4 years: correct.",
+    "KCL Policy Institute: 48% of the UK public cite spending on takeaway coffee and food, phones, subscriptions such as Netflix and holidays abroad: 'things like takeaway coffee, phones and streaming' is fair.",
+    "Mocks the advice, not people."
+   ],
+   "suggested": ""
+  },
+  "fb4": {
+   "verdict": "pass",
+   "issues": [
+    "YBS: 76% of 25 to 34 year olds aspire to buy a home: matches ('still want to buy' fair).",
+    "Checker WARN 'earn' is a false positive (Learn). General steps, no pressure."
+   ],
+   "suggested": ""
+  },
+  "ig1": {
+   "verdict": "pass",
+   "issues": [
+    "Benham and Reeves estimates via Mortgage Solutions, 28 Jul 2026: £471,687, £3,331 a month, £158,104 interest in five years, £429,945 owed: match, labelled as estimates.",
+    "3,331 x 60 = £199,860; 471,687 - 429,945 = £41,742; 158,104 / 199,860 = 79.1%, so 79p per £1 correct (and 199,860 - 158,104 = 41,756, consistent)."
+   ],
+   "suggested": ""
+  },
+  "ig2": {
+   "verdict": "fix",
+   "issues": [
+    "LBC: Linden Gardens, Notting Hill, 'stunning luxury studio', £2,578 a month, Rightmove; bed, kitchenette, sofa within reach, table and two chairs, no sign of a washing machine: all match.",
+    "The LBC story is dated 12 Nov 2025 (updated Feb 2026), over a year old. The copy and 'Seen on Rightmove' tile read as a current listing; the figure must be dated."
+   ],
+   "suggested": "Copy: replace 'went viral at £2,578 a month (LBC).' with 'went viral at £2,578 a month (LBC, November 2025).' Tile 1 label: replace 'Seen on Rightmove, via LBC' with 'Seen on Rightmove, via LBC, Nov 2025'."
+  },
+  "ig3": {
+   "verdict": "pass",
+   "issues": [
+    "Savills via Mortgage Solutions: 63% of those aged 20 to 24 relied on some form of assistance: match; 'nearly 2 in 3' fair. Quiz and poll options not misleading."
+   ],
+   "suggested": ""
+  },
+  "ig4": {
+   "verdict": "pass",
+   "issues": [
+    "No figures. Describes the share by share model, correctly p:1 for sign off ('at your pace' and 'wider each year' are product claims for Anouar and SJ to confirm)."
+   ],
+   "suggested": ""
+  },
+  "cli1": {
+   "verdict": "fix",
+   "issues": [
+    "Lloyds Bank via City AM, 17 Feb 2017: Hackney £75,569 (1996), £606,269 (2017): match. 606,269 / 75,569 = 8.02.",
+    "'about eight times more' is ambiguous (the source says a 702% jump, i.e. eight times as much, not eight times more). Figures are 2017, clearly dated in copy, fine.",
+    "Warm to family; aimed at the system. Reach cc note still applies."
+   ],
+   "suggested": "Copy: replace 'about eight times more in 21 years' with 'about eight times as much in 21 years'. Tile 1 line 3: replace 'About eight times more.' with 'About eight times as much.'"
+  },
+  "cli2": {
+   "verdict": "pass",
+   "issues": [
+    "No figures. Criticises the advice, not people who have a mortgage. 'CrowdtoLive® adds a third' is framed as 'the menu you were shown', acceptable; do not harden it into a claim that no other non interest route exists. Product line, p:1. Checker WARN 'earn' is fair in context. Reach cc note still applies."
+   ],
+   "suggested": ""
+  },
+  "cli3": {
+   "verdict": "pass",
+   "issues": [
+    "Savills via Mortgage Solutions: average first time buyer used £24,261 of own savings, 44% of the typical deposit: match. 56% is 100 - 44 (derived, shown as the gap).",
+    "Product line, p:1. Reach cc note still applies."
+   ],
+   "suggested": ""
+  },
+  "cli4": {
+   "verdict": "pass",
+   "issues": [
+    "GB News: Jordan Pickford bought a Georgian manor in Cheshire for £5.7m, eight bedrooms, indoor pool, garage space for four vehicles, per property records: match. Completed purchase, public figure, spouse not named, jab at the system. Reach cc note still applies."
+   ],
+   "suggested": ""
+  },
+  "cfb1": {
+   "verdict": "fix",
+   "issues": [
+    "No figures. The one full explainer for this account today; p:1; investors mentioned only as co owners, no invitation to invest; rent change disclosed; no scholar claim; 'Shariah compliant' used about CrowdtoLive® only.",
+    "Balance (COBS 4 fair, clear and not misleading; Consumer Duty consumer understanding): the explainer lists benefits and the rent risk but not that the value of the share can fall."
+   ],
+   "suggested": "After 'The rent on the share you do not own can change over time, and we explain how before you start.' add: 'Like any home, the value of your share can go down as well as up.'"
+  },
+  "cfb2": {
+   "verdict": "pass",
+   "issues": [
+    "Knight Frank Sept 2026: super prime lettings above £5,000 a week: match. 5,000 x 52 = £260,000: correct. Product line, p:1."
+   ],
+   "suggested": ""
+  },
+  "cfb3": {
+   "verdict": "pass",
+   "issues": [
+    "Time Out, 25 Nov 2022: 163 sq ft studio close to Victoria, £1,279 a month, bath and shower in a cupboard, 'compact kitchen' a mini fridge with hob in a cupboard: match. Framed as past ('once went viral'); creator not named."
+   ],
+   "suggested": ""
+  },
+  "cfb4": {
+   "verdict": "pass",
+   "issues": [
+    "YBS: 88% of UK adults believe homeownership is important: match. Aimed at the system."
+   ],
+   "suggested": ""
+  },
+  "ctl1": {
+   "verdict": "pass",
+   "issues": [
+    "No figures. Warm, no pressure."
+   ],
+   "suggested": ""
+  },
+  "ctl2": {
+   "verdict": "pass",
+   "issues": [
+    "Savills via Mortgage Solutions: 14% of first time buyers drew on inherited wealth: match. Handled gently."
+   ],
+   "suggested": ""
+  },
+  "ctl3": {
+   "verdict": "pass",
+   "issues": [
+    "No figures. Provokes the system, not landlords as people."
+   ],
+   "suggested": ""
+  },
+  "ctl4": {
+   "verdict": "fix",
+   "issues": [
+    "No figures. Product description, p:1, rent change disclosed, standard line exact, 'co own' not 'mortgage'.",
+    "Same balance point as cfb1: value risk not mentioned."
+   ],
+   "suggested": "Replace 'No loan, no interest. The rent can change over time.' with 'No loan, no interest. The rent can change over time, and the value of your share can go down as well as up.'"
+  }
+ },
+ "summary": "24 posts reviewed; every figure checked against its linked source and sums re-run. 18 pass, 6 fix, 0 hold. Fixes: li1 ('millions of borrowers' made precise), fb1 ('fourth month in a row' comes from ITV's report, not the linked Nationwide page: cite ITV), ig2 (date the Nov 2025 LBC listing), cli1 ('eight times more' to 'eight times as much'), cfb1 and ctl4 (add that the value of the share can go down as well as up). Mechanical checker: 0 errors, 2 false positive WARNs ('earn' in Learn/earn well). No dashes, standard line exact, CrowdtoLive® always with ®, no 'halal mortgage', no scholar claims, no investment invitation. Reach cc notes on cli1 to cli4 still stand. First line check only; p:1 posts (ig4, cli2, cli3, cfb1, cfb2, ctl4) still go to Anouar, then SJ."
+}
